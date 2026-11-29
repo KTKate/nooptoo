@@ -331,6 +331,10 @@ def day_short(submit=False):
     as easy to borrow and shortable, 2.5% of equity each, with market orders from 09:31 ET; entry() covers them at
     15:55 before buying the next night's stocks. Logs logs/paper/dayshort_<today>.json."""
     import time
+    # the entry job covers at 15:55 only on full sessions; on an early close the shorts would stay open over the
+    # weekend (2026-11-27), so skip them
+    if session_today() != ("09:30", "16:00"):
+        print("not a full session, no day shorts today"); return
     files = sorted(f for f in os.listdir(LOG) if f.startswith("entry_") and f.endswith(".json") and "replay" not in f)
     files = [f for f in files if f < f"entry_{dt.date.today()}"]
     if not files:
