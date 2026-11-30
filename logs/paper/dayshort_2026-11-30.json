@@ -1,0 +1,63 @@
+{
+ "day": "2026-11-30",
+ "from_entry": "entry_2026-11-25.json",
+ "equity": 6097.76,
+ "orders": [
+  {
+   "symbol": "AMBQ",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "UMAC",
+   "qty": 15,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ICHR",
+   "qty": 5,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "RDW",
+   "qty": 22,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "HPE",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "TSAT",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "XE",
+   "qty": 18,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "AMD": "no price or qty 0",
+  "NTAP": "no price or qty 0",
+  "MTRN": "no price or qty 0"
+ },
+ "submitted": true,
+ "at": "2026-11-30 09:38:42.854647-05:00"
+}

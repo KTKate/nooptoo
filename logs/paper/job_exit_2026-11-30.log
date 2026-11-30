@@ -1,0 +1,159 @@
+== paper job exit 2026-11-30 08:49:48 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-11-30",
+ "orders": [
+  {
+   "symbol": "AMBQ",
+   "qty": 15,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "AMD",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "HPE",
+   "qty": 14,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ICHR",
+   "qty": 22,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "MTRN",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "NTAP",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "RDW",
+   "qty": 97,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "TSAT",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "UMAC",
+   "qty": 63,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "XE",
+   "qty": 69,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+AMBQ 200 {"id":"83c32c99-0b6a-46fd-8cf1-048de4a4d7bb","client_order_id":"dec8864e-de4f-46e3-acf5-faa60d5928ea","created_at":"2026-11-30T13:49:54.461573344Z","updated_at":"2026-11-30T13:49:54.461954005Z","submi
+AMD 200 {"id":"1552e54f-1b60-4374-91ef-22887da72a9b","client_order_id":"bf241f2c-0ea2-4bb0-a689-5f9653757427","created_at":"2026-11-30T13:49:54.832925317Z","updated_at":"2026-11-30T13:49:54.833289353Z","submi
+HPE 200 {"id":"29d3e706-48c2-4007-a99b-a3014abeadc7","client_order_id":"8df1aa6d-9595-4232-be75-a7bebaf6d575","created_at":"2026-11-30T13:49:55.201033805Z","updated_at":"2026-11-30T13:49:55.20181073Z","submit
+ICHR 200 {"id":"aad54d12-48be-49b7-bca7-aa62de74abcb","client_order_id":"7d9231ec-7e64-4fe7-8b8a-bd664326acaf","created_at":"2026-11-30T13:49:56.379086699Z","updated_at":"2026-11-30T13:49:56.379454631Z","submi
+MTRN 200 {"id":"cddbcf84-9035-4bb5-9625-517fd706f91c","client_order_id":"4827094c-fa4b-4d05-9e8a-4dca66e6a26e","created_at":"2026-11-30T13:49:56.742401286Z","updated_at":"2026-11-30T13:49:56.742749048Z","submi
+NTAP 200 {"id":"a6b062ce-2163-4156-a0d4-7b25157c7a44","client_order_id":"b2129da0-e819-4790-ba72-9e6a53c3f519","created_at":"2026-11-30T13:49:57.119809053Z","updated_at":"2026-11-30T13:49:57.120714571Z","submi
+RDW 200 {"id":"fcb7da08-f664-4b16-bef9-cb68bfb7e44a","client_order_id":"7058df14-4098-41b5-ac82-52417fdf76ad","created_at":"2026-11-30T13:49:57.59526273Z","updated_at":"2026-11-30T13:49:57.595645273Z","submit
+TSAT 200 {"id":"220e4877-347a-4a3b-ace6-9252a03367e2","client_order_id":"b934c913-425c-48d0-bab2-12a6dcfc1890","created_at":"2026-11-30T13:49:57.982122835Z","updated_at":"2026-11-30T13:49:57.982518508Z","submi
+UMAC 200 {"id":"4c71438d-de13-45b0-8ffb-4fd478b055ad","client_order_id":"9c4f5567-7ef5-4b24-92b2-a6016d60b2f1","created_at":"2026-11-30T13:49:58.345386635Z","updated_at":"2026-11-30T13:49:58.351814397Z","submi
+XE 200 {"id":"7bf6877b-ff60-4ffb-9cd1-a29c2369cfb7","client_order_id":"06f0e89d-c97b-4039-b58b-e944cd6afe61","created_at":"2026-11-30T13:49:58.762357016Z","updated_at":"2026-11-30T13:49:58.76277282Z","submit
+{
+ "day": "2026-11-30",
+ "from_entry": "entry_2026-11-25.json",
+ "equity": 6097.76,
+ "orders": [
+  {
+   "symbol": "AMBQ",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "UMAC",
+   "qty": 15,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ICHR",
+   "qty": 5,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "RDW",
+   "qty": 22,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "HPE",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "TSAT",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "XE",
+   "qty": 18,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "AMD": "no price or qty 0",
+  "NTAP": "no price or qty 0",
+  "MTRN": "no price or qty 0"
+ },
+ "submitted": true,
+ "at": "2026-11-30 09:38:42.854647-05:00"
+}
+AMBQ 200 {"id":"6b03692a-0f63-4d73-b68d-4cfd5410b078","client_order_id":"1e9a9833-2f5f-4e24-a12b-5fc7c87ecf86","created_at":"2026-11-30T14:38:43.224496754Z","updated_at":"2026-11-30T14:38:43.225772108Z","submi
+UMAC 200 {"id":"ebcb29e4-b6c5-472c-9857-e52f08f6fb0d","client_order_id":"f8d3201c-02ca-468a-83ce-db763723d5fe","created_at":"2026-11-30T14:38:43.710444973Z","updated_at":"2026-11-30T14:38:43.711617121Z","submi
+ICHR 200 {"id":"e774eeff-4c3f-4a3b-82be-184c1b0f3353","client_order_id":"fdd9bbe0-c98b-45de-817d-285cd584a15b","created_at":"2026-11-30T14:38:44.232043848Z","updated_at":"2026-11-30T14:38:44.23417843Z","submit
+RDW 200 {"id":"3be55a63-4fd1-410b-a4a9-dd5837bcb698","client_order_id":"fa413910-76a6-44a5-b455-ba00b2278e4e","created_at":"2026-11-30T14:38:44.666033038Z","updated_at":"2026-11-30T14:38:44.668009442Z","submi
+HPE 200 {"id":"33d44c79-36f6-4bd6-b038-9e8540dd1312","client_order_id":"6dd174c8-bf57-40cf-b1eb-817d8f782d5c","created_at":"2026-11-30T14:38:45.081549638Z","updated_at":"2026-11-30T14:38:45.09135756Z","submit
+TSAT 200 {"id":"1b2dc5b8-ffda-4ae3-9c71-da93f8b4272d","client_order_id":"d678cd9e-9b5a-44fb-8137-97ec5185b30e","created_at":"2026-11-30T14:38:45.534834982Z","updated_at":"2026-11-30T14:38:45.536056634Z","submi
+XE 200 {"id":"c3df1c41-c30d-4907-bbd9-af729adc3246","client_order_id":"447ea5fb-9224-4cc4-8c64-01e76dd5be0f","created_at":"2026-11-30T14:38:45.961706214Z","updated_at":"2026-11-30T14:38:45.963111722Z","submi
