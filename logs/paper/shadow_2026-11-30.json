@@ -1,0 +1,130 @@
+{
+ "day": "2026-11-30",
+ "recorded_at": "2026-11-30 15:56:18.737226-05:00",
+ "news_window": [
+  "2026-11-27 20:45:00+00:00",
+  "2026-11-30 20:45:00+00:00"
+ ],
+ "n_news_symbols": 1344,
+ "smallcap_nonews": {
+  "INLF": {
+   "loss": 0.3375,
+   "px": 1.855
+  },
+  "CUE": {
+   "loss": 0.1271,
+   "px": 8.135
+  },
+  "FISN": {
+   "loss": 0.1033,
+   "px": 3.56
+  },
+  "GOSS": {
+   "loss": 0.1032,
+   "px": 11.82
+  },
+  "FAC": {
+   "loss": 0.0902,
+   "px": 3.53
+  },
+  "TTGT": {
+   "loss": 0.0861,
+   "px": 1.91
+  },
+  "ADV": {
+   "loss": 0.0802,
+   "px": 28.46
+  },
+  "ANTX": {
+   "loss": 0.0775,
+   "px": 5.0
+  },
+  "BDL": {
+   "loss": 0.07,
+   "px": 44.0
+  },
+  "WEST": {
+   "loss": 0.0694,
+   "px": 7.715
+  }
+ },
+ "adr_loser": {
+  "BZ": {
+   "loss": 0.0764,
+   "px": 14.085
+  },
+  "PONY": {
+   "loss": 0.0493,
+   "px": 3.375
+  },
+  "STLA": {
+   "loss": 0.0401,
+   "px": 3.715
+  },
+  "JKS": {
+   "loss": 0.0358,
+   "px": 7.55
+  },
+  "BNTX": {
+   "loss": 0.0353,
+   "px": 91.69
+  }
+ },
+ "spy_meanrev": {
+  "SPY": {
+   "action": "flat",
+   "px": 734.65,
+   "down3": false,
+   "above5": true
+  },
+  "QQQ": {
+   "action": "flat",
+   "px": 659.99,
+   "down3": false,
+   "above5": true
+  }
+ },
+ "day_short": {
+  "KFRC": {
+   "etb": true,
+   "shortable": true
+  },
+  "ASH": {
+   "etb": true,
+   "shortable": true
+  },
+  "BJ": {
+   "etb": true,
+   "shortable": true
+  },
+  "KHC": {
+   "etb": true,
+   "shortable": true
+  },
+  "PM": {
+   "etb": true,
+   "shortable": true
+  },
+  "KR": {
+   "etb": true,
+   "shortable": true
+  },
+  "OBK": {
+   "etb": true,
+   "shortable": true
+  },
+  "GOOD": {
+   "etb": true,
+   "shortable": true
+  },
+  "PARR": {
+   "etb": true,
+   "shortable": true
+  }
+ },
+ "universe": {
+  "smallcap": 705,
+  "smallcap_priced": 703,
+  "adr": 173
+ }
+}

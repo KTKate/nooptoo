@@ -1,0 +1,97 @@
+{
+ "day": "2026-11-30",
+ "strategy": "blend",
+ "model": "blend_ensemble5_night_2026Q4.txt_jump2026Q4",
+ "ml_top": {
+  "CASY": 0.97587,
+  "KFRC": 0.95564,
+  "ASH": 0.94947,
+  "BJ": 0.94826,
+  "KHC": 0.94585,
+  "PM": 0.94062,
+  "KR": 0.93942,
+  "OBK": 0.93888,
+  "GOOD": 0.93674,
+  "PARR": 0.9358
+ },
+ "uncapped_top": {
+  "CASY": 0.97587,
+  "KFRC": 0.95564,
+  "ASH": 0.94947,
+  "BJ": 0.94826,
+  "KHC": 0.94585,
+  "PM": 0.94062,
+  "KR": 0.93942,
+  "OBK": 0.93888,
+  "GOOD": 0.93674,
+  "PARR": 0.9358
+ },
+ "equity": 6085.15,
+ "orders": [
+  {
+   "symbol": "KFRC",
+   "qty": 11,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "ASH",
+   "qty": 8,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "BJ",
+   "qty": 6,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "KHC",
+   "qty": 23,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "PM",
+   "qty": 3,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "KR",
+   "qty": 9,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "OBK",
+   "qty": 11,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "GOOD",
+   "qty": 65,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "PARR",
+   "qty": 9,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  }
+ ],
+ "submitted": true,
+ "notional": 5230.06
+}
