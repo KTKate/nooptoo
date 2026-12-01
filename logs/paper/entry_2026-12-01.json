@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-01",
+ "strategy": "blend",
+ "model": "blend_ensemble5_night_2026Q4.txt_jump2026Q4",
+ "ml_top": {
+  "VICR": 0.99826,
+  "ICHR": 0.99559,
+  "AAOI": 0.99559,
+  "DELL": 0.99465,
+  "RBRK": 0.99425,
+  "MU": 0.99345,
+  "CAI": 0.99011,
+  "PURR": 0.98917,
+  "TXG": 0.98877,
+  "CAL": 0.97982
+ },
+ "uncapped_top": {
+  "VICR": 0.99826,
+  "ICHR": 0.99559,
+  "AAOI": 0.99559,
+  "DELL": 0.99465,
+  "RBRK": 0.99425,
+  "MU": 0.99345,
+  "AMD": 0.99265,
+  "CAI": 0.99011,
+  "PURR": 0.98917,
+  "TXG": 0.98877
+ },
+ "equity": 6040.47,
+ "orders": [
+  {
+   "symbol": "VICR",
+   "qty": 4,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "ICHR",
+   "qty": 21,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "AAOI",
+   "qty": 13,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "DELL",
+   "qty": 1,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "RBRK",
+   "qty": 5,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "CAI",
+   "qty": 33,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "PURR",
+   "qty": 72,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "TXG",
+   "qty": 10,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "CAL",
+   "qty": 55,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  }
+ ],
+ "submitted": true,
+ "notional": 4978.48
+}
