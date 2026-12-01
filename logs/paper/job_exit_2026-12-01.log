@@ -155,3 +155,5 @@ KR 200 {"id":"1f6dd9e2-2b99-49ab-a278-a66a5f7aaad9","client_order_id":"7cfe4a5c-
 OBK 200 {"id":"b219247e-63cf-4540-9af4-e9abdd518030","client_order_id":"6035f703-cfe3-4a61-b268-4450310c5b3a","created_at":"2026-12-01T14:36:00.022169885Z","updated_at":"2026-12-01T14:36:00.037990145Z","submi
 GOOD 200 {"id":"ad5b6716-d63d-4682-9890-b8410b735840","client_order_id":"a9eb62ea-9101-4304-9e84-af3e97a9b81e","created_at":"2026-12-01T14:36:00.368805062Z","updated_at":"2026-12-01T14:36:00.370398743Z","submi
 PARR 200 {"id":"b975275f-2879-4caf-b277-43ea73f84182","client_order_id":"94751f4d-c921-4f2b-9610-0e903205f3d4","created_at":"2026-12-01T14:36:00.741140631Z","updated_at":"2026-12-01T14:36:00.742420731Z","submi
+remote: This repository moved. Please use the new location:        
+remote:   https://github.com/KTKate/nooptoo.git        
