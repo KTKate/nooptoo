@@ -1,0 +1,157 @@
+== paper job exit 2026-12-02 08:49:21 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-02",
+ "orders": [
+  {
+   "symbol": "AAOI",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CAI",
+   "qty": 33,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CAL",
+   "qty": 55,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "DELL",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ICHR",
+   "qty": 21,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "PURR",
+   "qty": 72,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "RBRK",
+   "qty": 5,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "TXG",
+   "qty": 10,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "VICR",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+AAOI 200 {"id":"76e67300-d1b8-4132-8544-0bbd8ad9e001","client_order_id":"d90c0660-a366-4ceb-b686-fa4384559e15","created_at":"2026-12-02T13:49:26.012564481Z","updated_at":"2026-12-02T13:49:26.012994215Z","submi
+CAI 200 {"id":"9853af5e-8541-4eaa-96a3-27da4c50dd6b","client_order_id":"1cc3a73a-5c35-44b5-8e8e-1552a0bde058","created_at":"2026-12-02T13:49:26.396016425Z","updated_at":"2026-12-02T13:49:26.396401682Z","submi
+CAL 200 {"id":"5876c641-d185-4418-aece-40340f04aa00","client_order_id":"b53ac0e8-46cc-4c56-a1ae-0ce6c6b6de9f","created_at":"2026-12-02T13:49:26.756961848Z","updated_at":"2026-12-02T13:49:26.75734285Z","submit
+DELL 200 {"id":"181a5df8-c17c-4949-b35e-6509b3d51534","client_order_id":"0c8f9169-87e0-4af5-923f-03905848f815","created_at":"2026-12-02T13:49:27.107642635Z","updated_at":"2026-12-02T13:49:27.108064908Z","submi
+ICHR 200 {"id":"61f23320-b30c-4714-b7b0-d1f73de8b8e9","client_order_id":"938f579c-19f3-4847-baf9-d42998934bbc","created_at":"2026-12-02T13:49:27.473277713Z","updated_at":"2026-12-02T13:49:27.473679306Z","submi
+PURR 200 {"id":"f789a47b-388b-4284-b601-a6e6b393fd87","client_order_id":"a29b7cca-3aa9-4b74-a10a-339e7c943be6","created_at":"2026-12-02T13:49:27.838277398Z","updated_at":"2026-12-02T13:49:27.838649897Z","submi
+RBRK 200 {"id":"89995164-8568-407e-9715-e8771b0f9e12","client_order_id":"88c37206-a3c3-4146-aaf6-ac1358865dcb","created_at":"2026-12-02T13:49:28.236028812Z","updated_at":"2026-12-02T13:49:28.236424966Z","submi
+TXG 200 {"id":"97de355c-7ffb-4182-889f-ffc167cc3fc5","client_order_id":"1eab3528-4fb1-4fa8-be64-679065cd45d6","created_at":"2026-12-02T13:49:28.648005874Z","updated_at":"2026-12-02T13:49:28.64836361Z","submit
+VICR 200 {"id":"6f4b5078-a17e-4223-9fa1-2f4a41a5eb64","client_order_id":"66c72a91-08cf-4f6e-9977-77e2a82d7c93","created_at":"2026-12-02T13:49:29.04806618Z","updated_at":"2026-12-02T13:49:29.048469786Z","submit
+{
+ "day": "2026-12-02",
+ "from_entry": "entry_2026-12-01.json",
+ "equity": 5928.59,
+ "orders": [
+  {
+   "symbol": "VICR",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ICHR",
+   "qty": 5,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "AAOI",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "RBRK",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CAI",
+   "qty": 8,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "PURR",
+   "qty": 18,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "TXG",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CAL",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "DELL": "no price or qty 0"
+ },
+ "submitted": true,
+ "at": "2026-12-02 09:34:42.735241-05:00"
+}
+VICR 200 {"id":"a2e5ed14-8bfb-4373-bb13-7036520090ed","client_order_id":"9ebcc481-6dce-4c4b-a029-29d02f5eb6db","created_at":"2026-12-02T14:34:43.082355317Z","updated_at":"2026-12-02T14:34:43.086431621Z","submi
+ICHR 200 {"id":"96750fe1-135d-403f-9fe6-7c1d6ee86be4","client_order_id":"16dec0fe-259a-4b68-938a-fb0c7680dee8","created_at":"2026-12-02T14:34:43.458740079Z","updated_at":"2026-12-02T14:34:43.459958106Z","submi
+AAOI 200 {"id":"3661074a-8a05-46af-b465-330c22659535","client_order_id":"66609557-22f1-4348-80f4-409386f59341","created_at":"2026-12-02T14:34:43.816331871Z","updated_at":"2026-12-02T14:34:43.81749736Z","submit
+RBRK 200 {"id":"d1aac0cb-e01a-42c6-89f5-409c2f82ae9c","client_order_id":"c912f66f-82ae-45ed-8ead-b3290f5dae05","created_at":"2026-12-02T14:34:44.327274122Z","updated_at":"2026-12-02T14:34:44.328651688Z","submi
+CAI 200 {"id":"78ecf9ec-68a6-4103-a2ee-2b580b0b586e","client_order_id":"1384c24b-7143-492b-879d-b37d7560a06a","created_at":"2026-12-02T14:34:44.692346275Z","updated_at":"2026-12-02T14:34:44.693481367Z","submi
+PURR 200 {"id":"fb1e1ef2-8d70-45c8-aa5c-f58f4865468d","client_order_id":"c7fa0d39-d46c-4a14-b970-714715c66fb9","created_at":"2026-12-02T14:34:45.039955223Z","updated_at":"2026-12-02T14:34:45.041303044Z","submi
+TXG 200 {"id":"d28776c3-97e4-43cb-ba78-ce51f1df9a70","client_order_id":"1712b879-cd48-4c0e-975e-e81cc8fff7d1","created_at":"2026-12-02T14:34:45.400289279Z","updated_at":"2026-12-02T14:34:45.401512193Z","submi
+CAL 200 {"id":"227ef6c8-3839-47b4-9932-ad138b47796b","client_order_id":"eddc19dc-86dd-4db9-9906-10bc5439fa87","created_at":"2026-12-02T14:34:45.63390127Z","updated_at":"2026-12-02T14:34:45.635804404Z","submit
