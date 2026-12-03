@@ -1,0 +1,38 @@
+{
+ "day": "2026-12-03",
+ "from_entry": "entry_2026-12-02.json",
+ "equity": 5801.28,
+ "orders": [
+  {
+   "symbol": "AAOI",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ASST",
+   "qty": 11,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GLXY",
+   "qty": 12,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "MDB": "no price or qty 0",
+  "LITE": "no price or qty 0",
+  "AMD": "no price or qty 0",
+  "LRCX": "no price or qty 0",
+  "NTAP": "no price or qty 0",
+  "BE": "no price or qty 0"
+ },
+ "submitted": true,
+ "at": "2026-12-03 09:35:11.182832-05:00"
+}

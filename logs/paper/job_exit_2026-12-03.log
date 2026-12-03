@@ -1,0 +1,122 @@
+== paper job exit 2026-12-03 08:49:16 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-03",
+ "orders": [
+  {
+   "symbol": "AAOI",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "AMD",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ASST",
+   "qty": 39,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "BE",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GLXY",
+   "qty": 47,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "LITE",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "LRCX",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "MDB",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "NTAP",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+AAOI 200 {"id":"63de9f42-9164-4b24-a438-add252a62652","client_order_id":"5831c979-5471-4b89-998d-fb4f1e4bff41","created_at":"2026-12-03T13:49:21.375436932Z","updated_at":"2026-12-03T13:49:21.375816672Z","submi
+AMD 200 {"id":"f7b4c326-cfe5-481b-aea0-60b5170da1ce","client_order_id":"c8f062c9-7ccb-467f-a688-1739e7532f17","created_at":"2026-12-03T13:49:21.78455193Z","updated_at":"2026-12-03T13:49:21.784935565Z","submit
+ASST 200 {"id":"237a0abd-b448-4634-b539-a572c2efc322","client_order_id":"9593cb61-decb-4312-9cfd-1230b18270d8","created_at":"2026-12-03T13:49:22.153343472Z","updated_at":"2026-12-03T13:49:22.153757974Z","submi
+BE 200 {"id":"d14f7619-4d76-47e6-bfb8-a9e98c8fe557","client_order_id":"8d3a4c4a-f359-48f8-b6bd-e0fb417ee951","created_at":"2026-12-03T13:49:22.551320663Z","updated_at":"2026-12-03T13:49:22.551676527Z","submi
+GLXY 200 {"id":"7a1139fc-b40b-4d86-9439-618995c8942a","client_order_id":"30030441-82b2-44d9-a143-c1224184a4d6","created_at":"2026-12-03T13:49:22.978646037Z","updated_at":"2026-12-03T13:49:22.979023112Z","submi
+LITE 200 {"id":"ec67a11f-4b54-4cde-868f-ab4e446df30b","client_order_id":"e318d32d-36f3-4ad5-9c57-2b92729f53d4","created_at":"2026-12-03T13:49:23.468394306Z","updated_at":"2026-12-03T13:49:23.468721106Z","submi
+LRCX 200 {"id":"15db3262-8826-40aa-9fdc-1e12131dd211","client_order_id":"d145a37c-2bef-461a-96d3-a7df0392d1a5","created_at":"2026-12-03T13:49:23.845490485Z","updated_at":"2026-12-03T13:49:23.845924556Z","submi
+MDB 200 {"id":"c3dafea9-a4fa-49cd-9c9c-7e04e110fe24","client_order_id":"ac71cc3a-4163-422a-9586-c37480b4608d","created_at":"2026-12-03T13:49:24.223296418Z","updated_at":"2026-12-03T13:49:24.22368422Z","submit
+NTAP 200 {"id":"3704c4c5-638a-4ea2-a7a0-48be3454479e","client_order_id":"e2f4d8cd-1e23-41ac-aaa8-c1b381f7d8e5","created_at":"2026-12-03T13:49:25.046413305Z","updated_at":"2026-12-03T13:49:25.046740225Z","submi
+{
+ "day": "2026-12-03",
+ "from_entry": "entry_2026-12-02.json",
+ "equity": 5801.28,
+ "orders": [
+  {
+   "symbol": "AAOI",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ASST",
+   "qty": 11,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GLXY",
+   "qty": 12,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "MDB": "no price or qty 0",
+  "LITE": "no price or qty 0",
+  "AMD": "no price or qty 0",
+  "LRCX": "no price or qty 0",
+  "NTAP": "no price or qty 0",
+  "BE": "no price or qty 0"
+ },
+ "submitted": true,
+ "at": "2026-12-03 09:35:11.182832-05:00"
+}
+AAOI 200 {"id":"b0ebba63-d65b-4952-a467-7ef680153045","client_order_id":"8beb4bb5-26e6-4b9e-afd6-d5297192c132","created_at":"2026-12-03T14:35:11.52299867Z","updated_at":"2026-12-03T14:35:11.523829206Z","submit
+ASST 200 {"id":"9d8f6f7e-a7c0-4877-8542-e44bb5cc9a24","client_order_id":"2dffddaf-7580-44cc-9b3f-b94e115edd2e","created_at":"2026-12-03T14:35:11.879939596Z","updated_at":"2026-12-03T14:35:11.892214809Z","submi
+GLXY 200 {"id":"1f423b62-7bc2-45e9-b17c-681158c3830d","client_order_id":"d1e7ddd8-4223-4ef1-bd05-259e6a9e8c48","created_at":"2026-12-03T14:35:12.236864959Z","updated_at":"2026-12-03T14:35:12.239725149Z","submi
