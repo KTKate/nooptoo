@@ -177,3 +177,5 @@ CHPT 200 {"id":"b978bce2-76a8-457b-9d47-78b44e380035","client_order_id":"132ce25
 VSXY 200 {"id":"feebea36-5a15-4d5d-bb2a-2ceb4912cf9a","client_order_id":"163770e6-64e4-4e6b-85b7-5614ecabf1c2","created_at":"2026-12-04T14:35:01.924520688Z","updated_at":"2026-12-04T14:35:01.931039717Z","submi
 CBRL 200 {"id":"83fff1e3-6a97-4ff0-b229-3283fa360c01","client_order_id":"4eae82a3-fca8-4741-860a-ece8f520eb72","created_at":"2026-12-04T14:35:02.312175185Z","updated_at":"2026-12-04T14:35:02.321021034Z","submi
 CTRN 200 {"id":"65a7204a-067a-4771-9569-27b8668fd937","client_order_id":"73723abf-ac2f-42d8-acc1-cbc95a322ec2","created_at":"2026-12-04T14:35:02.875688963Z","updated_at":"2026-12-04T14:35:02.921688483Z","submi
+remote: This repository moved. Please use the new location:        
+remote:   https://github.com/KTKate/nooptoo.git        
