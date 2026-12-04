@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-04",
+ "strategy": "blend",
+ "model": "blend_ensemble5_night_2026Q4.txt_jump2026Q4",
+ "ml_top": {
+  "MARA": 0.99919,
+  "IONQ": 0.99758,
+  "METC": 0.99691,
+  "OKLO": 0.99637,
+  "ALM": 0.99624,
+  "QBTS": 0.99624,
+  "WULF": 0.9957,
+  "GLXY": 0.99516,
+  "UMAC": 0.99449,
+  "MU": 0.99422
+ },
+ "uncapped_top": {
+  "MARA": 0.99919,
+  "IONQ": 0.99758,
+  "METC": 0.99691,
+  "OKLO": 0.99637,
+  "ALM": 0.99624,
+  "QBTS": 0.99624,
+  "WULF": 0.9957,
+  "GLXY": 0.99516,
+  "UMAC": 0.99449,
+  "MU": 0.99422
+ },
+ "equity": 6066.02,
+ "orders": [
+  {
+   "symbol": "MARA",
+   "qty": 118,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "IONQ",
+   "qty": 19,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "METC",
+   "qty": 96,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "OKLO",
+   "qty": 30,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "ALM",
+   "qty": 82,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "QBTS",
+   "qty": 63,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "WULF",
+   "qty": 55,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "GLXY",
+   "qty": 58,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "UMAC",
+   "qty": 51,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  }
+ ],
+ "submitted": true,
+ "notional": 5390.56
+}
