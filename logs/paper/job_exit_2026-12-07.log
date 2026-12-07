@@ -1,0 +1,157 @@
+== paper job exit 2026-12-07 08:48:21 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-07",
+ "orders": [
+  {
+   "symbol": "ALM",
+   "qty": 82,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GLXY",
+   "qty": 58,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "IONQ",
+   "qty": 19,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "MARA",
+   "qty": 118,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "METC",
+   "qty": 96,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "OKLO",
+   "qty": 30,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "QBTS",
+   "qty": 63,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "UMAC",
+   "qty": 51,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "WULF",
+   "qty": 55,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+ALM 200 {"id":"d08ed628-e5ac-42cd-b1e5-7b4140d38559","client_order_id":"83beaf33-b66d-4e7d-94e4-805f871c0498","created_at":"2026-12-07T13:48:26.228400526Z","updated_at":"2026-12-07T13:48:26.229702169Z","submi
+GLXY 200 {"id":"2a5d26ed-fde7-4717-a656-8761ee667807","client_order_id":"b3d247cf-d4fa-4da0-9ae5-13bbebc81209","created_at":"2026-12-07T13:48:26.591162563Z","updated_at":"2026-12-07T13:48:26.59149445Z","submit
+IONQ 200 {"id":"129096c3-4efc-4d01-872f-b38dd7d21d46","client_order_id":"053f6722-0ab6-4d22-9ca7-4ef00f56e59f","created_at":"2026-12-07T13:48:27.013856097Z","updated_at":"2026-12-07T13:48:27.014352752Z","submi
+MARA 200 {"id":"5d83a6d5-2ebe-49d6-a533-47b989d28703","client_order_id":"1c83d747-6ef1-4079-8a25-6850095432c5","created_at":"2026-12-07T13:48:27.347951493Z","updated_at":"2026-12-07T13:48:27.348284402Z","submi
+METC 200 {"id":"c838ef8d-0020-483d-b8cb-454269f1555d","client_order_id":"6528b778-ff28-4762-b9b0-39eacc886587","created_at":"2026-12-07T13:48:27.69053422Z","updated_at":"2026-12-07T13:48:27.690878106Z","submit
+OKLO 200 {"id":"e95231f6-a86c-441c-b201-5703859654f0","client_order_id":"a45a284a-2c1c-4d80-9aa0-622330295612","created_at":"2026-12-07T13:48:28.046684018Z","updated_at":"2026-12-07T13:48:28.047101044Z","submi
+QBTS 200 {"id":"9903da67-200f-4fb8-9f2f-507f23c6c483","client_order_id":"0a9ea0f1-f0c8-424f-912a-7fbcd37872e1","created_at":"2026-12-07T13:48:28.40730982Z","updated_at":"2026-12-07T13:48:28.407644472Z","submit
+UMAC 200 {"id":"93d91958-d625-42cd-86eb-6e02c4b9c314","client_order_id":"c0d1c4c1-2707-44ba-bd2d-7bfec32c3247","created_at":"2026-12-07T13:48:28.771789993Z","updated_at":"2026-12-07T13:48:28.772229933Z","submi
+WULF 200 {"id":"cbfad6f0-66ac-4318-93ad-c772df4892c6","client_order_id":"b74a3ad8-cf9b-4073-a314-aec93db1afe8","created_at":"2026-12-07T13:48:29.123952951Z","updated_at":"2026-12-07T13:48:29.124388765Z","submi
+{
+ "day": "2026-12-07",
+ "from_entry": "entry_2026-12-04.json",
+ "equity": 5906.24,
+ "orders": [
+  {
+   "symbol": "MARA",
+   "qty": 32,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "IONQ",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "METC",
+   "qty": 24,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "OKLO",
+   "qty": 7,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ALM",
+   "qty": 21,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "WULF",
+   "qty": 14,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GLXY",
+   "qty": 14,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "UMAC",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "QBTS": "not easy to borrow"
+ },
+ "submitted": true,
+ "at": "2026-12-07 09:38:22.155959-05:00"
+}
+MARA 200 {"id":"f5660ed9-1038-43da-a1c8-19130a91cdd6","client_order_id":"76328358-6722-4524-a075-aef07473d9ca","created_at":"2026-12-07T14:38:22.358009648Z","updated_at":"2026-12-07T14:38:22.360155827Z","submi
+IONQ 200 {"id":"39d5ac73-b3ac-4987-926c-3724938493ff","client_order_id":"d6b5f296-bb19-4abe-96f3-e5fb1f7912dd","created_at":"2026-12-07T14:38:22.749316312Z","updated_at":"2026-12-07T14:38:22.7504951Z","submitt
+METC 200 {"id":"a3150827-50b0-4056-8427-ba0c31dde590","client_order_id":"26bc3e31-4bb5-4535-bfaa-954f8ec64f37","created_at":"2026-12-07T14:38:23.114201193Z","updated_at":"2026-12-07T14:38:23.115696746Z","submi
+OKLO 200 {"id":"e681c128-f36e-4fc6-86af-7a589f0919dd","client_order_id":"f4c2bd6a-575c-4c60-bf37-bba13dd8bd97","created_at":"2026-12-07T14:38:23.472684872Z","updated_at":"2026-12-07T14:38:23.473996559Z","submi
+ALM 200 {"id":"2d05e2f1-a69f-41e9-a30b-3e49f9c6ccf6","client_order_id":"34cef91b-018c-401b-b5bf-40c0dc33ec6e","created_at":"2026-12-07T14:38:23.809756933Z","updated_at":"2026-12-07T14:38:23.810853698Z","submi
+WULF 200 {"id":"75d281c4-6209-4cc8-bba8-1a2e9e25894e","client_order_id":"89276daf-7fe5-4640-9174-1cc941d7528e","created_at":"2026-12-07T14:38:24.167933091Z","updated_at":"2026-12-07T14:38:24.169117037Z","submi
+GLXY 200 {"id":"da79d2cc-14c4-4ead-a4ec-b5234508e751","client_order_id":"cd6c8d5b-622a-44d3-91a6-4b6c6197d3e0","created_at":"2026-12-07T14:38:24.557619985Z","updated_at":"2026-12-07T14:38:24.558815579Z","submi
+UMAC 200 {"id":"acdad6fe-819f-4cff-ae09-6eb86e84287f","client_order_id":"3a873de1-2402-4603-803e-6be6fa2c8e79","created_at":"2026-12-07T14:38:24.908922202Z","updated_at":"2026-12-07T14:38:24.911449934Z","submi
