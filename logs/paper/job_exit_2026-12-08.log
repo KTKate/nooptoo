@@ -1,0 +1,179 @@
+== paper job exit 2026-12-08 08:47:53 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-08",
+ "orders": [
+  {
+   "symbol": "AAOI",
+   "qty": 16,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "AMPX",
+   "qty": 89,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "APLD",
+   "qty": 44,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "AXTI",
+   "qty": 17,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "BKSY",
+   "qty": 39,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CHPT",
+   "qty": 78,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "FCEL",
+   "qty": 64,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "MXL",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "NNE",
+   "qty": 75,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "XE",
+   "qty": 80,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+AAOI 200 {"id":"25db8323-b27a-4d64-998f-446e129e2235","client_order_id":"35d7189d-39ea-4805-8c60-ee4aad07a489","created_at":"2026-12-08T13:47:58.362589575Z","updated_at":"2026-12-08T13:47:58.362945869Z","submi
+AMPX 200 {"id":"f3213502-8a55-4537-bbbb-b9aeac584b62","client_order_id":"e96cff80-3c66-4397-bbaa-3f8b550e1927","created_at":"2026-12-08T13:47:58.773590712Z","updated_at":"2026-12-08T13:47:58.776660487Z","submi
+APLD 200 {"id":"aaf05ecd-d4b7-40a7-be96-e5ee48a9112c","client_order_id":"0bc44c8b-076f-47bb-b89c-bf48fb3ba1d1","created_at":"2026-12-08T13:47:59.133527933Z","updated_at":"2026-12-08T13:47:59.133947152Z","submi
+AXTI 200 {"id":"7c361d47-8135-4f74-9f9c-ae47d4654a04","client_order_id":"c1aecda5-e6a1-4977-bf34-3858b73d4fd7","created_at":"2026-12-08T13:47:59.48574242Z","updated_at":"2026-12-08T13:47:59.486091273Z","submit
+BKSY 200 {"id":"1440c37d-80d4-4644-9cd3-7b8a7af29c6e","client_order_id":"6056b628-83e6-484d-bfab-0156c4cbf93b","created_at":"2026-12-08T13:47:59.828013852Z","updated_at":"2026-12-08T13:47:59.828379421Z","submi
+CHPT 200 {"id":"dfc29631-5e00-4712-ad2b-33d7f3e43474","client_order_id":"2661826b-042c-4750-80b7-c72e2053ae68","created_at":"2026-12-08T13:48:00.239996012Z","updated_at":"2026-12-08T13:48:00.24043469Z","submit
+FCEL 200 {"id":"3c167b32-3ef7-4cac-becc-8283110720ad","client_order_id":"66b78d1b-3474-4a6f-b30a-d7e0b80dab9f","created_at":"2026-12-08T13:48:00.594422647Z","updated_at":"2026-12-08T13:48:00.594882607Z","submi
+MXL 200 {"id":"a51827dd-0aab-42fc-991d-f1837687fd4a","client_order_id":"97489dc4-fc5f-41ba-b924-44ea87905d79","created_at":"2026-12-08T13:48:01.094502524Z","updated_at":"2026-12-08T13:48:01.094921071Z","submi
+NNE 200 {"id":"246113f6-2159-48ab-b7f3-519f9cbb0e55","client_order_id":"926c2d59-4c8c-47ce-9157-3d6a3b9a5f5c","created_at":"2026-12-08T13:48:01.45426968Z","updated_at":"2026-12-08T13:48:01.45465681Z","submitt
+XE 200 {"id":"69ae43e2-c6d6-4a53-b266-f46dbd4ce5b8","client_order_id":"5b29ce8f-f2df-47aa-96b8-61bed9b57076","created_at":"2026-12-08T13:48:01.888015325Z","updated_at":"2026-12-08T13:48:01.888433832Z","submi
+{
+ "day": "2026-12-08",
+ "from_entry": "entry_2026-12-07.json",
+ "equity": 5877.45,
+ "orders": [
+  {
+   "symbol": "CHPT",
+   "qty": 19,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "MXL",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "AAOI",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "AXTI",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "NNE",
+   "qty": 19,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "APLD",
+   "qty": 11,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "FCEL",
+   "qty": 16,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "BKSY",
+   "qty": 9,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "XE",
+   "qty": 20,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "AMPX",
+   "qty": 21,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {},
+ "submitted": true,
+ "at": "2026-12-08 09:34:56.806530-05:00"
+}
+CHPT 200 {"id":"9bbcc920-8b2d-4b0f-adec-87bdb1521861","client_order_id":"7bebe832-af1a-4245-a175-cc8e50ca17bf","created_at":"2026-12-08T14:34:57.150977691Z","updated_at":"2026-12-08T14:34:57.174797551Z","submi
+MXL 200 {"id":"e97fd131-5e6f-4b92-ad92-1cfd4281a25c","client_order_id":"5d6b62bb-a214-4874-9564-dc1c2f794f9f","created_at":"2026-12-08T14:34:57.591589925Z","updated_at":"2026-12-08T14:34:57.593511327Z","submi
+AAOI 200 {"id":"893bf8ca-5be3-4baf-a72a-83bbae0a4a47","client_order_id":"68e15df8-a4f0-4b1d-b1ed-bf768a3fb42f","created_at":"2026-12-08T14:34:57.985015219Z","updated_at":"2026-12-08T14:34:57.986248979Z","submi
+AXTI 200 {"id":"161e9434-d3c8-4514-ad01-812b3a5fac72","client_order_id":"789fdb68-d322-4d61-bb11-52ee16b14e16","created_at":"2026-12-08T14:34:58.330745188Z","updated_at":"2026-12-08T14:34:58.333230787Z","submi
+NNE 200 {"id":"bfb5f0fb-10a5-4d9c-bf7d-c7a5cbe545f0","client_order_id":"bbc50b38-7230-47c2-8721-161c6c757523","created_at":"2026-12-08T14:34:58.679654968Z","updated_at":"2026-12-08T14:34:58.680858183Z","submi
+APLD 200 {"id":"aa37ab40-ada1-48a6-a43c-5b1591dbf41e","client_order_id":"d3a8cae0-01ad-4c46-866c-a82c0bc3fa91","created_at":"2026-12-08T14:34:59.037164758Z","updated_at":"2026-12-08T14:34:59.038518999Z","submi
+FCEL 200 {"id":"70b92379-72de-4341-82a9-a6f8648e863f","client_order_id":"800835f0-10a9-4067-b5a8-5aa5f3da6cdc","created_at":"2026-12-08T14:34:59.391354667Z","updated_at":"2026-12-08T14:34:59.392569449Z","submi
+BKSY 200 {"id":"75170a8e-5746-488b-96a0-8650ce9897ee","client_order_id":"2bf3aad2-22ba-4ea3-9663-25d8ce9e908f","created_at":"2026-12-08T14:34:59.752256926Z","updated_at":"2026-12-08T14:34:59.753657717Z","submi
+XE 200 {"id":"c1f68131-45eb-4bb8-8b02-ae677fcc664d","client_order_id":"bbda85b3-ddc0-40af-9661-f32ad73dad64","created_at":"2026-12-08T14:35:00.195010843Z","updated_at":"2026-12-08T14:35:00.19729584Z","submit
+AMPX 200 {"id":"e942f3cb-f6ad-4efa-99f0-158952fec635","client_order_id":"26d474c9-8f1d-4abb-b494-432e1ed79694","created_at":"2026-12-08T14:35:00.579346121Z","updated_at":"2026-12-08T14:35:00.580729546Z","submi
