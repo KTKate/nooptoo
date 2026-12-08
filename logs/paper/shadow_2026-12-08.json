@@ -1,0 +1,130 @@
+{
+ "day": "2026-12-08",
+ "recorded_at": "2026-12-08 15:56:22.820133-05:00",
+ "news_window": [
+  "2026-12-07 20:45:00+00:00",
+  "2026-12-08 20:45:00+00:00"
+ ],
+ "n_news_symbols": 1459,
+ "smallcap_nonews": {
+  "GDHG": {
+   "loss": 0.2094,
+   "px": 2.5299999713897705
+  },
+  "TRDA": {
+   "loss": 0.1792,
+   "px": 4.9
+  },
+  "LRMR": {
+   "loss": 0.1374,
+   "px": 2.7
+  },
+  "RNAC": {
+   "loss": 0.1339,
+   "px": 5.335
+  },
+  "KXIN": {
+   "loss": 0.1338,
+   "px": 3.95
+  },
+  "BTQ": {
+   "loss": 0.1245,
+   "px": 2.11
+  },
+  "LTGO": {
+   "loss": 0.1156,
+   "px": 12.735
+  },
+  "APMD": {
+   "loss": 0.1142,
+   "px": 17.955
+  },
+  "CTNM": {
+   "loss": 0.1102,
+   "px": 10.25
+  },
+  "TARA": {
+   "loss": 0.1067,
+   "px": 2.805
+  }
+ },
+ "adr_loser": {
+  "JMIA": {
+   "loss": 0.1464,
+   "px": 3.935
+  },
+  "IVA": {
+   "loss": 0.1055,
+   "px": 2.925
+  },
+  "CMPS": {
+   "loss": 0.0769,
+   "px": 8.945
+  },
+  "LEGN": {
+   "loss": 0.0608,
+   "px": 16.915
+  },
+  "DQ": {
+   "loss": 0.0499,
+   "px": 8.665
+  }
+ },
+ "spy_meanrev": {
+  "SPY": {
+   "action": "flat",
+   "px": 724.96,
+   "down3": false,
+   "above5": false
+  },
+  "QQQ": {
+   "action": "flat",
+   "px": 650.5,
+   "down3": false,
+   "above5": false
+  }
+ },
+ "day_short": {
+  "AMD": {
+   "etb": true,
+   "shortable": true
+  },
+  "MXL": {
+   "etb": true,
+   "shortable": true
+  },
+  "AEHR": {
+   "etb": true,
+   "shortable": true
+  },
+  "BE": {
+   "etb": true,
+   "shortable": true
+  },
+  "ENTG": {
+   "etb": true,
+   "shortable": true
+  },
+  "OUST": {
+   "etb": true,
+   "shortable": true
+  },
+  "DELL": {
+   "etb": true,
+   "shortable": true
+  },
+  "STX": {
+   "etb": true,
+   "shortable": true
+  },
+  "MBX": {
+   "etb": true,
+   "shortable": true
+  }
+ },
+ "universe": {
+  "smallcap": 709,
+  "smallcap_priced": 707,
+  "adr": 172
+ }
+}

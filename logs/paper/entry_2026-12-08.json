@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-08",
+ "strategy": "blend",
+ "model": "blend_ensemble5_night_2026Q4.txt_jump2026Q4",
+ "ml_top": {
+  "AMD": 0.99946,
+  "MU": 0.99892,
+  "MXL": 0.99879,
+  "AEHR": 0.99838,
+  "BE": 0.99152,
+  "ENTG": 0.99044,
+  "OUST": 0.98627,
+  "DELL": 0.98627,
+  "STX": 0.98586,
+  "MBX": 0.98573
+ },
+ "uncapped_top": {
+  "AMD": 0.99946,
+  "MU": 0.99892,
+  "MXL": 0.99879,
+  "AEHR": 0.99838,
+  "PENG": 0.99785,
+  "NVTS": 0.99744,
+  "ICHR": 0.99502,
+  "UCTT": 0.99273,
+  "BE": 0.99152,
+  "AAOI": 0.99138
+ },
+ "equity": 5868.05,
+ "orders": [
+  {
+   "symbol": "AMD",
+   "qty": 1,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "MXL",
+   "qty": 14,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "AEHR",
+   "qty": 13,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "BE",
+   "qty": 3,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "ENTG",
+   "qty": 3,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "OUST",
+   "qty": 20,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "DELL",
+   "qty": 1,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "STX",
+   "qty": 1,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "MBX",
+   "qty": 11,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  }
+ ],
+ "submitted": true,
+ "notional": 4571.04
+}
