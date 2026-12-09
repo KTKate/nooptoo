@@ -1,0 +1,104 @@
+{
+ "day": "2026-12-09",
+ "strategy": "blend",
+ "model": "blend_ensemble5_night_2026Q4.txt_jump2026Q4",
+ "ml_top": {
+  "SECZ": 0.99194,
+  "ALMR": 0.99059,
+  "ADRX": 0.98589,
+  "BKV": 0.98212,
+  "FROG": 0.98159,
+  "PLAB": 0.97419,
+  "SRZN": 0.97366,
+  "ASST": 0.96425,
+  "ICHR": 0.95766,
+  "TWLO": 0.95578
+ },
+ "uncapped_top": {
+  "SECZ": 0.99194,
+  "ALMR": 0.99059,
+  "ADRX": 0.98589,
+  "BKV": 0.98212,
+  "FROG": 0.98159,
+  "PLAB": 0.97419,
+  "SRZN": 0.97366,
+  "ASST": 0.96425,
+  "ICHR": 0.95766,
+  "TWLO": 0.95578
+ },
+ "equity": 5984.34,
+ "orders": [
+  {
+   "symbol": "SECZ",
+   "qty": 101,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "ALMR",
+   "qty": 21,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "ADRX",
+   "qty": 42,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "BKV",
+   "qty": 53,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "FROG",
+   "qty": 5,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "PLAB",
+   "qty": 31,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "SRZN",
+   "qty": 18,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "ASST",
+   "qty": 57,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "ICHR",
+   "qty": 23,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "TWLO",
+   "qty": 3,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  }
+ ],
+ "submitted": true,
+ "notional": 5795.29
+}
