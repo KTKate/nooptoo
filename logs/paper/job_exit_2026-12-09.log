@@ -1,0 +1,136 @@
+== paper job exit 2026-12-09 08:47:57 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-09",
+ "orders": [
+  {
+   "symbol": "AEHR",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "AMD",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "BE",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "DELL",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ENTG",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "MBX",
+   "qty": 11,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "MXL",
+   "qty": 14,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "OUST",
+   "qty": 20,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "STX",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+AEHR 200 {"id":"e195de2e-6cf2-4901-b83a-1b0e0981b50b","client_order_id":"e2b5d680-1a0c-497c-8b81-ffa56f2d1e51","created_at":"2026-12-09T13:48:02.042661269Z","updated_at":"2026-12-09T13:48:02.043135611Z","submi
+AMD 200 {"id":"5503a28d-26ca-48c5-b05c-7a582723d8e1","client_order_id":"e58df942-f3c3-48a6-929b-5e23ab5861d9","created_at":"2026-12-09T13:48:02.382682326Z","updated_at":"2026-12-09T13:48:02.387107403Z","submi
+BE 200 {"id":"52b1e2f9-9b21-4db3-835e-623829d3218e","client_order_id":"5e5fb314-4661-4adc-b816-1d9f693aa4d2","created_at":"2026-12-09T13:48:02.711589701Z","updated_at":"2026-12-09T13:48:02.712594689Z","submi
+DELL 200 {"id":"3db2bebf-35a0-43dd-8881-2c13f59a4b5d","client_order_id":"6d45c91a-d144-44f6-b9d2-007f176ea10e","created_at":"2026-12-09T13:48:03.17456398Z","updated_at":"2026-12-09T13:48:03.177661285Z","submit
+ENTG 200 {"id":"784c5bfb-9c7c-45b4-8a90-a60bf2dcea8a","client_order_id":"e670bebb-9990-4468-a2b0-00bdae3cdd04","created_at":"2026-12-09T13:48:03.616794091Z","updated_at":"2026-12-09T13:48:03.617186289Z","submi
+MBX 200 {"id":"b160566c-d152-4ffd-b7ee-d043a5b1606c","client_order_id":"30e287fe-0acf-4433-916c-356dbe2c1508","created_at":"2026-12-09T13:48:03.981131012Z","updated_at":"2026-12-09T13:48:03.981588718Z","submi
+MXL 200 {"id":"c75b76e7-bae9-4998-8785-70fddd78d977","client_order_id":"106cfe30-97a0-47c7-92c0-a280ecdc8f60","created_at":"2026-12-09T13:48:04.314111437Z","updated_at":"2026-12-09T13:48:04.314541692Z","submi
+OUST 200 {"id":"48a0bd99-d658-4d01-92b9-46bf90c84f16","client_order_id":"e599d876-4231-41ad-8389-2b8cf40ff4af","created_at":"2026-12-09T13:48:04.68567016Z","updated_at":"2026-12-09T13:48:04.686039555Z","submit
+STX 200 {"id":"5b5389fd-f8f2-40d4-802c-651f48da91dd","client_order_id":"0a7b912c-4c4d-488d-aabb-cf7c59ca6532","created_at":"2026-12-09T13:48:05.033227622Z","updated_at":"2026-12-09T13:48:05.033594372Z","submi
+{
+ "day": "2026-12-09",
+ "from_entry": "entry_2026-12-08.json",
+ "equity": 6016.79,
+ "orders": [
+  {
+   "symbol": "MXL",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "AEHR",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ENTG",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "OUST",
+   "qty": 5,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "MBX",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "AMD": "no price or qty 0",
+  "BE": "no price or qty 0",
+  "DELL": "no price or qty 0",
+  "STX": "no price or qty 0"
+ },
+ "submitted": true,
+ "at": "2026-12-09 09:33:05.000808-05:00"
+}
+MXL 200 {"id":"84686a16-ca34-46b7-a198-cecfd568b8de","client_order_id":"9c797e87-b070-4e6c-9a18-4847101ff860","created_at":"2026-12-09T14:33:05.377139197Z","updated_at":"2026-12-09T14:33:05.378040299Z","submi
+AEHR 200 {"id":"944a5153-2d1f-4415-9b79-3a2f9b0e4332","client_order_id":"a67dd57c-04c7-47ca-b3d8-81da1ee0fc9b","created_at":"2026-12-09T14:33:05.904348899Z","updated_at":"2026-12-09T14:33:05.906961638Z","submi
+ENTG 200 {"id":"7b5323e2-6e61-4cce-b74e-fabbb9d506d9","client_order_id":"7e41b07e-e4f6-4b72-8dd3-0a7258719db7","created_at":"2026-12-09T14:33:06.34515232Z","updated_at":"2026-12-09T14:33:06.346228785Z","submit
+OUST 200 {"id":"bed41938-0831-4d0f-8916-ac9e5a4007a0","client_order_id":"1fc007f0-65cd-49ab-95a7-ad0fb5ee2faf","created_at":"2026-12-09T14:33:06.582337822Z","updated_at":"2026-12-09T14:33:06.58432308Z","submit
+MBX 200 {"id":"51f52791-b9d4-4cbf-a875-a9ebf3004ab2","client_order_id":"c8c62e65-5215-49a6-a73e-8758fc95efc3","created_at":"2026-12-09T14:33:06.979936746Z","updated_at":"2026-12-09T14:33:06.998366942Z","submi
