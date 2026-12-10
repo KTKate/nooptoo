@@ -1,0 +1,166 @@
+== paper job exit 2026-12-10 08:48:06 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-10",
+ "orders": [
+  {
+   "symbol": "ADRX",
+   "qty": 42,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ALMR",
+   "qty": 21,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ASST",
+   "qty": 57,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "BKV",
+   "qty": 53,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "FROG",
+   "qty": 5,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ICHR",
+   "qty": 23,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "PLAB",
+   "qty": 31,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SECZ",
+   "qty": 101,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SRZN",
+   "qty": 18,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "TWLO",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+ADRX 200 {"id":"4dca7789-9080-46ee-a278-c201914c349a","client_order_id":"67a6ca0a-0a3f-4dfc-a723-4b0e18209d8f","created_at":"2026-12-10T13:48:13.02850172Z","updated_at":"2026-12-10T13:48:13.028898656Z","submit
+ALMR 200 {"id":"e18ca4a0-4336-456f-aa5d-19f8ea1ad549","client_order_id":"7c88f665-3631-4627-b401-4eccb6c63dbd","created_at":"2026-12-10T13:48:13.383880393Z","updated_at":"2026-12-10T13:48:13.384272401Z","submi
+ASST 200 {"id":"7aeaae3e-5a43-4a11-8439-0f5356ed66c2","client_order_id":"da7b0482-aa26-4ca6-a7cf-a2d5ade87fce","created_at":"2026-12-10T13:48:13.720996532Z","updated_at":"2026-12-10T13:48:13.721599266Z","submi
+BKV 200 {"id":"8553be89-49e5-48a0-825c-3d80761d0df2","client_order_id":"333938ce-32df-49c6-a78d-44bb6dcfcc5d","created_at":"2026-12-10T13:48:14.06223848Z","updated_at":"2026-12-10T13:48:14.062637108Z","submit
+FROG 200 {"id":"fa90ec18-2d92-4e69-ada4-faa5c3484994","client_order_id":"9e36387a-9c02-42bc-9dca-a23733af7ad3","created_at":"2026-12-10T13:48:14.416173017Z","updated_at":"2026-12-10T13:48:14.416524904Z","submi
+ICHR 200 {"id":"f5e14544-b04a-4486-9f96-a71f712a89ff","client_order_id":"9d8829ac-645f-407d-8b80-88ab94d1adf7","created_at":"2026-12-10T13:48:14.815597209Z","updated_at":"2026-12-10T13:48:14.816014424Z","submi
+PLAB 200 {"id":"b1f1298c-efb4-425c-b7ad-ffc8aab7cc5b","client_order_id":"2a379fd2-0d00-4e0d-82f0-a3630fffbe90","created_at":"2026-12-10T13:48:15.216009523Z","updated_at":"2026-12-10T13:48:15.216378877Z","submi
+SECZ 200 {"id":"585fc97f-bb19-4ac5-8aa5-c22183e72788","client_order_id":"5411f4b8-3520-4013-b299-9a03bf3cb935","created_at":"2026-12-10T13:48:16.11726623Z","updated_at":"2026-12-10T13:48:16.117723506Z","submit
+SRZN 200 {"id":"f3f32dec-5496-487f-a226-99e9ad623c07","client_order_id":"1a831460-736e-4f87-a16a-22d1c34d319a","created_at":"2026-12-10T13:48:16.462271203Z","updated_at":"2026-12-10T13:48:16.462630511Z","submi
+TWLO 200 {"id":"83d4288b-1f71-47d2-98de-922c554267c3","client_order_id":"085140f0-5836-447e-9373-a25622ece4c5","created_at":"2026-12-10T13:48:16.886371779Z","updated_at":"2026-12-10T13:48:16.886727213Z","submi
+{
+ "day": "2026-12-10",
+ "from_entry": "entry_2026-12-09.json",
+ "equity": 5884.92,
+ "orders": [
+  {
+   "symbol": "ALMR",
+   "qty": 5,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ADRX",
+   "qty": 10,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "BKV",
+   "qty": 12,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "FROG",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "PLAB",
+   "qty": 7,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SRZN",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ASST",
+   "qty": 14,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ICHR",
+   "qty": 5,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "SECZ": "not easy to borrow",
+  "TWLO": "no price or qty 0"
+ },
+ "submitted": true,
+ "at": "2026-12-10 09:34:30.011337-05:00"
+}
+ALMR 200 {"id":"e562d80c-4828-4e5e-984e-b7d81de14d97","client_order_id":"10a51f72-19db-445b-9abc-a929e17b560e","created_at":"2026-12-10T14:34:30.358344741Z","updated_at":"2026-12-10T14:34:30.359341576Z","submi
+ADRX 200 {"id":"1ed3dd80-67d7-4860-a954-ef67aba0d25f","client_order_id":"4756828a-855b-4ffe-829e-f56ccdb08c97","created_at":"2026-12-10T14:34:30.698392277Z","updated_at":"2026-12-10T14:34:30.70162763Z","submit
+BKV 200 {"id":"74256bdd-b8d2-4178-9e30-6d24a28da9fd","client_order_id":"ac89a8a8-bd90-46f9-9d66-273fc953dcb3","created_at":"2026-12-10T14:34:31.057077019Z","updated_at":"2026-12-10T14:34:31.058239593Z","submi
+FROG 200 {"id":"8b131fd8-9372-4a22-8b94-19f00f5430f4","client_order_id":"e926c649-27cd-44f9-80ba-5cc631022b40","created_at":"2026-12-10T14:34:31.502874743Z","updated_at":"2026-12-10T14:34:31.504056455Z","submi
+PLAB 200 {"id":"22e47dfe-2cae-4fbb-b746-59d72f8f5236","client_order_id":"f2391920-83c5-4de5-80f0-60d4022fb6fc","created_at":"2026-12-10T14:34:31.874824673Z","updated_at":"2026-12-10T14:34:31.875993045Z","submi
+SRZN 200 {"id":"5b50a849-9d7f-40fa-a72c-23f588c7d05e","client_order_id":"3f2c053e-b9e4-498c-b1ff-3211b3781196","created_at":"2026-12-10T14:34:32.254003867Z","updated_at":"2026-12-10T14:34:32.255267893Z","submi
+ASST 200 {"id":"229e1a2a-6fca-49b7-aa0f-22028b2cbedb","client_order_id":"0f60a57f-bbc7-4e13-84cc-2e0d6a2e9b5f","created_at":"2026-12-10T14:34:32.648694198Z","updated_at":"2026-12-10T14:34:32.649789732Z","submi
+ICHR 200 {"id":"55a4bd2a-355f-4efc-bcb6-2f7b764ba4ed","client_order_id":"0cd280a7-ca2a-4ea3-a0d4-d37ce22fa321","created_at":"2026-12-10T14:34:33.007801404Z","updated_at":"2026-12-10T14:34:33.008928956Z","submi
