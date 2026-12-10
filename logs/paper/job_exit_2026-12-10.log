@@ -164,3 +164,5 @@ PLAB 200 {"id":"22e47dfe-2cae-4fbb-b746-59d72f8f5236","client_order_id":"f239192
 SRZN 200 {"id":"5b50a849-9d7f-40fa-a72c-23f588c7d05e","client_order_id":"3f2c053e-b9e4-498c-b1ff-3211b3781196","created_at":"2026-12-10T14:34:32.254003867Z","updated_at":"2026-12-10T14:34:32.255267893Z","submi
 ASST 200 {"id":"229e1a2a-6fca-49b7-aa0f-22028b2cbedb","client_order_id":"0f60a57f-bbc7-4e13-84cc-2e0d6a2e9b5f","created_at":"2026-12-10T14:34:32.648694198Z","updated_at":"2026-12-10T14:34:32.649789732Z","submi
 ICHR 200 {"id":"55a4bd2a-355f-4efc-bcb6-2f7b764ba4ed","client_order_id":"0cd280a7-ca2a-4ea3-a0d4-d37ce22fa321","created_at":"2026-12-10T14:34:33.007801404Z","updated_at":"2026-12-10T14:34:33.008928956Z","submi
+remote: This repository moved. Please use the new location:        
+remote:   https://github.com/KTKate/nooptoo.git        
