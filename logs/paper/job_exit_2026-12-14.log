@@ -1,0 +1,179 @@
+== paper job exit 2026-12-14 08:49:44 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-14",
+ "orders": [
+  {
+   "symbol": "AVA",
+   "qty": 15,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CUBE",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CYPH",
+   "qty": 59,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "EIX",
+   "qty": 9,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "FE",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GLPI",
+   "qty": 15,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "MUR",
+   "qty": 21,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "NOG",
+   "qty": 30,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "NWN",
+   "qty": 11,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "PR",
+   "qty": 30,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+AVA 200 {"id":"eee139ec-20d7-4972-90de-a5d85dd987ae","client_order_id":"2f8a311f-29b4-4efd-86bd-07d0fb5d1a4b","created_at":"2026-12-14T13:49:48.605211086Z","updated_at":"2026-12-14T13:49:48.605683215Z","submi
+CUBE 200 {"id":"52f30042-46c3-4034-b4a7-4189152e609e","client_order_id":"9c4ddf52-e5a5-40db-b9a2-1823e5ffe0f0","created_at":"2026-12-14T13:49:48.918300952Z","updated_at":"2026-12-14T13:49:48.918719389Z","submi
+CYPH 200 {"id":"462be029-7582-45e6-a6a3-3667cfcf47bf","client_order_id":"752c9e42-3de0-4adf-b203-69639d31956a","created_at":"2026-12-14T13:49:49.278010266Z","updated_at":"2026-12-14T13:49:49.278433901Z","submi
+EIX 200 {"id":"f14b54c1-ad0e-4aa3-8288-36e407487ffc","client_order_id":"d58a08df-c961-40ff-91e6-12f81d385243","created_at":"2026-12-14T13:49:49.61836629Z","updated_at":"2026-12-14T13:49:49.618754252Z","submit
+FE 200 {"id":"4a87ec67-2c9c-4c9f-a289-8c0e0af973f5","client_order_id":"abba8265-c7a4-43e9-98da-603bc9c8a25d","created_at":"2026-12-14T13:49:49.949685639Z","updated_at":"2026-12-14T13:49:49.950037357Z","submi
+GLPI 200 {"id":"d7e416f7-0fb0-46d2-a4ad-686c87b726e2","client_order_id":"d2835d37-591c-4c60-900e-30ed99d96789","created_at":"2026-12-14T13:49:50.306857026Z","updated_at":"2026-12-14T13:49:50.307222124Z","submi
+MUR 200 {"id":"86454f2e-cf19-49cd-a3cc-102f2e5f195c","client_order_id":"c1a0e6fc-888a-4200-93ca-97ccd2a37b6b","created_at":"2026-12-14T13:49:50.652868444Z","updated_at":"2026-12-14T13:49:50.653378639Z","submi
+NOG 200 {"id":"8d6ee366-f40a-47df-8bf8-a45fa59fd4cd","client_order_id":"2da02e50-a35a-46fc-8e1e-9fb359266130","created_at":"2026-12-14T13:49:51.001936866Z","updated_at":"2026-12-14T13:49:51.002360802Z","submi
+NWN 200 {"id":"a74e2717-9886-4e82-8ca1-3650fd4b577c","client_order_id":"5f515f84-31b6-4513-b9fe-8bf9ed167d71","created_at":"2026-12-14T13:49:51.327855505Z","updated_at":"2026-12-14T13:49:51.328264778Z","submi
+PR 200 {"id":"150bda58-f5b9-4d34-baf2-d2310be6f932","client_order_id":"bb0063a2-a4df-48ae-946f-e2c71be703cc","created_at":"2026-12-14T13:49:51.657726261Z","updated_at":"2026-12-14T13:49:51.658156667Z","submi
+{
+ "day": "2026-12-14",
+ "from_entry": "entry_2026-12-11.json",
+ "equity": 5898.6,
+ "orders": [
+  {
+   "symbol": "MUR",
+   "qty": 5,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "NOG",
+   "qty": 7,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CYPH",
+   "qty": 14,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "PR",
+   "qty": 7,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "FE",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "AVA",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CUBE",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "EIX",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "NWN",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GLPI",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {},
+ "submitted": true,
+ "at": "2026-12-14 09:38:45.131342-05:00"
+}
+MUR 200 {"id":"344f927c-145d-4c40-a078-7010d29d886f","client_order_id":"404da8d5-3d58-44d3-9014-bb102d8e360c","created_at":"2026-12-14T14:38:45.480532646Z","updated_at":"2026-12-14T14:38:45.481617643Z","submi
+NOG 200 {"id":"9aaebded-8c92-4adb-b3cf-95898c33d22a","client_order_id":"7baec403-76e5-41d3-9341-4ee9f6fef74d","created_at":"2026-12-14T14:38:45.82039573Z","updated_at":"2026-12-14T14:38:45.821737763Z","submit
+CYPH 200 {"id":"5fd22912-da9d-4da8-857c-22414a4f23a2","client_order_id":"64e88273-3ba4-4f00-9e2e-ec9cf370576f","created_at":"2026-12-14T14:38:46.149123011Z","updated_at":"2026-12-14T14:38:46.150505495Z","submi
+PR 200 {"id":"e8598bbb-d12f-44bb-bf79-55b2425fd042","client_order_id":"709acf5a-24d3-4f38-ac38-d6e17515e27c","created_at":"2026-12-14T14:38:46.49144853Z","updated_at":"2026-12-14T14:38:46.492818585Z","submit
+FE 200 {"id":"664119b8-ded4-4f4e-8298-aac0c6c90464","client_order_id":"f44c284a-ae21-40b5-a940-4a8d980ffe52","created_at":"2026-12-14T14:38:46.83040845Z","updated_at":"2026-12-14T14:38:46.831800397Z","submit
+AVA 200 {"id":"2e748aa6-ccb9-4c1d-aad1-e5195950364c","client_order_id":"1e372543-2552-4f4f-ab6d-37a396fdf646","created_at":"2026-12-14T14:38:47.174903923Z","updated_at":"2026-12-14T14:38:47.183903061Z","submi
+CUBE 200 {"id":"50928e9f-3da4-44ab-90f5-deda39fd78f2","client_order_id":"5fd42f87-e160-4357-a899-5ee044a45321","created_at":"2026-12-14T14:38:47.540550433Z","updated_at":"2026-12-14T14:38:47.5419818Z","submitt
+EIX 200 {"id":"3b12980c-a8b2-497e-8ee3-7fb55b8125fa","client_order_id":"49bffe24-45a2-4897-9403-0d0b298ce9a8","created_at":"2026-12-14T14:38:47.888791644Z","updated_at":"2026-12-14T14:38:47.890204804Z","submi
+NWN 200 {"id":"c9ab03d6-ecfc-4340-b7d4-4fa838952b35","client_order_id":"0eab75d8-db84-41c1-a072-4207d8bc0fc6","created_at":"2026-12-14T14:38:48.210443102Z","updated_at":"2026-12-14T14:38:48.255687418Z","submi
+GLPI 200 {"id":"a0fcdd6c-d26c-4469-91f7-6326a97cf8c8","client_order_id":"97b2205c-a9de-4e8c-8852-8d86e7a22044","created_at":"2026-12-14T14:38:48.662397884Z","updated_at":"2026-12-14T14:38:48.671605235Z","submi
