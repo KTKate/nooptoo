@@ -1,0 +1,166 @@
+== paper job exit 2026-12-15 08:49:29 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-15",
+ "orders": [
+  {
+   "symbol": "APH",
+   "qty": 8,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ASST",
+   "qty": 70,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "BOT",
+   "qty": 34,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CRGY",
+   "qty": 64,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CRH",
+   "qty": 6,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CRWV",
+   "qty": 14,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "IMMX",
+   "qty": 88,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "IMNM",
+   "qty": 41,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "RH",
+   "qty": 10,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "USAR",
+   "qty": 107,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+APH 200 {"id":"18b42c1b-a3c5-4207-bd70-0e3609bf1cfa","client_order_id":"03df9141-9442-48f5-9b35-de220cd0c669","created_at":"2026-12-15T13:49:32.637643995Z","updated_at":"2026-12-15T13:49:32.638051557Z","submi
+ASST 200 {"id":"753199d1-39a2-477d-bb7c-fa466afb683d","client_order_id":"2307f049-a055-4d71-ae43-143286a7a314","created_at":"2026-12-15T13:49:32.964668321Z","updated_at":"2026-12-15T13:49:32.965048852Z","submi
+BOT 200 {"id":"9212d537-99c1-4913-9560-d8e2bf9c1a12","client_order_id":"0d44b30b-e38a-4516-a9e7-a78be67fee2d","created_at":"2026-12-15T13:49:33.286067039Z","updated_at":"2026-12-15T13:49:33.286598927Z","submi
+CRGY 200 {"id":"7bf0fa91-4a07-4db0-8dd8-009455c1940d","client_order_id":"c1c96a24-a49c-4456-b0ba-aeda38c9bd80","created_at":"2026-12-15T13:49:33.658476403Z","updated_at":"2026-12-15T13:49:33.658906118Z","submi
+CRH 200 {"id":"fe6d4eba-c9b2-4bbb-b492-158d66cddeda","client_order_id":"457ad179-4508-4815-84b0-0da3373bf0d0","created_at":"2026-12-15T13:49:33.968887871Z","updated_at":"2026-12-15T13:49:33.96930088Z","submit
+CRWV 200 {"id":"9dbe67c0-1c9d-4187-a503-48b7a32ec735","client_order_id":"2f5e1281-119c-40ba-a684-3792a261480d","created_at":"2026-12-15T13:49:34.300781812Z","updated_at":"2026-12-15T13:49:34.301184436Z","submi
+IMMX 200 {"id":"9fddca60-0771-487f-abf2-7ee6b55d470f","client_order_id":"da63b0c9-73e3-4dd6-83c3-231fb946be77","created_at":"2026-12-15T13:49:34.633284425Z","updated_at":"2026-12-15T13:49:34.633625187Z","submi
+IMNM 200 {"id":"4581b394-39c2-48ea-9a65-c04e2cc950c4","client_order_id":"fd5f8084-7d10-4364-9ac1-6dad248d03f6","created_at":"2026-12-15T13:49:34.964968632Z","updated_at":"2026-12-15T13:49:34.965428632Z","submi
+RH 200 {"id":"a488d87b-301d-45d7-839a-3a8ba1cc6ed8","client_order_id":"ceeb2bc8-030f-4f5e-b4f7-ca2df7376fb6","created_at":"2026-12-15T13:49:35.354325807Z","updated_at":"2026-12-15T13:49:35.354775632Z","submi
+USAR 200 {"id":"59f20d3c-d869-4677-b6b0-6b3ad7b184a6","client_order_id":"31a25784-7d45-4cdc-9380-fa552efd2be0","created_at":"2026-12-15T13:49:35.711172307Z","updated_at":"2026-12-15T13:49:35.711552307Z","submi
+{
+ "day": "2026-12-15",
+ "from_entry": "entry_2026-12-14.json",
+ "equity": 5966.89,
+ "orders": [
+  {
+   "symbol": "IMNM",
+   "qty": 10,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ASST",
+   "qty": 18,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CRWV",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "RH",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CRH",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "APH",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CRGY",
+   "qty": 16,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "IMMX",
+   "qty": 21,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "USAR": "not easy to borrow",
+  "BOT": "not easy to borrow"
+ },
+ "submitted": true,
+ "at": "2026-12-15 09:35:33.601488-05:00"
+}
+IMNM 200 {"id":"49021991-9c37-4527-9b35-e503b6e42072","client_order_id":"221aa2d4-6cce-4b83-9c42-9eae8ba7bd3d","created_at":"2026-12-15T14:35:34.023515712Z","updated_at":"2026-12-15T14:35:34.024476403Z","submi
+ASST 200 {"id":"937c505d-171e-47c9-83a8-f81e9da4f994","client_order_id":"0871ac46-a07c-4acc-9147-56b1c2caba27","created_at":"2026-12-15T14:35:34.631759712Z","updated_at":"2026-12-15T14:35:34.63301805Z","submit
+CRWV 200 {"id":"2184b842-7bbf-43e4-8311-832b0f31facc","client_order_id":"514c40ab-ef10-4918-ad1d-c1df92f43edb","created_at":"2026-12-15T14:35:35.100523464Z","updated_at":"2026-12-15T14:35:35.106024695Z","submi
+RH 200 {"id":"802005c4-1a92-4a8d-8cb4-4b50fd06ea7d","client_order_id":"4c376246-43a1-4338-a2a6-6e22e05416e1","created_at":"2026-12-15T14:35:35.470419915Z","updated_at":"2026-12-15T14:35:35.473772013Z","submi
+CRH 200 {"id":"3c21d78c-b1e7-45aa-baa5-fc8ff4b7d621","client_order_id":"e7833653-8914-4613-bd2b-82f3639c93f0","created_at":"2026-12-15T14:35:35.805764869Z","updated_at":"2026-12-15T14:35:35.807907543Z","submi
+APH 200 {"id":"6fe1c67f-b2f3-4816-be32-b91b9b0afcbc","client_order_id":"5e722453-0696-4c83-9a84-d71cb4ed0171","created_at":"2026-12-15T14:35:36.311437664Z","updated_at":"2026-12-15T14:35:36.313694179Z","submi
+CRGY 200 {"id":"8536fcaf-c3b9-4627-b1d8-9f19886f94fa","client_order_id":"29afeb96-322b-4d77-b3ac-7c32d1446639","created_at":"2026-12-15T14:35:36.826675787Z","updated_at":"2026-12-15T14:35:36.828147635Z","submi
+IMMX 200 {"id":"8472c232-8120-4818-92d5-1d062a0080e6","client_order_id":"814e9df9-c99f-4aaf-b66a-dd58d90f2bbf","created_at":"2026-12-15T14:35:37.19553371Z","updated_at":"2026-12-15T14:35:37.19707352Z","submitt
