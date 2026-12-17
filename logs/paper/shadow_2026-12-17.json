@@ -1,0 +1,134 @@
+{
+ "day": "2026-12-17",
+ "recorded_at": "2026-12-17 15:56:20.014603-05:00",
+ "news_window": [
+  "2026-12-16 20:45:00+00:00",
+  "2026-12-17 20:45:00+00:00"
+ ],
+ "n_news_symbols": 1536,
+ "smallcap_nonews": {
+  "NWCL": {
+   "loss": 0.224,
+   "px": 2.165
+  },
+  "CD": {
+   "loss": 0.1229,
+   "px": 4.605
+  },
+  "BIII": {
+   "loss": 0.0974,
+   "px": 7.690000057220459
+  },
+  "AGCC": {
+   "loss": 0.0939,
+   "px": 9.36
+  },
+  "LUNG": {
+   "loss": 0.0755,
+   "px": 3.06
+  },
+  "BETR": {
+   "loss": 0.0641,
+   "px": 10.08
+  },
+  "GRML": {
+   "loss": 0.0472,
+   "px": 3.935
+  },
+  "RPAY": {
+   "loss": 0.046,
+   "px": 3.215
+  },
+  "KRRO": {
+   "loss": 0.0459,
+   "px": 10.800000190734863
+  },
+  "CLAR": {
+   "loss": 0.0428,
+   "px": 4.25
+  }
+ },
+ "adr_loser": {
+  "ATAT": {
+   "loss": 0.0292,
+   "px": 37.365
+  },
+  "HTHT": {
+   "loss": 0.0257,
+   "px": 51.725
+  },
+  "MLCO": {
+   "loss": 0.0255,
+   "px": 3.635
+  },
+  "JOYY": {
+   "loss": 0.0248,
+   "px": 80.31
+  },
+  "TIGR": {
+   "loss": 0.0234,
+   "px": 4.375
+  }
+ },
+ "spy_meanrev": {
+  "SPY": {
+   "action": "flat",
+   "px": 718.095,
+   "down3": false,
+   "above5": true
+  },
+  "QQQ": {
+   "action": "flat",
+   "px": 666.55,
+   "down3": false,
+   "above5": true
+  }
+ },
+ "day_short": {
+  "VSAT": {
+   "etb": true,
+   "shortable": true
+  },
+  "GPRK": {
+   "etb": false,
+   "shortable": false
+  },
+  "FNKO": {
+   "etb": true,
+   "shortable": true
+  },
+  "REPX": {
+   "etb": true,
+   "shortable": true
+  },
+  "DK": {
+   "etb": true,
+   "shortable": true
+  },
+  "DCO": {
+   "etb": true,
+   "shortable": true
+  },
+  "BLBD": {
+   "etb": true,
+   "shortable": true
+  },
+  "CRK": {
+   "etb": true,
+   "shortable": true
+  },
+  "VG": {
+   "etb": true,
+   "shortable": true
+  },
+  "TDC": {
+   "etb": true,
+   "shortable": true
+  }
+ },
+ "universe": {
+  "smallcap": 693,
+  "smallcap_priced": 689,
+  "adr": 170
+ }
+}
