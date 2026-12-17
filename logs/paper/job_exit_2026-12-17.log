@@ -171,3 +171,5 @@ GL 200 {"id":"b289cfc7-36ab-47d3-a34f-ccaf98fca2b3","client_order_id":"b113dd8c-
 STAA 200 {"id":"1f65a096-7f87-4a9f-9e55-415f2a0bf43a","client_order_id":"57c75a9d-4b47-4a44-ab05-71a959e4eba5","created_at":"2026-12-17T14:35:25.47531811Z","updated_at":"2026-12-17T14:35:25.476717609Z","submit
 EQNR 200 {"id":"3df0c4e9-507c-4a69-a573-9a676592f085","client_order_id":"07eda93a-c757-4e52-a8b3-f21732e77ab1","created_at":"2026-12-17T14:35:25.877696768Z","updated_at":"2026-12-17T14:35:25.89951144Z","submit
 DINO 200 {"id":"f652b634-6e2f-430d-97d7-9405337ab261","client_order_id":"edbda2bd-849a-442b-b48e-299140ee800b","created_at":"2026-12-17T14:35:26.346878451Z","updated_at":"2026-12-17T14:35:26.348394375Z","submi
+remote: This repository moved. Please use the new location:        
+remote:   https://github.com/KTKate/nooptoo.git        
