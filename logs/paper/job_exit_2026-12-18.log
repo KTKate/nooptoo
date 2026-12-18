@@ -164,3 +164,5 @@ BLBD 200 {"id":"51f7dfab-f052-4fe6-a700-46376f18b555","client_order_id":"8eda242
 CRK 200 {"id":"eb4b02bd-3241-4656-98f6-f39a17fb7893","client_order_id":"26ef16b8-067b-46aa-923a-b2b787056776","created_at":"2026-12-18T14:35:26.323476633Z","updated_at":"2026-12-18T14:35:26.324965195Z","submi
 VG 200 {"id":"18262b90-844a-44ff-8b06-6fcf8f422b98","client_order_id":"87a3d5fd-f445-401b-930c-7e553917f782","created_at":"2026-12-18T14:35:26.868217875Z","updated_at":"2026-12-18T14:35:26.882953549Z","submi
 TDC 200 {"id":"42963c1e-c61f-4d8e-a072-9cf58c3dcf10","client_order_id":"4cc97a7c-11a2-4685-aeb0-4bba112312d8","created_at":"2026-12-18T14:35:27.386246819Z","updated_at":"2026-12-18T14:35:27.395081982Z","submi
+remote: This repository moved. Please use the new location:        
+remote:   https://github.com/KTKate/nooptoo.git        
