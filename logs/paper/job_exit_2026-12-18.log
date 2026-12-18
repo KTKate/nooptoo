@@ -1,0 +1,166 @@
+== paper job exit 2026-12-18 08:49:30 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-18",
+ "orders": [
+  {
+   "symbol": "BLBD",
+   "qty": 16,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CRK",
+   "qty": 59,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "DCO",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "DK",
+   "qty": 11,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "FNKO",
+   "qty": 88,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GPRK",
+   "qty": 78,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "REPX",
+   "qty": 17,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "TDC",
+   "qty": 19,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "VG",
+   "qty": 56,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "VSAT",
+   "qty": 9,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+BLBD 200 {"id":"fc11aea2-41e7-41e0-96fd-1cf24cd406e0","client_order_id":"0e3d0daa-b15d-4cc5-9f87-e9220e74f4a3","created_at":"2026-12-18T13:49:34.360350065Z","updated_at":"2026-12-18T13:49:34.360748413Z","submi
+CRK 200 {"id":"24902964-5f2c-424e-a4e2-bde4079a7e6d","client_order_id":"c3348922-8fb1-4bff-9e13-3c6d02417696","created_at":"2026-12-18T13:49:34.665913771Z","updated_at":"2026-12-18T13:49:34.66633269Z","submit
+DCO 200 {"id":"9c7f4340-c1c7-4c75-8ea0-4383dcfa3eb1","client_order_id":"220ae285-fbbc-44f2-9d10-e29af8035ef9","created_at":"2026-12-18T13:49:34.96895203Z","updated_at":"2026-12-18T13:49:34.96937243Z","submitt
+DK 200 {"id":"f9852111-8cdd-4bb4-a7a7-3d3f1c6d4b2e","client_order_id":"203053e2-7bcd-4ea3-ae32-ad438c31f1b8","created_at":"2026-12-18T13:49:35.28249217Z","updated_at":"2026-12-18T13:49:35.282933883Z","submit
+FNKO 200 {"id":"e88608c4-0415-4d98-b74c-4cb7ef479510","client_order_id":"c78936ea-e922-45f1-9ac4-85ee5e5da28e","created_at":"2026-12-18T13:49:35.589363668Z","updated_at":"2026-12-18T13:49:35.589726693Z","submi
+GPRK 200 {"id":"80d24984-948a-4a5f-9e79-73e215af9790","client_order_id":"0528290c-6e3a-487e-89d5-1b23c2e44ea7","created_at":"2026-12-18T13:49:35.941476108Z","updated_at":"2026-12-18T13:49:35.942001055Z","submi
+REPX 200 {"id":"5040a97f-47ee-42e9-9bb8-dfa9704c71f5","client_order_id":"935402aa-717a-4fe1-828b-c38ee2703958","created_at":"2026-12-18T13:49:36.287598522Z","updated_at":"2026-12-18T13:49:36.29545711Z","submit
+TDC 200 {"id":"1ddf4739-953d-4485-ae60-ec44d047f435","client_order_id":"d262f03d-3710-4d03-959a-183ac1987033","created_at":"2026-12-18T13:49:36.609207476Z","updated_at":"2026-12-18T13:49:36.60962314Z","submit
+VG 200 {"id":"cb977f62-0644-4c46-af02-c2b503ea2213","client_order_id":"a773b6e2-bd9d-4a1c-b33a-f2d6a3198b00","created_at":"2026-12-18T13:49:36.911338073Z","updated_at":"2026-12-18T13:49:36.911877772Z","submi
+VSAT 200 {"id":"827c4365-8002-4918-a168-e891dfcbf7c8","client_order_id":"abd960eb-23ef-4ccf-97b7-ae1775e959be","created_at":"2026-12-18T13:49:37.231314468Z","updated_at":"2026-12-18T13:49:37.231785084Z","submi
+{
+ "day": "2026-12-18",
+ "from_entry": "entry_2026-12-17.json",
+ "equity": 5962.18,
+ "orders": [
+  {
+   "symbol": "VSAT",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "FNKO",
+   "qty": 21,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "REPX",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "DK",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "BLBD",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CRK",
+   "qty": 14,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "VG",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "TDC",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "GPRK": "not easy to borrow",
+  "DCO": "no price or qty 0"
+ },
+ "submitted": true,
+ "at": "2026-12-18 09:35:23.392624-05:00"
+}
+VSAT 200 {"id":"86534bd9-4f67-4adf-8788-fb6bb636c24d","client_order_id":"5e8c3dba-d28d-4d3c-bc77-306a41832960","created_at":"2026-12-18T14:35:23.702177721Z","updated_at":"2026-12-18T14:35:23.703194746Z","submi
+FNKO 200 {"id":"8cd07a35-3378-408f-9b4e-acdd1f62a48b","client_order_id":"e9d8573c-147a-4c1c-b81a-b30417fb3396","created_at":"2026-12-18T14:35:24.159461687Z","updated_at":"2026-12-18T14:35:24.160823791Z","submi
+REPX 200 {"id":"e05ea228-1434-4847-b22f-8854cc2f5bfb","client_order_id":"6bed0c23-ac1a-49d5-983a-159e67b277f3","created_at":"2026-12-18T14:35:24.670974357Z","updated_at":"2026-12-18T14:35:24.67318944Z","submit
+DK 200 {"id":"d8623445-ed4c-4e34-a982-8530e038819b","client_order_id":"193b40ba-8093-4a51-80fd-aa23bc9ef880","created_at":"2026-12-18T14:35:25.271774788Z","updated_at":"2026-12-18T14:35:25.273643181Z","submi
+BLBD 200 {"id":"51f7dfab-f052-4fe6-a700-46376f18b555","client_order_id":"8eda242c-affb-4e6c-9429-0f4b8e565253","created_at":"2026-12-18T14:35:25.780947318Z","updated_at":"2026-12-18T14:35:25.782542611Z","submi
+CRK 200 {"id":"eb4b02bd-3241-4656-98f6-f39a17fb7893","client_order_id":"26ef16b8-067b-46aa-923a-b2b787056776","created_at":"2026-12-18T14:35:26.323476633Z","updated_at":"2026-12-18T14:35:26.324965195Z","submi
+VG 200 {"id":"18262b90-844a-44ff-8b06-6fcf8f422b98","client_order_id":"87a3d5fd-f445-401b-930c-7e553917f782","created_at":"2026-12-18T14:35:26.868217875Z","updated_at":"2026-12-18T14:35:26.882953549Z","submi
+TDC 200 {"id":"42963c1e-c61f-4d8e-a072-9cf58c3dcf10","client_order_id":"4cc97a7c-11a2-4685-aeb0-4bba112312d8","created_at":"2026-12-18T14:35:27.386246819Z","updated_at":"2026-12-18T14:35:27.395081982Z","submi
