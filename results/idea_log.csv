@@ -1,0 +1,26 @@
+round,date,lens,idea,score,status,reason
+1,2026-12-19,forced flows,"Muni closed-end funds sold for tax losses in December, bought back in January",11,running as study 212,"Entry 12/22; rough check +1.1% over MUB in 9 of 10 years, survivorship-biased"
+1,2026-12-19,small size,"Closed-end fund rights offerings: buy the common at expiration, hold 20 days",10,queued (study 217),Fall into expiration is documented; rebound unverified; ~80 events 2020-26
+1,2026-12-19,small size,"Closed-end funds with announced liquidation or conversion: buy below NAV, hold to payout",10,queued (study 217),Small: $150-400 a year; NAV for dead funds missing
+1,2026-12-19,recent research,Website traffic rank growth (Umbrella/Tranco lists) in consumer firms outside the 500 most traded,9,running as study 213,Free rank data is a noisy stand-in for paid visit counts
+1,2026-12-19,inversion,"Resting low limit bids in after-hours and premarket sessions, sold at the next opening auction",9,running as study 214 (feasibility),Study 35 rebound +2-3% belongs to whoever owned the bid; fills may be unreachable prints
+1,2026-12-19,inversion,"Insider purchases filed after the close: buy next opening auction, sell that close",9,queued (study 215),Study 75 candidate never retested; clean test needs 2010-19 filings
+1,2026-12-19,inversion,Day-session short of the overnight picks as the main leg,9,"tracked weekly, not a new study",Needs margin and real opening auctions; cannot be paper traded; variant of study 68
+1,2026-12-19,forced flows,Treasury ETFs in the last 3 trading days of the month; weakness before long-bond auctions,9,running as study 216,"Published effect, halved after 2020"
+1,2026-12-19,small size,Discount reversion in small closed-end funds,9,parked,Published and widely watched; NAV history only for live funds
+1,2026-12-19,small size,Follow activist 13D filings on closed-end funds,9,parked,Cousin of studies 75 and 210; jump likely on the filing
+1,2026-12-19,small size,Odd-lot cash tender offers,9,blocked,Alpaca charges $100 per voluntary election; about $300-500 a year at a no-fee broker
+1,2026-12-19,small size,Cash merger spreads in small deals,8,not run,Small deals are not priced wider than large ones
+1,2026-12-19,forced flows,Small-cap year-to-date losers bought late December,8,shadow only (in study 212),Behaves like a bet on volatile stocks; median stock excess about 0
+1,2026-12-19,forced flows,Convertible bond issuance: buy the pricing-day dip,8,not run,"Rebound has zero median, absent 2018-22 and in small stocks"
+1,2026-12-19,forced flows,Pension stock/bond month-end rebalancing signal,8,not run,Publicised in 2025; overlaps the Treasury month-end idea
+1,2026-12-19,forced flows,Rule-based ETF rebalances in small stocks (XBI and similar),8,not run,Published reversal (20 bp) is below small-stock costs
+1,2026-12-19,inversion,"SPY rebound after three down closes, frozen rule on 1993-2019",8,not run,Well known; fresh months negative
+1,2026-12-19,inversion,Earnings-night model on the Oct-Nov 2026 season (item 81),8,not run,Needs model rebuild; study 80 Sharpe 1.24
+1,2026-12-19,recent research,"Polymarket earnings-beat odds and whale flow, traded in the stock",7,not run,"15 months of data, liquidity fading"
+1,2026-12-19,recent research,Language-model reading of earnings releases in smaller firms,7,not run,Leak-free window 1-2 years; needs paid API and owner approval
+1,2026-12-19,recent research,Frozen-model outlook score on all stocks,7,not run,May not be tradable from release date; strongest in well-covered stocks
+1,2026-12-19,recent research,Off-exchange volume share as an avoid or short signal,6,not run,Short side in hard-to-borrow names
+1,2026-12-19,small size,SPACs below trust value,8,not run,Yield close to T-bills; redemption is a $100 voluntary action
+1,2026-12-19,small size,ETF liquidations; reverse-split round-ups; going-private cash-outs; CVRs,0,ruled out,"No discount, broker handling, or too few events"
+1,2026-12-19,recent research,Old anomalies moved to micro-caps,0,ruled out,2022-26 papers: costs absorb the micro-cap premium

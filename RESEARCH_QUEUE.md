@@ -20,8 +20,15 @@ When no runnable study is listed, follow docs/IDEA_PIPELINE.md: four independent
 data-access check, then pre-registered tests. At most one idea round a week. Every idea, run or not, is logged in
 results/idea_log.csv.
 
-## Running (idea round 1, started 2026-12-19)
-- Idea searches running: small-size special situations; research from 2025-26; forced flows; inversion of our results
+## Running (idea round 1, started 2026-12-19; all ideas and scores in results/idea_log.csv)
+- 212: muni closed-end funds sold for tax losses in December (entry 12/22; choose 2016-20, confirm 2021-25; 2026 shadow)
+- 213: website traffic rank growth in consumer firms outside the 500 most traded (choose 2017-21, confirm 2022-26)
+- 214: feasibility of resting low bids after hours: are the sub-close prints reachable on lit exchanges?
+- 216: Treasury ETFs at month end and before long-bond auctions
+
+## Next
+- 215: insider purchases filed after the close: next opening auction to that close; needs 2010-19 filings and prices
+- 217: closed-end fund events: rights-offering expirations and announced liquidations (after 212 builds the fund list)
 
 ## Parked
 - Later: an AI model reading filings and press releases at release time (needs an API key and a budget)
