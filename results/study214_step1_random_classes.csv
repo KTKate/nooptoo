@@ -1,0 +1,5 @@
+sess,cls,prints,shares,median_size,share_prints
+eve,off-exchange (FINRA/TRF),5126,1503306,20.0,0.2797118847539016
+eve,reachable,13200,1360846,14.0,0.7202881152460985
+pre,off-exchange (FINRA/TRF),21563,3837145,20.0,0.27556901685644547
+pre,reachable,56686,5509787,25.0,0.7244309831435546
