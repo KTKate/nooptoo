@@ -15,7 +15,15 @@ same universe's average (src/horizon_lib.py).
 ## Scope change (owner, 2026-11-09)
 Holds of weeks to about 3 months are now allowed in addition to 1-5 day holds.
 
-## Running (batch 2026-11-09)
+## Idea pipeline (owner asked 2026-12-19 for a better way to find experiments)
+When no runnable study is listed, follow docs/IDEA_PIPELINE.md: four independent idea searches, six scoring questions,
+data-access check, then pre-registered tests. At most one idea round a week. Every idea, run or not, is logged in
+results/idea_log.csv.
+
+## Running (idea round 1, started 2026-12-19)
+- Idea searches running: small-size special situations; research from 2025-26; forced flows; inversion of our results
+
+## Parked
 - Later: an AI model reading filings and press releases at release time (needs an API key and a budget)
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
