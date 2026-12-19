@@ -823,6 +823,35 @@ def confirm():
     print("VERDICT TESTS MET:", bool(c.net_bp > 3 * c.cost_bp and c.t > 2 and c.book_fills_per_week >= 2 and (halves > 0).all()))
 
 
+def replicate35():
+    """Study 35's 17:00 event rebuilt from the 30-minute bars, to see the months it never saw (2026-10..12):
+    last bar-eligible trade between 16:30 and 17:00 at least 2% below the close, no earnings, return to the next
+    daily-bar open."""
+    earn = earnings_pairs()
+    d = daily()
+    dd = d[d.univ & (d.ca.fillna(0).abs() < 0.2)][["date", "ticker", "c", "c_adj", "o_adj1"]].rename(columns={"date": "day"})
+    parts = []
+    for x in trading_days("all"):
+        fn = os.path.join(DIR, "bars30", f"{x.date()}.parquet")
+        if os.path.exists(fn):
+            b = pd.read_parquet(fn, columns=["ticker", "sess", "ts", "c", "day"])
+            parts.append(b[(b.sess == "eve") & (b.ts.dt.hour == 16) & (b.ts.dt.minute == 30)])
+    b = pd.concat(parts, ignore_index=True).rename(columns={"c": "pT"}).merge(dd, on=["day", "ticker"])
+    b = b[[(t, np.datetime64(x)) not in earn for t, x in zip(b.ticker, b.day)]]
+    b["rT"] = b.pT / b.c - 1
+    b["fwd_bp"] = 1e4 * (b.o_adj1 / b.c_adj * b.c / b.pT - 1)
+    b = b[b.fwd_bp.notna() & (b.rT < -0.02)]
+    rows = []
+    for lo, hi in [(-0.03, -0.02), (-0.05, -0.03), (-0.1, -0.05)]:
+        for tag, a, z in PERIODS:
+            x = b[(b.rT > lo) & (b.rT <= hi) & (b.day >= a) & (b.day <= z)]
+            m, t = cl_t(x.fwd_bp, x.day)
+            rows.append(dict(lo=lo, hi=hi, period=tag, n=len(x), days=x.day.nunique(), mean_fwd_bp=m, median_fwd_bp=x.fwd_bp.median(), t=t))
+    o = pd.DataFrame(rows)
+    o.to_csv(os.path.join(RES, "study214_study35_check.csv"), index=False)
+    print(o.round(1).to_string(index=False))
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "step1"
     arg = sys.argv[2] if len(sys.argv) > 2 else None
@@ -842,3 +871,5 @@ if __name__ == "__main__":
         step2()
     elif what == "confirm":
         confirm()
+    elif what == "replicate35":
+        replicate35()
