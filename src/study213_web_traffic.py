@@ -26,6 +26,9 @@ Data
     Umbrella rank of a domain = better of `domain` and `www.domain`. Firm rank = best rank over its domains.
     A firm missing from the list is set to rank 1,000,001.
   Prices: Alpaca daily bars, adjustment="all" for returns, raw closes and volumes for price, dollar volume and costs.
+    The adjusted series has errors (over-adjusted spin-offs, missing reverse splits, symbol hand-overs); clean_index
+    repairs the detectable ones before any return test. Smaller errors of the same kind remain (noise for the
+    portfolio and its benchmark alike). A delisted name is sold at its last exchange close (no OTC losses).
   Sectors: data/store/sectors.parquet (Nasdaq screener), Wikidata industry (P452) and instance-of (P31) labels.
 
 Design (all of it fixed before any return was computed, 2026-12-19)
@@ -56,11 +59,22 @@ Design (all of it fixed before any return was computed, 2026-12-19)
     the same on Tranco ranks, firms ranked inside the top 100k only, months flagged as list-method breaks left out, the
     5-day window, and whether the signal predicts the next EPS surprise (data/store/earnings, 2019-06 on).
 
-    python src/study213_web_traffic.py map | ranks | prices | panel | checks | discover | confirm | earnings
-Output: results/study213_mapping.csv (ticker -> domains, flags), results/study213_breaks.csv (list-method checks),
+  Added after the confirmation run, descriptive only: the same grid on the paper's own months (tag
+    paper_window_2017_2020), and a fixed tie-break between two symbols of one company (changes the choice grid by
+    less than 0.003 in t; results/study213_grid.csv and the frozen file are the versions written at freeze time).
+
+    python src/study213_web_traffic.py prices | map | ranks | panel | checks | discover | confirm | earnings
+Output: results/study213_mapping.csv (ticker -> domains, flags), results/study213_shared_domains.csv,
+        results/study213_unverified_symbols.csv, results/study213_breaks.csv (list-method checks),
         results/study213_grid.csv (choice-period grid), results/study213_frozen.json,
         results/study213_confirm.csv (confirmation, by year, checks), results/study213_monthly.csv (monthly returns),
         results/study213_earnings.csv; caches under data/local/webrank/
+
+Result (2026-12-19): Reject. Frozen h = 3 months, consumer-facing firms. Confirmation 2022-01..2026-10: top quartile
++0.25% a month gross, +0.12% net, universe average +0.38%, SPY +1.05%; net excess -0.27% a month (t -1.55), net
+Sharpe 0.06 vs SPY 0.86, positive net excess in 1 of 5 years. Top-minus-bottom quartile: +0.88% a month (t 1.6) in
+2017-21, -0.37% (t -1.1) in 2022-26. On the paper's own months the 1-month signal does show the published size
+(+0.43% all firms, +0.77% consumer, +0.94% consumer outside the top 500, t about 2); it is absent afterwards.
 """
 import io
 import json
@@ -520,8 +534,8 @@ NOT_A_MOVE = {("BHVN", "2022-10-04"), ("IAC", "2020-07-01"), ("UHAL", "2022-11-1
               ("IX", "2025-02-28"), ("GLT", "2024-11-04")}
 
 
-def clean_index(a, raw):
-    """Total-return index per ticker from adjustment="all" closes, repaired where Alpaca's adjustment is wrong.
+def clean_index(adjc, rawc, rawv):
+    """Total-return index per ticker (dates x tickers) from adjustment="all" closes, repaired where Alpaca is wrong.
     1. Alpaca's "all" series over-adjusts some spin-offs (APTV 2017-12-05: raw -15%, adjusted -72%; IP 2026 goes
        negative). Where the adjusted and raw one-day returns differ by more than 20 points, the one with the smaller
        absolute log move is used (a split: adjusted; a broken spin-off adjustment: raw).
@@ -529,49 +543,62 @@ def clean_index(a, raw):
        gain above 150% on less than 10x the usual dollar volume is treated as one (real spikes of that size traded
        20x to 10,000x the usual volume in this sample) and set to 0.
     3. The hand-listed days in NOT_A_MOVE are set to 0."""
-    a = a.merge(raw.rename(columns={"c": "rc", "v": "rv"})[["date", "ticker", "rc", "rv"]], on=["date", "ticker"],
-                how="left")
-    a = a.sort_values(["ticker", "date"])
-    g = a.groupby("ticker")
+    has = adjc.notna()
+    rawc, rawv = rawc.where(has), rawv.where(has)
     with np.errstate(invalid="ignore", divide="ignore"):
-        la = np.log((a.c / g.c.shift(1)).where(lambda x: x > 0))
-        lr = np.log(a.rc / g.rc.shift(1))
-    bad = la.isna() | ((np.exp(la) - np.exp(lr)).abs() > 0.2)
+        la = np.log((adjc / adjc.ffill().shift(1)).where(lambda x: x > 0))
+        lr = np.log(rawc / rawc.ffill().shift(1))
+    first = has & ~has.shift(1, fill_value=False).cummax()
+    bad = has & ~first & (la.isna() | ((np.exp(la) - np.exp(lr)).abs() > 0.2))
     use_raw = bad & lr.notna() & (la.isna() | (lr.abs() < la.abs()))
     x = la.where(~use_raw, lr)
-    dv = a.rc * a.rv
-    usual = dv.groupby(a.ticker).transform(lambda s: s.rolling(20, min_periods=5).median().shift(1))
+    dv = rawc * rawv
+    usual = dv.rolling(20, min_periods=5).median().shift(1)
     rsplit = (x > np.log(2.5)) & (dv < 10 * usual)
-    key = list(zip(a.ticker, a.date.dt.strftime("%Y-%m-%d")))
-    hand = np.array([k in NOT_A_MOVE for k in key])
-    x[rsplit | hand] = 0.0
-    first = g.cumcount() == 0
-    x = x.where(~first, 0.0)
-    print("daily returns repaired with the raw series:", int((use_raw & ~first).sum()), "of", len(a),
-          "| unadjusted reverse splits set to 0:", int(rsplit.sum()), "| hand-listed:", int(hand.sum()),
-          "| unusable (set to 0):", int((x.isna()).sum()))
-    a["tri"] = np.exp(x.fillna(0.0).groupby(a.ticker).cumsum())
-    return a[["date", "ticker", "tri"]]
+    x = x.mask(rsplit, 0.0)
+    n_hand = 0
+    for t, d in NOT_A_MOVE:
+        if t in x.columns and pd.Timestamp(d) in x.index:
+            x.loc[pd.Timestamp(d), t] = 0.0
+            n_hand += 1
+    print("daily returns repaired with the raw series:", int(use_raw.values.sum()), "of", int(has.values.sum()),
+          "| unadjusted reverse splits set to 0:", int(rsplit.values.sum()), "| hand-listed:", n_hand,
+          "| unusable (set to 0):", int((x.isna() & has & ~first).values.sum()))
+    return np.exp(x.fillna(0.0).cumsum()).where(has)
+
+
+def wide(df, col, days, dtype="float32"):
+    """Long -> dates x tickers array without pandas pivot (which needs several GB on 13M rows)."""
+    ti, tick = pd.factorize(df.ticker)
+    di = days.get_indexer(df.date)
+    arr = np.full((len(days), len(tick)), np.nan, dtype)
+    arr[di[di >= 0], ti[di >= 0]] = df[col].values[di >= 0]
+    return pd.DataFrame(arr, index=days, columns=pd.Index(tick, dtype=object))
 
 
 def cmd_panel():
     mp = pd.read_csv(os.path.join(RES, "study213_mapping.csv"), parse_dates=["run_a", "run_b"])
-    sg = signals(firm_logrank("umbrella", mp), "umb").join(
-        signals(firm_logrank("umbrella", mp), "umb5", win=5, min_days=3), how="outer").join(
+    fu = firm_logrank("umbrella", mp)
+    sg = signals(fu, "umb").join(signals(fu, "umb5", win=5, min_days=3), how="outer").join(
         signals(firm_logrank("tranco", mp), "tr"), how="outer").reset_index()
+    del fu
+    mapped = set(mp.ticker)
     adj = pd.read_parquet(os.path.join(WR, "px_all.parquet"))
-    raw = pd.read_parquet(os.path.join(WR, "px_raw.parquet"))
-    adj, raw = adj[adj.v > 0], raw[raw.v > 0]        # zero-volume bars are padding, not trading days
+    adj = adj[adj.v > 0]                             # zero-volume bars are padding, not trading days
     days = pd.DatetimeIndex(sorted(adj.date[adj.ticker == "SPY"].unique()))
     spy = adj[adj.ticker == "SPY"].set_index("date").c
-    rawc = raw.pivot(index="date", columns="ticker", values="c").reindex(days)
-    dv = (rawc * raw.pivot(index="date", columns="ticker", values="v").reindex(days)).astype("float32")
-    adv = dv.rolling(20, min_periods=10).median()
-    del dv
-    a = adj[adj.ticker.isin(set(mp.ticker))].merge(mp[["ticker", "run_a", "run_b"]], on="ticker")
+    a = adj[adj.ticker.isin(mapped)].merge(mp[["ticker", "run_a", "run_b"]], on="ticker")
+    del adj
     a = a[(a.date >= a.run_a) & (a.date <= a.run_b)]                 # only the company's own run of the symbol
-    adjw = clean_index(a, raw).pivot(index="date", columns="ticker", values="tri").reindex(days)
+    adjc = wide(a, "c", days, "float64")
+    del a
+    raw = pd.read_parquet(os.path.join(WR, "px_raw.parquet"))
+    raw = raw[raw.v > 0]
+    rawc, rawv = wide(raw, "c", days, "float64"), wide(raw, "v", days, "float64")
     del raw
+    adv = (rawc * rawv).rolling(20, min_periods=10).median()
+    adjw = clean_index(adjc, rawc.reindex(columns=adjc.columns), rawv.reindex(columns=adjc.columns))
+    del rawv, adjc
     vol = np.log(adjw / adjw.shift(1)).rolling(20, min_periods=10).std()
     adjf = adjw.ffill()
     ms = pd.Series(days, index=days).groupby(days.to_period("M")).min()   # first trading day of each month
@@ -596,7 +623,8 @@ def cmd_panel():
     P["tradable"] = (P.px >= 2) & (P.adv >= 2e5) & P.vol.notna()
     P = P.merge(mp[["ticker", "qid", "consumer"]], on="ticker").merge(sg, on=["month", "ticker"], how="left")
     # one ticker per company per month (share classes, renamed symbols): the most traded
-    P = P.sort_values("adv", ascending=False).drop_duplicates(["month", "qid"]).sort_values(["month", "ticker"])
+    P = P.sort_values(["adv", "ticker"], ascending=[False, True]).drop_duplicates(["month", "qid"])
+    P = P.sort_values(["month", "ticker"])
     P["month"] = P.month.astype(str)
     P.to_parquet(os.path.join(WR, "panel.parquet"), index=False)
     print("panel rows", len(P), "tickers", P.ticker.nunique(), "months", P.month.nunique())
@@ -756,6 +784,12 @@ def cmd_confirm():
                     rows.append(summarize(book(P, sig, uu, extra=extra), tag=tag, test=name, h=h, universe=uu))
                 except (KeyError, AttributeError):
                     pass
+    # descriptive only (added after the confirmation run, changes nothing above): the paper's own months, returns
+    # May 2017 .. March 2020 = formation 2017-04 .. 2020-02
+    Pp = period(Pall, "2017-04", "2020-02")
+    for hh in (1, 3):
+        for uu in UNIV:
+            rows.append(summarize(book(Pp, f"sig{hh}_umb", uu), tag="paper_window_2017_2020", test="grid", h=hh, universe=uu))
     c = pd.DataFrame(rows)
     c.to_csv(os.path.join(RES, "study213_confirm.csv"), index=False)
     pd.concat(monthly).to_csv(os.path.join(RES, "study213_monthly.csv"))

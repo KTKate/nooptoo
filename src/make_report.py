@@ -360,6 +360,12 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("213", "Website traffic rank growth (Cisco Umbrella and Tranco top-1M lists, 3,184 tickers mapped to domains): buy the "
+     "top quartile of consumer-facing firms by 3-month rank improvement, hold a month (chosen 2017-21, confirmed 2022-26)",
+     "Reject",
+     "Confirmation net excess over the universe average -0.27% a month (t -1.6), net Sharpe 0.06 vs SPY 0.86, ahead in 1 "
+     "of 5 years. The free rank data reproduces the published effect on the paper's own months (2017-05..2020-03: "
+     "+0.4-0.9% a month top minus bottom) but the spread is +0.02-0.10% since 2022. Rank lists have method breaks."),
     ("212", "Muni closed-end funds sold for tax losses: buy the worst third by year-to-date return 10 trading days before "
      "year end, sell at the end of January, vs MUB (list includes funds since closed; chosen on 2016-20, confirmed 2021-25)",
      "Reject",
