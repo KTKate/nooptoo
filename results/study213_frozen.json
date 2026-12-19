@@ -1,0 +1,20 @@
+{
+ "h": 3,
+ "universe": "consumer",
+ "list": "umbrella",
+ "window_days": 7,
+ "choice_months": [
+  "2017-04",
+  "2021-12"
+ ],
+ "choice_ex_net_pct": 0.34176054510536574,
+ "choice_ex_net_t": 0.9259787448442892,
+ "choice_net_sharpe": 0.8189281491255872,
+ "choice_spy_sharpe": 0.9372217069157638,
+ "frozen_on": "2026-12-19",
+ "confirm_months": [
+  "2022-01",
+  "2026-10"
+ ],
+ "pass_rule": "confirmation net excess over the universe average t > 2 (monthly), net Sharpe above SPY's, positive net excess in at least 3 of 5 years 2022-2026"
+}

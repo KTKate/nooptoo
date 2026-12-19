@@ -1,0 +1,46 @@
+dom,ticker,label,keep
+bank.in,HDB,HDFC Bank,False
+bank.in,IBN,ICICI Bank,False
+brookfield.com,BAM,Brookfield Corporation,False
+brookfield.com,BBUC,Brookfield Business Corporation,False
+brookfield.com,BIP,Brookfield Infrastructure Partners,False
+brookfield.com,BPY,Brookfield Property Partners,False
+brookfield.com,BPYPP,Brookfield Property Partners,False
+drpeppersnapplegroup.com,DPS,Dr Pepper Snapple Group,True
+drpeppersnapplegroup.com,KDP,Keurig Dr Pepper,False
+energytransfer.com,ET,Energy Transfer Equity,False
+energytransfer.com,ETP,Energy Transfer,False
+flagstar.com,FBC,Flagstar Bank,False
+flagstar.com,FLG,Flagstar Financial,False
+flagstar.com,NYCB,Flagstar Financial,False
+invesco.com,IVZ,Invesco,False
+invesco.com,QQQ,Invesco QQQ,False
+jefferies.com,JEF,Jefferies & Company,False
+jefferies.com,LUK,Jefferies Financial Group,False
+kismetcg.com,KIII,Kismet Acquisition Three Corp,False
+kismetcg.com,KSMTU,Kismet Acquisition One Corp,False
+nextdoor.com,KIND,Nextdoor,False
+nextdoor.com,NXDR,Nextdoor,False
+olo.com,OLO,Olo,True
+olo.com,SHAK,Shake Shack,False
+powerfleet.com,IDSY,I.D. Systems,False
+powerfleet.com,PWFL,PowerFleet,True
+salesforce.com,CRM,Salesforce,True
+salesforce.com,DATA,"Tableau Software, Inc.",False
+santander.com.mx,BSMX,"Banco Santander México, S.A.",False
+santander.com.mx,SAN,Banco Santander,False
+sixflags.com,FUN,Six Flags,False
+sixflags.com,SIX,Six Flags,False
+td.com,AMTD,TD Ameritrade,False
+td.com,TD,Toronto-Dominion Bank,False
+vistashares.com,ACKY,VistaShares Target 15 ACKtivist Distribution ETF,False
+vistashares.com,AIS,VistaShares Artificial Intelligence Supercycle ETF,False
+vistashares.com,AMMO,VistaShares Defense Supercycle ETF,False
+vistashares.com,DRKY,VistaShares Target 15 DRUKMacro Distribution ETF,False
+vistashares.com,GALX,VistaShares Space Supercycle ETF,False
+vistashares.com,OMAH,VistaShares Target 15 Berkshire Select Income ETF,False
+vistashares.com,POW,VistaShares Electrification Supercycle ETF,False
+vistashares.com,QUSA,VistaShares Target 15 USA Quality Income ETF,False
+vistashares.com,RTOO,VistaShares Robotics Supercycle ETF,False
+vistashares.com,SIOO,VistaShares Target 15 S&P 100 Distribution ETF,False
+vistashares.com,TPRY,VistaShares Target 15 TEPRTantrum Contrarian Distribution ETF,False
