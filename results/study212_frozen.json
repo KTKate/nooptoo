@@ -1,0 +1,47 @@
+{
+ "study": 212,
+ "frozen_on": "2026-12-19",
+ "cef_rule": {
+  "kind": "muni",
+  "N": 10,
+  "exit": "janend",
+  "selection": "worst3",
+  "min_px": 1.0,
+  "min_dv": 1000000.0,
+  "weights": "equal",
+  "benchmark": "MUB",
+  "entry": "close of the Nth-last trading day of December",
+  "ytd": "total return from the last close of the prior year to 2 trading days before entry"
+ },
+ "round_trip_cost_bp": 18.6,
+ "choice_rule": "highest mean net excess over MUB on entry years 2016-2020 among settings with at least 4 of 5 years positive (12 settings tried)",
+ "choice_period": {
+  "excess_bp": 260.87139083731256,
+  "net_excess_bp": 242.2540896370205,
+  "years_pos": 4,
+  "year_t": 2.036193840807125,
+  "cluster_t": 1.9236814240247135,
+  "funds_per_year": 12.8
+ },
+ "choice_by_year_net_excess_bp": {
+  "2016": 250.6,
+  "2017": -214.1,
+  "2018": 438.2,
+  "2019": 320.2,
+  "2020": 416.4
+ },
+ "pass_rule": "confirmation entry years 2021-2025, muni CEFs vs MUB: net excess above zero in at least 4 of 5 years, mean net excess at least 3 x the round-trip cost, t above 2 (fund-level net excess, standard errors clustered by year)",
+ "smallcap_shadow": {
+  "universe": "Alpaca active list: tradable common stocks on NYSE / NASDAQ / AMEX (no ETFs, funds, preferreds, warrants, units, rights, notes, SPACs, closed-end funds)",
+  "min_px": 2.0,
+  "min_dv": 500000.0,
+  "max_dv": 50000000.0,
+  "worst_pct": 10,
+  "max_names": 30,
+  "exit": "jan6",
+  "benchmark": "IWM",
+  "ytd": "total return from the last close of the prior year to 2 trading days before entry",
+  "status": "shadow only: no historical test was run for this rule"
+ },
+ "note": "2016-2025 was partly seen in an earlier rough check (49 live funds, entry 22 December)"
+}

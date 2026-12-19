@@ -360,6 +360,13 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("212", "Muni closed-end funds sold for tax losses: buy the worst third by year-to-date return 10 trading days before "
+     "year end, sell at the end of January, vs MUB (list includes funds since closed; chosen on 2016-20, confirmed 2021-25)",
+     "Reject",
+     "Positive in 8 of 10 years (+242 bp net over MUB in 2016-20, +84 bp in 2021-25) but the confirmation t is 1.28, "
+     "below the required 2; the 2021 entry lost 388 bp when munis fell in January 2022. Stronger after down years "
+     "(+472 bp in 2018 and 2022). About $84-163 a year on $10,000. Five confirmation years is a small sample. 2026 is "
+     "a down year: 17 funds recorded at the 12-17 close as a no-order shadow, scored 2027-01-29."),
     ("216", "Treasury ETFs at month end: hold TLT for the last 3 trading days of each month, T-bills otherwise (ETF and "
      "window chosen on 2003-15, confirmed once on 2016-01..2026-11)", "Candidate",
      "Passes the pre-registered rule: +23.9 bp per trade over T-bills after 3 bp costs (t 2.2, 131 months), positive in "

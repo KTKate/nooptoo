@@ -1,0 +1,48 @@
+as_if_entry_day,ticker,name,ytd_pct,close,med_dv,shares,dollars,weight,basket
+2026-12-18,NAC,Nuveen California Quality Municipal Income Fund,-16.53,9.14,18057167.0,64,584.96,0.0585,muni_cef
+2026-12-18,VKI,Invesco Advantage Municipal Income Trust II,-14.32,7.19,1827775.0,81,582.39,0.05824,muni_cef
+2026-12-18,NVG,Nuveen AMT-Free Municipal Credit Income Fund,-14.18,10.12,18442474.0,58,586.96,0.0587,muni_cef
+2026-12-18,NAD,Nuveen Quality Municipal Income Fund,-14.16,9.63,22144799.0,61,587.43,0.05874,muni_cef
+2026-12-18,NAN,NUVEEN NEW YORK QUALITY MUNICIPAL INCOME FUND,-13.9,9.05,2332317.0,64,579.2,0.05792,muni_cef
+2026-12-18,NZF,Nuveen Municipal Credit Income Fund,-13.86,10.02,16202354.0,58,581.16,0.05812,muni_cef
+2026-12-18,NMCO,Nuveen Municipal Credit Opportunities Fund,-13.84,8.16,5671362.0,72,587.52,0.05875,muni_cef
+2026-12-18,BMN,BlackRock 2037 Municipal Target Term Trust,-13.59,21.6,1352691.0,27,583.2,0.05832,muni_cef
+2026-12-18,NEA,Nuveen AMT-Free Quality Municipal Income Fund,-13.52,9.35,26529104.0,62,579.7,0.05797,muni_cef
+2026-12-18,NMZ,NUVEEN MUNICIPAL HIGH INCOME OPPORTUNITY FUND,-13.36,8.23,20772924.0,71,584.33,0.05843,muni_cef
+2026-12-18,VCV,Invesco California Value Municipal Income Trust,-13.28,8.8,2333442.0,66,580.8,0.05808,muni_cef
+2026-12-18,EVN,Eaton Vance Municipal Income Trust,-13.21,8.81,2315980.0,66,581.46,0.05815,muni_cef
+2026-12-18,NPV,NUVEEN VIRGINIA QUALITY MUNICIPAL INCOME FUND,-12.6,8.88,1675858.0,66,586.08,0.05861,muni_cef
+2026-12-18,VGM,Invesco Trust for Investment Grade Municipals,-12.51,8.42,3694376.0,69,580.98,0.0581,muni_cef
+2026-12-18,IIM,Invesco Value Municipal Income Trust,-12.09,10.07,3143257.0,58,584.06,0.05841,muni_cef
+2026-12-18,MMU,WESTERN ASSET MANAGED MUNICIPALS FUND INC.,-11.0,8.72,4238068.0,67,584.24,0.05842,muni_cef
+2026-12-18,MHF,WESTERN ASSET MUNICIPAL HIGH INCOME FUND INC.,-10.57,5.82,1048708.0,101,587.82,0.05878,muni_cef
+2026-12-18,SMX,SMX (Security Matters) Public Limited Company Ordinary Shares,-99.97,2.83,1345898.0,117,331.11,0.03311,smallcap_losers
+2026-12-18,AIIO,Robo.ai Inc. Class B Ordinary Shares,-99.51,9.5,708752.0,35,332.5,0.03325,smallcap_losers
+2026-12-18,NCT,Intercont (Cayman) Limited Class A Ordinary shares,-99.36,8.05,789178.0,41,330.05,0.033,smallcap_losers
+2026-12-18,CABO,"Cable One, Inc.",-97.93,3.78,1603383.0,88,332.64,0.03326,smallcap_losers
+2026-12-18,GOSS,"Gossamer Bio, Inc. Common Stock",-96.51,9.32,2343773.0,35,326.2,0.03262,smallcap_losers
+2026-12-18,SION,"Sionna Therapeutics, Inc. Common Stock",-92.93,2.97,1847772.0,112,332.64,0.03326,smallcap_losers
+2026-12-18,NFE,New Fortress Energy Inc. Class A Common Stock,-92.12,4.95,1154636.0,67,331.65,0.03316,smallcap_losers
+2026-12-18,RNA,"Atrium Therapeutics, Inc. Common Stock",-91.25,6.77,1661054.0,49,331.73,0.03317,smallcap_losers
+2026-12-18,SPWR,SunPower Inc. Common Stock,-91.21,6.58,1635992.0,50,329.0,0.0329,smallcap_losers
+2026-12-18,VIVS,"VivoSim Labs, Inc. Common Stock",-91.13,3.75,986675.0,88,330.0,0.033,smallcap_losers
+2026-12-18,PSNY,Polestar Automotive Holding UK PLC Class A ADS,-89.24,2.57,798648.0,129,331.53,0.03315,smallcap_losers
+2026-12-18,MGN,Megan Holdings Limited Class A Ordinary Shares,-88.68,5.23,6058732.0,63,329.49,0.03295,smallcap_losers
+2026-12-18,BYRN,"Byrna Technologies, Inc. Common Stock",-87.37,2.715,546447.0,122,331.23,0.03312,smallcap_losers
+2026-12-18,SSTK,"SHUTTERSTOCK, INC.",-86.27,2.81,2127626.0,118,331.58,0.03316,smallcap_losers
+2026-12-18,FUBO,FuboTV Inc.,-85.25,5.34,11200936.0,62,331.08,0.03311,smallcap_losers
+2026-12-18,TNXP,Tonix Pharmaceuticals Holding Corp. Common Stock,-84.44,2.63,2244834.0,126,331.38,0.03314,smallcap_losers
+2026-12-18,CCOI,"Cogent Communications Holdings, Inc.",-84.37,4.23,6134202.0,78,329.94,0.03299,smallcap_losers
+2026-12-18,WVE,"Wave Life Sciences, Inc. Common Stock",-84.29,2.755,9049157.0,120,330.6,0.03306,smallcap_losers
+2026-12-18,ARAY,Accuray Incorporated Common Stock,-83.75,6.59,669541.0,50,329.5,0.03295,smallcap_losers
+2026-12-18,ZSQR,Z Squared Inc. Common Stock,-83.72,2.74,643130.0,121,331.54,0.03315,smallcap_losers
+2026-12-18,EH,EHang Holdings Limited ADS,-83.61,2.6,3073266.0,128,332.8,0.03328,smallcap_losers
+2026-12-18,LENZ,"LENZ Therapeutics, Inc. Common Stock",-83.5,2.6,1398542.0,128,332.8,0.03328,smallcap_losers
+2026-12-18,SERV,Serve Robotics Inc. Common Stock,-82.95,2.16,10350632.0,154,332.64,0.03326,smallcap_losers
+2026-12-18,ABTC,American Bitcoin Corp. Class A Common Stock,-82.75,4.42,5468416.0,75,331.5,0.03315,smallcap_losers
+2026-12-18,CSIQ,Canadian Solar Inc. Common Shares (ON),-82.29,4.5,21508085.0,74,333.0,0.0333,smallcap_losers
+2026-12-18,VELO,"Velo3D, Inc. Common Stock",-82.24,2.72,4884092.0,122,331.84,0.03318,smallcap_losers
+2026-12-18,APUS,"Apimeds Pharmaceuticals US, Inc.",-81.65,2.79,1113565.0,119,332.01,0.0332,smallcap_losers
+2026-12-18,NAKA,Nakamoto Inc. Common Stock,-81.34,2.75,834422.0,121,332.75,0.03328,smallcap_losers
+2026-12-18,PONY,Pony AI Inc. American Depositary Shares,-81.31,2.87,11100900.0,116,332.92,0.03329,smallcap_losers
+2026-12-18,BLNK,Blink Charging Co. Common Stock,-80.36,5.23,764010.0,63,329.49,0.03295,smallcap_losers

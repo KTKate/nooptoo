@@ -21,7 +21,6 @@ data-access check, then pre-registered tests. At most one idea round a week. Eve
 results/idea_log.csv.
 
 ## Running (idea round 1, started 2026-12-19; all ideas and scores in results/idea_log.csv)
-- 212: muni closed-end funds sold for tax losses in December (entry 12/22; choose 2016-20, confirm 2021-25; 2026 shadow)
 - 213: website traffic rank growth in consumer firms outside the 500 most traded (choose 2017-21, confirm 2022-26)
 - 214: feasibility of resting low bids after hours: are the sub-close prints reachable on lit exchanges?
 
@@ -34,6 +33,8 @@ results/idea_log.csv.
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 212 Reject: muni CEF tax-loss rebound positive in 8 of 10 years but confirmation t 1.28 (+84 bp net over MUB);
+  2026 shadow recorded at the 12-17 close (17 funds), score after 2027-01-29; small-cap shadow scores 2027-01-11
 - 216 Candidate: TLT in the last 3 trading days of the month passes the frozen rule (+23.9 bp a trade net over
   T-bills, t 2.2, 10 of 11 years) but is weak in 2021-26 (t 0.7) and lost 5.9% in 2026; monthly shadow from 2026-12
 - 204 Reject: Wikipedia attention has no 1-5 day edge in either direction (2022-26 net Sharpe -0.98)

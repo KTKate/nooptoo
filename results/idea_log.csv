@@ -1,5 +1,5 @@
 round,date,lens,idea,score,status,reason
-1,2026-12-19,forced flows,"Muni closed-end funds sold for tax losses in December, bought back in January",11,running as study 212,"Entry 12/22; rough check +1.1% over MUB in 9 of 10 years, survivorship-biased"
+1,2026-12-19,forced flows,"Muni closed-end funds sold for tax losses in December, bought back in January",11,study 212: Reject,"Confirmation +84 bp net, 4 of 5 years, t 1.28 (<2); 2026 shadow running"
 1,2026-12-19,small size,"Closed-end fund rights offerings: buy the common at expiration, hold 20 days",10,queued (study 217),Fall into expiration is documented; rebound unverified; ~80 events 2020-26
 1,2026-12-19,small size,"Closed-end funds with announced liquidation or conversion: buy below NAV, hold to payout",10,queued (study 217),Small: $150-400 a year; NAV for dead funds missing
 1,2026-12-19,recent research,Website traffic rank growth (Umbrella/Tranco lists) in consumer firms outside the 500 most traded,9,running as study 213,Free rank data is a noisy stand-in for paid visit counts
