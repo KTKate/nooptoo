@@ -360,6 +360,12 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("216", "Treasury ETFs at month end: hold TLT for the last 3 trading days of each month, T-bills otherwise (ETF and "
+     "window chosen on 2003-15, confirmed once on 2016-01..2026-11)", "Candidate",
+     "Passes the pre-registered rule: +23.9 bp per trade over T-bills after 3 bp costs (t 2.2, 131 months), positive in "
+     "10 of 11 years, while TLT lost 2.4 bp a day on all other days. Weak points: 2021-26 alone is +11 bp (t 0.7), 2026 "
+     "lost 5.9%, and one trade swings +-1.2%. About $240-285 a year on $10,000 above T-bills. The IEF versions were "
+     "steadier in the confirmation (t 2.8-3.2) but were not the frozen choice. Next: monthly shadow, no orders."),
     ("204", "Wikipedia page-view attention (abnormal views vs the prior 60 days, 958 mapped stocks), buy the top or "
      "bottom 10 at the close, hold 1-5 days; chosen on 2016-21, confirmed on 2022-26", "Reject",
      "Attention jumps are followed by reversal, not continuation: the top-attention cells lose in every setting. The "

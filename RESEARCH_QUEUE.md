@@ -24,7 +24,6 @@ results/idea_log.csv.
 - 212: muni closed-end funds sold for tax losses in December (entry 12/22; choose 2016-20, confirm 2021-25; 2026 shadow)
 - 213: website traffic rank growth in consumer firms outside the 500 most traded (choose 2017-21, confirm 2022-26)
 - 214: feasibility of resting low bids after hours: are the sub-close prints reachable on lit exchanges?
-- 216: Treasury ETFs at month end and before long-bond auctions
 
 ## Next
 - 215: insider purchases filed after the close: next opening auction to that close; needs 2010-19 filings and prices
@@ -35,6 +34,8 @@ results/idea_log.csv.
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 216 Candidate: TLT in the last 3 trading days of the month passes the frozen rule (+23.9 bp a trade net over
+  T-bills, t 2.2, 10 of 11 years) but is weak in 2021-26 (t 0.7) and lost 5.9% in 2026; monthly shadow from 2026-12
 - 204 Reject: Wikipedia attention has no 1-5 day edge in either direction (2022-26 net Sharpe -0.98)
 - 206 Reject: SMH hedge adds nothing in the confirmation (Sharpe 2.85 both); SMH's own overnight drift makes shorting it costly
 - 210 Reject: 13F best ideas of skilled concentrated managers 2020-26 net Sharpe 0.53 vs SPY 0.81 (excess t -0.24);

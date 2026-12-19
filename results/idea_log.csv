@@ -6,7 +6,7 @@ round,date,lens,idea,score,status,reason
 1,2026-12-19,inversion,"Resting low limit bids in after-hours and premarket sessions, sold at the next opening auction",9,running as study 214 (feasibility),Study 35 rebound +2-3% belongs to whoever owned the bid; fills may be unreachable prints
 1,2026-12-19,inversion,"Insider purchases filed after the close: buy next opening auction, sell that close",9,queued (study 215),Study 75 candidate never retested; clean test needs 2010-19 filings
 1,2026-12-19,inversion,Day-session short of the overnight picks as the main leg,9,"tracked weekly, not a new study",Needs margin and real opening auctions; cannot be paper traded; variant of study 68
-1,2026-12-19,forced flows,Treasury ETFs in the last 3 trading days of the month; weakness before long-bond auctions,9,running as study 216,"Published effect, halved after 2020"
+1,2026-12-19,forced flows,Treasury ETFs in the last 3 trading days of the month; weakness before long-bond auctions,9,study 216: Candidate,"Passed frozen rule (t 2.2, 10 of 11 years); weak 2021-26; monthly shadow"
 1,2026-12-19,small size,Discount reversion in small closed-end funds,9,parked,Published and widely watched; NAV history only for live funds
 1,2026-12-19,small size,Follow activist 13D filings on closed-end funds,9,parked,Cousin of studies 75 and 210; jump likely on the filing
 1,2026-12-19,small size,Odd-lot cash tender offers,9,blocked,Alpaca charges $100 per voluntary election; about $300-500 a year at a no-fee broker
