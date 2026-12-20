@@ -1,0 +1,16 @@
+{
+ "X": 0.02,
+ "session": "eve",
+ "rule": "freq",
+ "chosen_on": "2024-01..2025-06",
+ "thirds": [
+  0
+ ],
+ "nights": 117,
+ "criterion": "highest book dollars per night among settings meeting the pass tests on the choice period",
+ "met_pass_tests_in_choice_period": true,
+ "net_bp": 122.56653726747767,
+ "t": 2.4774142577615152,
+ "book_fills_per_week": 11.11111111111111,
+ "exit_price": "Alpaca daily-bar open (choice period)"
+}

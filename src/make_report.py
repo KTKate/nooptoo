@@ -360,6 +360,16 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("214", "Resting limit bids 2% below the close in the evening session (16:00-20:00) on the 20 names that most often "
+     "print that low after hours, sold at the next opening cross (trade tape, every third night; chosen 2024-01..2025-06, "
+     "confirmed 2025-07..2026-12)", "Caveat",
+     "On the tape the frozen book meets every pre-set test: 322 fills, 13 a week, +120 bp net per fill (t 2.29, 64% "
+     "winners), about $11 a night on $8,000 of bids; half-years +58 / +153 / +147 bp. The tape cannot show that an "
+     "Alpaca bid would have been hit: 61 fills where the print was at or below the displayed best bid earned +11 bp; "
+     "237 fills printed inside the spread and earned +151 bp. Alpaca routes resting limit orders to wholesalers, not "
+     "to a chosen exchange. Reachable prints are small (median 14 shares, 3% of name-evenings). Filled names open 79 "
+     "bp below the close, unfilled names 29 bp above; worst fill -69%. Universe holds only tickers alive in 2026. "
+     "Only real orders can settle it; none placed."),
     ("217", "Closed-end fund events: (A) buy the common 10 days after a rights offering expires, hold 40 days, vs the "
      "average fund of its type (119 events 2016-26; chosen on 2020-23, confirmed 2024-26); (B) buy funds with an announced "
      "liquidation 20 or 10 days before the payout", "Reject",

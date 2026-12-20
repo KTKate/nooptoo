@@ -1,0 +1,7 @@
+check,n,mean_bp,date_mean_bp,t,ts_share
+"study 75 as published (buy_value_gt_250k, o0, 2020-23)",3767.0,36.6287056368471,33.094314116131805,4.885918726769617,
+"study 75 definition, panel tickers only (survivors), Alpaca bars",3843.0,39.084253978103185,34.14837391187449,5.151188569492764,1.0
+"study 75 definition, all tickers incl. delisted, Alpaca bars",5071.0,37.73323349268988,32.51259170200792,5.325992476248586,1.0
+"fixed rule 2020-23, panel tickers only, bar open (before the 5-a-day cap)",3106.0,34.71699245321617,35.53528892032389,4.308529702092205,1.0
+"fixed rule 2020-23, all tickers, bar open (before the 5-a-day cap)",4081.0,33.12047532316563,31.405312266821095,4.633634681388381,1.0
+"fixed rule 2020-23, all tickers, bar open, at most 5 a day",3055.0,32.29050406599458,31.910337470702103,4.990449136898321,1.0

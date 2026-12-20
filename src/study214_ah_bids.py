@@ -33,19 +33,26 @@ Design:
   whose 30-minute bar low was 2% below the close in that session (ties to the lower dollar volume).
   The book is the top 20 of a rule (20 bids of $400). Names with more than 5,000 session trades are fetched only around
   their flagged bars, stopping once the order is filled at every X (no fetch and "not filled" when no bar is flagged).
-  Nights are fetched in three interleaved thirds (every third trading day); only complete thirds are analysed.
+  Nights are fetched in three interleaved thirds (every third trading day); only complete thirds are analysed
+  (run of 2026-12-20: third 0 only, 246 nights = 124 choice + 122 confirmation, about 6,500 requests).
   Protocol: X, session and rule chosen on 2024-01..2025-06 (among settings meeting the pass tests, the highest dollars
   per night), frozen in results/study214_frozen.json, confirmed once on 2025-07..2026-12.
   Pass: net gain per fill > 3 x cost, t > 2 (clustered by day), >= 2 fills a week for the book, positive in each
-  confirmation half-year.
+  confirmation half-year. The choice table and the all-settings confirmation table use the Alpaca daily-bar open as
+  the exit; the frozen book is re-priced at the official opening cross. For the frozen book the last NBBO quote
+  before the first print below the bid shows whether the print was at the bid, at the ask or inside the spread.
+  replicate35 rebuilds study 35's 17:00 event from the 30-minute bars to cover 2026-10..12.
 Not knowable from the tape: queue position, whether the venue holding an Alpaca order would have seen the trade
 (Alpaca sends orders to wholesalers, and there is no trade-through protection outside regular hours), and Alpaca's
 paper account does not simulate these fills.
 
     python src/study214_ah_bids.py daily | screen sample|all | trades sample | check | step1
-                                   pools [thirds] | step2 | confirm
-Output: results/study214_step1_*.csv, results/study214_fills.parquet, results/study214_step2.csv,
-        results/study214_book.csv, results/study214_frozen.json, results/study214_confirm.csv
+                                   pools [thirds, e.g. 0 or 0,1,2] | step2 | confirm | replicate35
+Output: results/study214_step1_classes.csv, _step1_exchange_cond.csv (screened sessions), _step1_random.csv,
+        _step1_random_classes.csv (random names), study214_step2.csv (choice period), study214_frozen.json,
+        study214_confirm.csv (all settings, all periods), study214_confirm_frozen.csv (frozen book, official cross),
+        study214_book.csv (frozen-book fills), study214_quote_side.csv, study214_fills.parquet,
+        study214_study35_check.csv
 """
 import json
 import os
@@ -688,7 +695,7 @@ def summarize(cand, f, mem, lo, hi, tag, net="net_bp"):
                 rows.append(dict(period=tag, X=X, var=var, rule=rule, nights=nights, name_nights=len(c), fills=len(fl),
                                  fill_rate=len(fl) / max(len(c), 1), book_fills_per_week=5 * scale * len(fl) / max(nights, 1),
                                  net_bp=mean, t=t, median_bp=fl[net].median(), win=(fl[net] > 0).mean(),
-                                 cost_bp=fl.cost_f.mean(), mean_fill_usd=fl.usd.mean(), full_fill_share=(fl.usd > 0.9 * NOTIONAL * 0.5).mean(),
+                                 cost_bp=fl.cost_f.mean(), mean_fill_usd=fl.usd.mean(), half_filled_share=(fl.usd >= 0.5 * fl.bid * np.floor(NOTIONAL / fl.bid)).mean(),
                                  usd_weighted_net_bp=(fl[net] * fl.usd).sum() / max(fl.usd.sum(), 1e-9),
                                  book_usd_per_night=scale * (fl[net] / 1e4 * fl.usd).sum() / max(nights, 1),
                                  through_bp=1e4 * (fl.p_min / fl.bid - 1).median(),
@@ -786,10 +793,9 @@ def confirm():
     pd.set_option("display.max_rows", 300)
     print("frozen", fz)
     print(o[o.period == "2025-07..2026-12"].drop(columns=["period", "nights", "frozen"]).round(2).to_string(index=False))
-    # frozen setting (book and the 200 random names) at the official opening cross
+    # frozen book at the official opening cross (all other rows use the daily-bar open)
     ff = f[(f.X == fz["X"]) & (f["var"].isin([fz["session"], "pre5" if fz["session"] == "pre" else fz["session"]]))]
-    keep = pd.concat([rule_members(mem, fz["rule"], fz["session"]), rule_members(mem, "rand200", fz["session"])])[
-        ["day", "ticker"]].drop_duplicates()
+    keep = rule_members(mem, fz["rule"], fz["session"])[["day", "ticker"]].drop_duplicates()
     ff = ff.merge(keep, on=["day", "ticker"])
     op = official_opens(zip(ff.ticker, ff.d1))
     ff = ff.merge(op, on=["ticker", "d1"], how="left")
@@ -799,7 +805,7 @@ def confirm():
           round((np.abs(adj - 1) > 1e-4).mean(), 3))
     f2 = f.merge(ff[["day", "ticker", "X", "var", "net_cross_bp", "open_off"]], on=["day", "ticker", "X", "var"], how="left")
     oc = pd.concat([summarize(cand, f2, mem, lo, hi, tag, net="net_cross_bp") for tag, lo, hi in pers], ignore_index=True)
-    oc = oc[(oc.X == fz["X"]) & oc["var"].isin(set(ff["var"])) & oc.rule.isin([fz["rule"], "rand200"])]
+    oc = oc[(oc.X == fz["X"]) & oc["var"].isin(set(ff["var"])) & (oc.rule == fz["rule"])]
     oc.to_csv(os.path.join(RES, "study214_confirm_frozen.csv"), index=False)
     print(oc.drop(columns=["nights"]).round(2).to_string(index=False))
     bk = f2.merge(rule_members(mem, fz["rule"], fz["session"])[["day", "ticker"]], on=["day", "ticker"])

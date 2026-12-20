@@ -22,7 +22,6 @@ results/idea_log.csv.
 
 ## Running (idea round 1, started 2026-12-19; all ideas and scores in results/idea_log.csv)
 - 215: insider purchases filed after the close: next opening auction to that close, on 2016-19 and 2026 filings
-- 214: feasibility of resting low bids after hours: are the sub-close prints reachable on lit exchanges?
 
 ## Shadows (no orders; scored from prices after the fact)
 - 216: TLT last 3 trading days of each month vs T-bills; score at the start of each month (first: 2027-01-04)
@@ -31,10 +30,15 @@ results/idea_log.csv.
   score each quarter with src/study217_cef_events.py
 
 ## Parked
+- 214 follow-up: a small real-order test of evening bids 2% below the close (a few $400 bids for 2-3 weeks,
+  real fills compared with the tape model). Needs the owner's approval; no orders without it
 - Later: an AI model reading filings and press releases at release time (needs an API key and a budget)
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 214 Caveat: evening bids 2% below the close pass the tape tests (+120 bp net a fill, t 2.29, 13 fills a week,
+  about $11 a night on $8,000 of bids), but fills where the print was at or below the best bid earned +11 bp; the
+  gain is in prints inside the spread, where the tape cannot show an Alpaca bid would fill. Real orders needed
 - 217 Reject: CEF rights-offering rebound +67 bp net in 2024-26 (t 1.44, fading); liquidations too few (2.9 a year,
   +35 bp, t 0.6). Rights-offering rule kept as a no-order shadow because 2016-19 also showed it (t 2.9)
 - 213 Reject: website traffic rank growth loses to its universe in 2022-26 (-0.27% a month net); the published effect

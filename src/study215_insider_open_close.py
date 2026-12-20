@@ -626,7 +626,7 @@ def official(t, day, kind):
     closing cross ('6'); also the first regular trade seen before it. Read-only market data."""
     import alpaca_data as A
     if kind == "open":
-        wins, cond = [("09:30:00", "09:30:20"), ("09:30:20", "09:32:00"), ("09:32:00", "09:45:00")], "O"
+        wins, cond = [("09:30:00", "09:33:00"), ("09:33:00", "09:45:00")], "O"      # one request for most names
     else:
         wins, cond = [("15:59:59", "16:00:30"), ("16:00:30", "16:15:00")], "6"
     first = np.nan
@@ -727,6 +727,15 @@ def describe(e, days_in_period, label):
     out["cost_rt_bp"] = 1e4 * e.cost_rt.mean()
     out["hit_net_excess"] = float((nx > 0).mean()) if len(e) else np.nan
     out["median_net_excess_bp"] = 1e4 * float(np.median(nx)) if len(e) else np.nan
+    if len(e) >= 50:                                                 # robustness to single trades
+        lo, hi = np.quantile(nx, [0.01, 0.99])
+        m, t = cl_t(np.clip(nx, lo, hi), d)
+        out["net_excess_winsor1_bp"], out["net_excess_winsor1_t"] = 1e4 * m, t
+        k = np.argsort(nx.values)[:-max(1, len(e) // 100)]           # without the best 1% of trades
+        out["net_excess_ex_top1pct_bp"] = 1e4 * nx.values[k].mean()
+    dm = pd.Series(nx.values).groupby(d).mean()                      # one observation per day
+    out["net_excess_day_mean_bp"] = 1e4 * dm.mean()
+    out["net_excess_day_t"] = dm.mean() / dm.std() * np.sqrt(len(dm)) if len(dm) > 2 else np.nan
     out["overnight_gap_excess_bp"] = 1e4 * (e.gap - e.bench_gap).mean()
     pnl, notional = account(e)
     out["usd_per_year"] = pnl.sum() / max(days_in_period, 1) * 252
@@ -850,12 +859,19 @@ def run():
                 r.update(period=PNAME[p], entry_price=src[0], cross_found=float(s.open_off.notna().mean()))
                 rows.append(r)
             if src[0] == ("cross" if p != "r" else "bar_open"):
-                for y, s in sel.groupby(sel.date.dt.year):
-                    P = panels(p)
-                    ndy = int((P["days"].year == y).sum()) if p != "b" else int(((P["days"] >= PERIODS[p][0]) & (P["days"].year == y)).sum())
-                    r = describe(s, ndy, str(y))
+                P = panels(p)
+                pd_days = P["days"][(P["days"] >= PERIODS[p][0]) & (P["days"] <= PERIODS[p][1])]
+                # a filing of the last evening of the period trades on the first day after it: counted in the last year
+                yr = sel.date.dt.year.clip(upper=pd.Timestamp(PERIODS[p][1]).year)
+                for y, s in sel.groupby(yr):
+                    r = describe(s, int((pd_days.year == y).sum()), str(y))
                     r.update(period=PNAME[p], entry_price=src[0])
                     yrs.append(r)
+                if p == "b":
+                    for q, s in sel.groupby(sel.date.dt.to_period("Q")):
+                        r = describe(s, int((pd_days.to_period("Q") == q).sum()), str(q))
+                        r.update(period=PNAME[p], entry_price=src[0])
+                        yrs.append(r)
     S = pd.DataFrame(rows)
     first = ["period", "entry_price", "label"]
     S = S[first + [c for c in S.columns if c not in first]]
@@ -865,9 +881,10 @@ def run():
     Y.to_csv(os.path.join(RES, "study215_by_year.csv"), index=False)
     show = ["period", "entry_price", "label", "n", "days_traded", "frac_days", "trades_yr", "gross_raw_bp", "gross_excess_bp",
             "gross_excess_t", "cost_rt_bp", "net_raw_bp", "net_excess_bp", "net_excess_t", "net_excess_iwm_bp",
-            "hit_net_excess", "overnight_gap_excess_bp", "usd_per_year"]
+            "hit_net_excess", "median_net_excess_bp", "net_excess_winsor1_bp", "net_excess_winsor1_t",
+            "net_excess_ex_top1pct_bp", "net_excess_day_t", "overnight_gap_excess_bp", "usd_per_year"]
     print(S[show].round(2).to_string(), flush=True)
-    print(Y[show].round(2).to_string(), flush=True)
+    print(Y[[c for c in show if c in Y.columns]].round(2).to_string(), flush=True)
     cov.to_csv(os.path.join(RES, "study215_coverage.csv"))
     keep = ["period", "date", "ticker", "value", "n_filings", "ceo", "tenpct_only", "first_ts", "last_ts", "rank", "sel",
             "pc", "adv", "o_bar", "open_off", "first_trade", "c_bar", "close_off", "bench", "iwm", "gap", "bench_gap",
