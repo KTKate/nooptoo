@@ -49,7 +49,8 @@ Protocol (pre-registered 2026-12-19, before any return in this study was compute
     python src/study217_cef_events.py events | fetch | discover | confirm | partb
 Output: results/study217_rights_events.csv, study217_rights_counts.csv, study217_window.csv (event window),
         study217_grid.csv, study217_frozen.json, study217_rights_trades.csv, study217_rights_summary.csv,
-        study217_liq_events.csv, study217_liq_trades.csv, study217_liq_summary.csv; caches in data/local/cef/s217_*
+        study217_liq_events.csv, study217_liq_trades.csv, study217_liq_summary.csv, study217_rights_dollars.csv,
+        study217_liq_dollars.csv; caches in data/local/cef/s217_*
 """
 import html
 import json
@@ -639,6 +640,7 @@ def trade_table(D, ev, d, h):
                          pcef=cb("PCEF"), cost_bp=e.cost_bp, status="ok"))
     T = pd.DataFrame(rows)
     ok = T[T.status == "ok"].copy()
+    ok["year"] = ok.year.astype(int)
     ok["excess_bp"] = (ok.ret - ok.bench) * 1e4
     ok["excess_pcef_bp"] = (ok.ret - ok.pcef) * 1e4
     ok["net_bp"] = ok.excess_bp - ok.cost_bp

@@ -1,7 +1,7 @@
 round,date,lens,idea,score,status,reason
 1,2026-12-19,forced flows,"Muni closed-end funds sold for tax losses in December, bought back in January",11,study 212: Reject,"Confirmation +84 bp net, 4 of 5 years, t 1.28 (<2); 2026 shadow running"
-1,2026-12-19,small size,"Closed-end fund rights offerings: buy the common at expiration, hold 20 days",10,running as study 217,Fall into expiration is documented; rebound unverified; ~80 events 2020-26
-1,2026-12-19,small size,"Closed-end funds with announced liquidation or conversion: buy below NAV, hold to payout",10,running as study 217,Small: $150-400 a year; NAV for dead funds missing
+1,2026-12-19,small size,"Closed-end fund rights offerings: buy the common at expiration, hold 20 days",10,study 217A: Reject (shadow),"Confirmation +67 bp net, t 1.44, fading; 2016-19 t 2.9"
+1,2026-12-19,small size,"Closed-end funds with announced liquidation or conversion: buy below NAV, hold to payout",10,study 217B: Reject,"2.9 events a year, +35 bp net, t 0.6"
 1,2026-12-19,recent research,Website traffic rank growth (Umbrella/Tranco lists) in consumer firms outside the 500 most traded,9,study 213: Reject,"Effect present 2017-20, gone since 2022; confirmation net excess -0.27% a month"
 1,2026-12-19,inversion,"Resting low limit bids in after-hours and premarket sessions, sold at the next opening auction",9,running as study 214 (feasibility),Study 35 rebound +2-3% belongs to whoever owned the bid; fills may be unreachable prints
 1,2026-12-19,inversion,"Insider purchases filed after the close: buy next opening auction, sell that close",9,running as study 215,Study 75 candidate never retested; clean test needs 2010-19 filings

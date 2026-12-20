@@ -21,15 +21,22 @@ data-access check, then pre-registered tests. At most one idea round a week. Eve
 results/idea_log.csv.
 
 ## Running (idea round 1, started 2026-12-19; all ideas and scores in results/idea_log.csv)
-- 217: closed-end fund events: rights-offering expirations and announced liquidations
 - 215: insider purchases filed after the close: next opening auction to that close, on 2016-19 and 2026 filings
 - 214: feasibility of resting low bids after hours: are the sub-close prints reachable on lit exchanges?
+
+## Shadows (no orders; scored from prices after the fact)
+- 216: TLT last 3 trading days of each month vs T-bills; score at the start of each month (first: 2027-01-04)
+- 212: 17 muni closed-end funds from the 2026-12-17 close to 2027-01-29 vs MUB; 30 small-cap losers to 2027-01-11 vs IWM
+- 217A: closed-end fund rights offerings expiring from 2026-10 on (buy day 10, hold 40 days, vs the fund-type average);
+  score each quarter with src/study217_cef_events.py
 
 ## Parked
 - Later: an AI model reading filings and press releases at release time (needs an API key and a budget)
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 217 Reject: CEF rights-offering rebound +67 bp net in 2024-26 (t 1.44, fading); liquidations too few (2.9 a year,
+  +35 bp, t 0.6). Rights-offering rule kept as a no-order shadow because 2016-19 also showed it (t 2.9)
 - 213 Reject: website traffic rank growth loses to its universe in 2022-26 (-0.27% a month net); the published effect
   shows in 2017-20 data and is gone since 2022
 - 212 Reject: muni CEF tax-loss rebound positive in 8 of 10 years but confirmation t 1.28 (+84 bp net over MUB);

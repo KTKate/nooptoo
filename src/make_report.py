@@ -360,6 +360,14 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("217", "Closed-end fund events: (A) buy the common 10 days after a rights offering expires, hold 40 days, vs the "
+     "average fund of its type (119 events 2016-26; chosen on 2020-23, confirmed 2024-26); (B) buy funds with an announced "
+     "liquidation 20 or 10 days before the payout", "Reject",
+     "A: confirmation +67 bp net per trade (3.3x cost, positive each year) but t 1.44, below the required 2, and fading "
+     "(2024 +144, 2025 +61, 2026 +10 bp). The 2016-19 events, not used for the choice, also show it (+135 bp net, t 2.9); "
+     "the fall before expiration is -4.1% and about a third comes back, late. About $290 a year above the benchmark on "
+     "$10,000, not statistically secure. Lead for a no-order shadow. B: 2.9 events a year with a known payout, +35 bp "
+     "net (t 0.6), about $25 a year: too few and too small."),
     ("213", "Website traffic rank growth (Cisco Umbrella and Tranco top-1M lists, 3,184 tickers mapped to domains): buy the "
      "top quartile of consumer-facing firms by 3-month rank improvement, hold a month (chosen 2017-21, confirmed 2022-26)",
      "Reject",
