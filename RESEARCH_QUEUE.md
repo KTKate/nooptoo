@@ -21,7 +21,7 @@ data-access check, then pre-registered tests. At most one idea round a week. Eve
 results/idea_log.csv.
 
 ## Running (idea round 1, started 2026-12-19; all ideas and scores in results/idea_log.csv)
-- 215: insider purchases filed after the close: next opening auction to that close, on 2016-19 and 2026 filings
+- none (idea round 1 is finished; the next round may start on or after 2026-12-26)
 
 ## Shadows (no orders; scored from prices after the fact)
 - 216: TLT last 3 trading days of each month vs T-bills; score at the start of each month (first: 2027-01-04)
@@ -36,6 +36,8 @@ results/idea_log.csv.
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 215 Reject: insider buys above $250k filed after the close, open to close: +28.5 bp net over the universe in
+  2016-19 (t 6.3) but -0.5 bp in 2026-04 to 12 (648 trades); the reaction has moved into the overnight gap
 - 214 Caveat: evening bids 2% below the close pass the tape tests (+120 bp net a fill, t 2.29, 13 fills a week,
   about $11 a night on $8,000 of bids), but fills where the print was at or below the best bid earned +11 bp; the
   gain is in prints inside the spread, where the tape cannot show an Alpaca bid would fill. Real orders needed

@@ -44,6 +44,7 @@ Design
   2. Fresh periods (a) and (b): per trade gross and net, raw and excess, t clustered by day, by year, trades a year,
      share of days with a trade, dollars a year on $10,000 ($2,000 a name, whole shares).
   3. Opening cross against first trade, closing cross against bar close.
+  4. Context only (not fresh, bar open): the same rule on 2024-01..2026-03, which study 75 had seen.
 
 Output
   results/study215_summary.csv        one row per period / price source / return definition
@@ -52,6 +53,31 @@ Output
   results/study215_cross_check.csv    cross vs first trade / bar open, by period and overnight gap sign
   results/study215_repro.csv          pipeline check against study 75
   results/study215_coverage.csv       filings, timestamps and price coverage by year
+
+Results (run 2026-12-20, prices to 2026-12-18)
+  Pipeline check 2020-23: study 75's own definition on survivor tickers +39.1 bp (n 3,843) against its published
+    +36.6 bp (n 3,767); the fixed rule +33.1 bp before the cap, +32.3 bp (t 5.0) with at most 5 a day. Reproduced.
+    Acceptance times agree to the second with the filing headers (21 filings, 2016-2026).
+  Opening cross against the daily bar open (first trade): found for 4,248 of 4,255 events. 2016-19 the bar open is
+    2.6 bp BELOW the cross on average (t -6.4; equal in 80%, -5.0 bp for gaps above +2%); 2026 +0.8 bp above (not
+    significant; -1.4 bp for gaps above +2%). The first trade is not above the cross here. Using crosses lowers
+    the 2016-19 gross by 2.8 bp and raises 2026 by 1.1 bp. Bar close equals the closing cross in 98% of a sample.
+  2016-19 (2,812 trades, 838 tickers, 704 a year, a trade on 89% of days): gross excess +37.7 bp (t 8.3), cost
+    9.2 bp, net excess +28.5 bp (t 6.3; winsorized +27.3, median +10.4, hit 52%), net raw +30.4 bp.
+    By year net excess: 2016 +29.6 (t 3.0), 2017 +32.2 (3.7), 2018 +14.6 (1.8), 2019 +40.6 (4.2).
+    $10,000 account: +$4,236 a year.
+  2026-04-01..12-18 (648 trades, 325 tickers, 897 a year, a trade on 96% of days): gross excess +8.7 bp (t 0.7),
+    cost 9.2 bp, net excess -0.5 bp (t -0.04, standard error 12.4 bp), net raw -9.2 bp. By quarter net excess:
+    Q2 -3.9, Q3 +4.3, Q4 -1.9. $10,000 account: -$1,744 a year.
+  Context (not fresh, bar open): 2020 +36.0, 2021 +32.2, 2022 +20.2, 2023 +3.4, 2024 +13.1, 2025 +18.5,
+    2026Q1 +13.7 bp net excess; 2023-01..2026-12 pooled +9.1 bp (t 1.5). The overnight jump before the entry grew
+    from +77 bp (2016-19) to +150 bp (2020-23) and +185 bp (2024-26): the reaction has moved into the gap.
+  Verdict: Reject. 2016-19 passes easily, but the 2026 net mean is not positive, so the pre-set rule fails; the
+    edge has shrunk since 2023 to about a third of its old size and is not distinguishable from zero.
+  Notes: Alpaca has no bars before 2016-01-04, so the liquidity filter starts on 2016-01-19. Q4 2026 covers only
+    issuers with a liquid ticker in the 2024q1-2026q3 data sets (24,389 of 31,067 filings fetched). Buying at the open
+    and selling at the close every day needs a cash account (the pattern-day-trader rule blocks it in a margin
+    account below $25,000). No orders are placed by this script.
 
     python src/study215_insider_open_close.py f345 | bars | q4 | accept | cross | run
 """
@@ -78,9 +104,12 @@ UA = {"User-Agent": "nooptoo research incarnadins@gmail.com"}      # owner's app
 URL_OLD = "https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/{q}_form345.zip"
 URL_NEW = "https://www.sec.gov/files/datastandardsinnovation/data/insider-transactions-data-sets/{q}_form345.zip"
 QUARTERS = [f"{y}q{k}" for y in range(2016, 2027) for k in range(1, 5) if f"{y}q{k}" <= "2026q3"]
-PERIODS = {"a": ("2016-01-01", "2019-12-31"), "r": ("2020-01-01", "2023-12-31"), "b": ("2026-04-01", "2026-12-31")}
-PNAME = {"a": "2016-19 (fresh)", "r": "2020-23 (study 75 design period)", "b": "2026-04.. (fresh)"}
-BARS = {"a": ("2015-11-01", "2020-01-04"), "r": ("2019-11-01", "2024-01-04"), "b": ("2026-02-01", "2026-12-31")}
+PERIODS = {"a": ("2016-01-01", "2019-12-31"), "r": ("2020-01-01", "2023-12-31"), "c": ("2024-01-01", "2026-03-31"),
+           "b": ("2026-04-01", "2026-12-31")}
+PNAME = {"a": "2016-19 (fresh)", "r": "2020-23 (study 75 design period)",
+         "c": "2024-01..2026-03 (seen by study 75, context only)", "b": "2026-04.. (fresh)"}
+BARS = {"a": ("2015-11-01", "2020-01-04"), "r": ("2019-11-01", "2024-01-04"), "c": ("2023-11-01", "2026-04-04"),
+        "b": ("2026-02-01", "2026-12-31")}
 MIN_VALUE, MIN_PX, MIN_ADV, MAX_NAMES, PER_NAME = 2.5e5, 5.0, 5e6, 5, 2000.0
 TICK_RE = re.compile(r"^[A-Z]{1,5}(\.[A-Z])?$")
 CEO_RE = re.compile(r"\bCEO\b|\bCFO\b|chief\s+exec|chief\s+financ|principal\s+exec|principal\s+financ|"
@@ -801,7 +830,7 @@ def run():
     # ---------------- 2. fresh periods
     cr = pd.read_parquet(cpath("cross.parquet")) if os.path.exists(cpath("cross.parquet")) else None
     E = []
-    for p in ("a", "b", "r"):
+    for p in ("a", "b", "r", "c"):
         e = fixed_events(f, p)
         if cr is not None:
             e = e.merge(cr[["ticker", "date", "open_off", "first_trade", "close_off"]], on=["ticker", "date"], how="left")
@@ -844,9 +873,9 @@ def run():
         E.loc[m, "corr_bp"] = E.loc[m & E.open_off.notna(), "d_bar_bp"].clip(-500, 500).mean()
     E["o_cross"] = E.open_off.fillna(E.o_bar / (1 + E.corr_bp.fillna(0) / 1e4))
     E["c_use"] = E.c_bar
-    for p in ("a", "b", "r"):
+    for p in ("a", "b", "r", "c"):
         nd = period_days(p)
-        for src in (("cross", "o_cross"), ("bar_open", "o_bar")) if p != "r" else (("bar_open", "o_bar"),):
+        for src in (("cross", "o_cross"), ("bar_open", "o_bar")) if p in "ab" else (("bar_open", "o_bar"),):
             e = E[(E.period == p)].copy()
             e["o_use"] = e[src[1]]
             sel = e[e.sel]
@@ -858,7 +887,7 @@ def run():
                 r = describe(s, nd, lab)
                 r.update(period=PNAME[p], entry_price=src[0], cross_found=float(s.open_off.notna().mean()))
                 rows.append(r)
-            if src[0] == ("cross" if p != "r" else "bar_open"):
+            if src[0] == ("cross" if p in "ab" else "bar_open"):
                 P = panels(p)
                 pd_days = P["days"][(P["days"] >= PERIODS[p][0]) & (P["days"] <= PERIODS[p][1])]
                 # a filing of the last evening of the period trades on the first day after it: counted in the last year
@@ -907,7 +936,7 @@ if __name__ == "__main__":
         for q in QUARTERS:
             fetch_quarter(q)
     elif step == "bars":
-        for p in (sys.argv[2:] or ["b", "a", "r"]):
+        for p in (sys.argv[2:] or ["b", "a", "r", "c"]):
             fetch_bars(p)
     elif step == "q4":
         fetch_q4()

@@ -360,6 +360,13 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("215", "Insider purchases above $250k filed after the close: buy the next opening cross, sell that close, at most 5 "
+     "names a day (study 75's rule, fixed on 2020-23; fresh periods 2016-19 and 2026-04..2026-12)", "Reject",
+     "2016-19, never used before: +28.5 bp net over the universe per trade (t 6.3, 2,812 trades, positive each year). "
+     "2026-04..12: +8.7 bp gross against 9.2 bp cost, net -0.5 bp (t -0.04, 648 trades), -9.2 bp raw; the pre-set rule "
+     "required a positive 2026 net. By year the net fell from +36 bp (2020) to +3 bp (2023) and +13 to +19 bp in "
+     "2024-25. The overnight jump before entry grew from +77 bp (2016-19) to +185 bp (2026): the reaction now happens "
+     "before the open. The 2026 sample cannot exclude an edge of about +-25 bp. Needs a cash account (day-trade rule)."),
     ("214", "Resting limit bids 2% below the close in the evening session (16:00-20:00) on the 20 names that most often "
      "print that low after hours, sold at the next opening cross (trade tape, every third night; chosen 2024-01..2025-06, "
      "confirmed 2025-07..2026-12)", "Caveat",
