@@ -15,11 +15,13 @@ Data:
     424B3 / 424B5 from 2015-12 with the phrases "rights offering" and "expiration date"; the expiration date is read
     from the first 700 kB of each document (the date most often found next to "expir...", 3-80 days after the
     filing; a later filing of the same offering replaces it, which covers extensions). The EDGAR dates are checked
-    against Alpaca where both exist. The event list is the union, one event per fund and expiration.
+    against Alpaca where both exist. The event list is the union, one event per fund and expiration. A fund
+    that later changed its ticker gets bars fetched under the earlier symbol (NHF, SZC, CUBA).
   B events: Alpaca corporate actions from 2021 for funds in the list: cash mergers without an acquirer (payout per
     share), stock-and-cash mergers into an escrow position (payout = first cash + later escrow payments), and a
     final "dividend" larger than half the last price. Supplement (payout unknown): funds whose bars end 2021+ with no
-    Alpaca record and whose Form N-8F says Liquidation, or a term fund by name; payout approximated by the last close
+    Alpaca record and whose Form N-8F says Liquidation, or a term fund by name, and funds merged into an open-end
+    mutual fund or an ETF (Alpaca stock merger into a ----X or ETF symbol); payout approximated by the last close
     (this leaves out the last step up to net asset value, so it is a lower bound), payout day = last trading day + 5.
     When the liquidation became public: earliest EDGAR full-text hit for the fund ("plan of liquidation",
     "liquidating distribution", "termination date", "final distribution") in the 400 days before the last trading
@@ -84,6 +86,40 @@ PASS_B = ("Alpaca-payout events: mean excess over T-bills above 3 x the one-way 
 
 def cache(name):
     return os.path.join(CEF, name)
+
+
+def panel():
+    """Study 212 panel plus bars fetched under a fund's earlier ticker (Alpaca does not join them to the new one)."""
+    P = S.panel()
+    fn = cache("s217_oldsym.parquet")
+    if os.path.exists(fn):
+        o = pd.read_parquet(fn)
+        for (t, adj), g in o.groupby(["ticker", "adj"]):
+            x = g.set_index("date").c.reindex(P["days"])
+            k = "pa" if adj == "all" else "pr"
+            first = P[k][t].first_valid_index()
+            if adj == "all" and first is not None and first in x.dropna().index:        # join the two adjusted series
+                x = x * P[k][t][first] / x[first]
+            m = P[k][t].isna() & x.notna() & ((P["days"] < first) if first is not None else True)
+            P[k].loc[m, t] = x[m]
+    return P
+
+
+def fetch_oldsym(pairs):
+    """pairs: (ticker in the fund list, earlier symbol, a date on which the earlier symbol was in use)."""
+    fn = cache("s217_oldsym.parquet")
+    parts = [pd.read_parquet(fn)] if os.path.exists(fn) else []
+    have = set(parts[0].ticker) if parts else set()
+    for t, old, d in pairs:
+        if t in have:
+            continue
+        for adj in ["all", "raw"]:
+            b = S._bars([old], "2016-01-01", adj, asof=str(pd.Timestamp(d).date()))
+            parts.append(b.assign(ticker=t, old=old, adj=adj)[["ticker", "old", "adj", "date", "c", "v"]])
+            print("bars under the earlier symbol", old, "->", t, adj, len(b), flush=True)
+        have.add(t)
+    if parts:
+        pd.concat(parts, ignore_index=True).to_parquet(fn, index=False)
 
 
 # ------------------------------------------------------------------ Alpaca corporate actions
@@ -275,9 +311,15 @@ def to_current(sym, date, n, tick):
     return sym if sym in tick else None
 
 
+# In the SEC fund list but not a closed-end fund when it issued rights (SEVN: mortgage REIT since 2021, its 2017 offering
+# was under the ticker RIF; SELF: self-storage REIT, deregistered as a fund in 2016).
+NOT_CEF = {"SEVN", "SELF"}
+
+
 def events():
     u = S._universe()
-    P = S.panel()
+    u = u[~u.ticker.isin(NOT_CEF)]
+    P = panel()
     pa, days = P["pa"], P["days"]
     tick = set(u.ticker) & set(pa.columns)
     c = ca_all()
@@ -312,7 +354,18 @@ def events():
     ev = ev[ev.i0.notna()].copy()
     ev["i0"] = ev.i0.astype(int)
     ev["day0"] = days[ev.i0.values]
-    ev["has_bar"] = [bool(pa[t].iloc[max(0, i - 3): i + 1].notna().any()) for t, i in zip(ev.ticker, ev.i0)]
+    hb = lambda: [bool(pa[t].iloc[max(0, i - 3): i + 1].notna().any()) for t, i in zip(ev.ticker, ev.i0)]
+    ev["has_bar"] = hb()
+    pairs = []
+    for t, d in zip(ev.ticker[~ev.has_bar], ev.exp[~ev.has_bar]):
+        x = n[(n.new_symbol == t) & (n.process_date > d)].sort_values("process_date")
+        if len(x):
+            pairs.append((t, x.old_symbol.iloc[0], d))
+    if pairs:
+        fetch_oldsym(pairs)
+        P = panel()
+        pa = P["pa"]
+        ev["has_bar"] = hb()
     kind = {t: "muni" for t in P["kind"]["muni"]}
     ev["kind"] = [kind.get(t, "taxable") for t in ev.ticker]
     ev["name"] = ev.ticker.map(P["name"])
@@ -367,6 +420,8 @@ def liq_events(u, P, c, n):
     cm, scm, sm = (pd.DataFrame(c.get(k, [])) for k in ["cash_mergers", "stock_and_cash_mergers", "stock_mergers"])
     for d in (cm, scm, sm):
         d["eff"] = pd.to_datetime(d.effective_date)
+    aa = pd.concat([pd.read_parquet(os.path.join(A.LOCAL, f"alpaca_assets_{k}.parquet")) for k in ["active", "inactive"]])
+    etf = set(aa.symbol[aa.name.fillna("").str.contains(r"\bETF\b", case=False)])
     fn = cache("s217_liq_cache.json")
     cc = json.load(open(fn)) if os.path.exists(fn) else {"n8f": {}, "div": {}, "esc": {}, "ann": {}}
     rows = []
@@ -387,6 +442,9 @@ def liq_events(u, P, c, n):
             later = sum(float(x["rate"]) for x in cc["esc"][esc])
             row.update(payout=float(b.cash_rate.iloc[0]) + later, payout_date=b.eff.iloc[0], later_payout=later,
                        payout_source="alpaca cash + escrow payments", kind_end="liquidation")
+        elif len(s) and (re.fullmatch(r"[A-Z]{4}X", str(s.acquirer_symbol.iloc[0])) or str(s.acquirer_symbol.iloc[0]) in etf):
+            row.update(payout=row["last_close"], payout_date=s.eff.iloc[0], payout_source="last close (payout unknown)",
+                       kind_end="open-end fund or ETF conversion: " + str(s.acquirer_symbol.iloc[0]))
         elif len(a) or len(b) or len(s):
             row["kind_end"] = "merger"                       # merged into another fund (or cash election in a merger)
         else:
@@ -450,7 +508,7 @@ def fetch():
     b = S._bars(["PCEF", "BIL", "MUB", "SPY"], "2016-01-01", "all")
     b.to_parquet(cache("s217_bench.parquet"), index=False)
     print("benchmark bars", b.groupby("ticker").date.agg(["min", "max", "size"]).to_string())
-    P = S.panel()
+    P = panel()
     days = P["days"]
     fn = cache("s217_spreads.json")
     sp = json.load(open(fn)) if os.path.exists(fn) else {}
@@ -494,7 +552,7 @@ def spreads():
 
 # ------------------------------------------------------------------ part A
 def load_a():
-    P = S.panel()
+    P = panel()
     pa, days = P["pa"], P["days"]
     b = pd.read_parquet(cache("s217_bench.parquet")).pivot(index="date", columns="ticker", values="c").reindex(days)
     r = pa.pct_change(fill_method=None)

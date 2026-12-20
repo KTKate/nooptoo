@@ -1,0 +1,26 @@
+{
+ "study": 217,
+ "frozen_on": "2026-12-19",
+ "rule": {
+  "d": 10,
+  "h": 40,
+  "entry": "close of trading day d after the rights expiration date",
+  "exit": "close h trading days later",
+  "funds": "closed-end funds in results/study212_universe.csv",
+  "benchmark": "MUB for muni funds; equal-weight average of taxable CEFs for taxable funds",
+  "cost": "quoted spread 15:50-15:59 on day 0 per event, else 18.6 bp (muni) / 30.2 bp (taxable)"
+ },
+ "choice_rule": "highest t of mean net excess (clustered by expiration month) on expirations 2020-01..2023-12, 6 settings (d in 0, 5, 10; h in 20, 40)",
+ "choice_period": {
+  "n": 38,
+  "months": 25,
+  "excess_bp": 273.41,
+  "cost_bp": 22.11,
+  "net_bp": 251.29,
+  "t_month": 2.48,
+  "win": 0.63,
+  "net_pcef_bp": 265.27
+ },
+ "pass_rule": "confirmation expirations 2024-01..2026-10, frozen d and h: mean net excess over the primary benchmark at least 3 x the mean round-trip cost, t above 2 (clustered by expiration month), positive mean net excess in each of 2024, 2025 and 2026",
+ "note": "events = Alpaca rights distributions plus EDGAR prospectus filings; 2016-2019 (EDGAR only) scored after the freeze as an older check"
+}

@@ -1,0 +1,45 @@
+ticker,cik,name,last_day,last_close,payout,payout_date,payout_source,later_payout,kind_end,public_by,kind
+BFO,1181249,BLACKROCK FLORIDA MUNICIPAL 2020 TERM TRUST,2020-12-15,14.2522,14.2522,2020-12-22,last close (payout unknown),0.0,liquidation,2020-03-06,muni
+BKK,1181250,BLACKROCK MUNICIPAL 2020 TERM TRUST,2020-12-15,14.62,14.62,2020-12-22,last close (payout unknown),0.0,liquidation,2020-03-06,muni
+NHA,1655544,Nuveen Municipal 2021 Target Term Fund,2021-02-23,9.69,9.69,2021-03-02,last close (payout unknown),0.0,liquidation,2020-02-07,muni
+MTT,1454021,Western Asset Municipal Defined Opportunity Trust Inc.,2021-04-30,21.19,21.1993,2021-05-05,alpaca final dividend,0.0,liquidation,2021-01-29,muni
+EFF,1573698,Eaton Vance Floating-Rate Income Plus Fund,2021-06-18,16.33,16.33,2021-06-25,last close (payout unknown),0.0,liquidation,2021-03-11,taxable
+DSE,1603998,Duff & Phelps Select MLP & Midstream Energy Fund Inc.,2021-06-21,9.49,9.49,2021-06-22,last close (payout unknown),0.0,open-end fund or ETF conversion: VLPIX,2020-09-09,taxable
+EHT,1665817,Eaton Vance 2021 Target Term Trust,2021-06-25,9.84,9.84,2021-07-02,last close (payout unknown),0.0,liquidation,2020-05-27,taxable
+FSLF,1583001,First Eagle Senior Loan Fund,2021-06-28,15.78,15.78,2021-07-05,last close (payout unknown),0.0,liquidation,,taxable
+MIE,1564216,Cohen & Steers MLP Income & Energy Opportunity Fund,2021-08-02,3.85,3.85,2021-08-09,last close (payout unknown),0.0,liquidation,2021-02-03,taxable
+EVY,1074685,EATON VANCE NEW YORK MUNICIPAL INCOME TRUST,2021-08-20,15.17,15.17,2021-08-27,last close (payout unknown),0.0,liquidation,2021-04-12,muni
+GGO,1635193,Gabelli Go Anywhere Trust,2021-10-25,16.2,16.2,2021-11-01,last close (payout unknown),0.0,liquidation,2021-03-15,taxable
+JHB,1647933,Nuveen Corporate Income November 2021 Target Term Fund,2021-10-26,9.3993,9.3993,2021-11-02,last close (payout unknown),0.0,liquidation,2021-03-08,taxable
+FIV,1687081,FIRST TRUST SENIOR FLOATING RATE 2022 TARGET TERM FUND,2021-12-09,9.73,9.73,2021-12-16,last close (payout unknown),0.0,liquidation,2020-11-16,taxable
+BGIO,1691433,BlackRock 2022 Global Income Opportunity Trust,2021-12-13,2.63,2.63,2021-12-20,last close (payout unknown),0.0,liquidation,2020-11-25,taxable
+JCO,1686142,Nuveen Credit Opportunities 2022 Target Term Fund,2022-05-25,7.95,7.95,2022-06-01,last close (payout unknown),0.0,term fund by name,2021-09-02,taxable
+EFL,1701167,Eaton Vance Floating-Rate 2022 Target Term Trust,2022-10-25,8.63,8.63,2022-11-01,last close (payout unknown),0.0,liquidation,2022-02-25,taxable
+JEMD,1708261,Nuveen Emerging Markets Debt 2022 Target Term Fund,2022-11-25,6.63,6.63,2022-12-02,last close (payout unknown),0.0,term fund by name,2022-03-09,taxable
+FEO,1363438,FIRST TRUST/ABRDN EMERGING OPPORTUNITY FUND,2022-12-01,9.58,9.58,2022-12-08,last close (payout unknown),0.0,liquidation,2022-09-20,taxable
+IRL,858707,NEW IRELAND FUND INC,2023-02-27,10.41,10.41,2023-03-06,last close (payout unknown),0.0,liquidation,2022-05-23,taxable
+NID,1557915,Nuveen Intermediate Duration Municipal Term Fund,2023-03-24,13.0,13.0,2023-03-31,last close (payout unknown),0.0,term fund by name,2022-07-01,muni
+NIQ,1564584,Nuveen Intermediate Duration Quality Municipal Term Fund,2023-06-23,12.87,12.87,2023-06-30,last close (payout unknown),0.0,term fund by name,2022-07-01,muni
+GER,1612875,GOLDMAN SACHS MLP & ENERGY RENAISSANCE FUND,2023-07-05,15.67,15.822,2023-07-12,alpaca cash merger,0.0,liquidation,,taxable
+JHAA,1753217,Nuveen Corporate Income 2023 Target Term Fund,2023-11-24,9.7041,9.7041,2023-12-01,last close (payout unknown),0.0,term fund by name,2023-03-09,taxable
+IHIT,1682811,INVESCO HIGH INCOME 2023 TARGET TERM FUND,2023-11-27,6.92,6.92,2023-12-04,last close (payout unknown),0.0,term fund by name,2022-11-04,taxable
+MFV,856128,MFS SPECIAL VALUE TRUST,2024-04-10,4.41,4.4187,2024-04-29,alpaca cash merger,0.0,liquidation,2023-04-04,taxable
+HTY,1396502,John Hancock Tax-Advantaged Global Shareholder Yield Fund,2024-04-17,4.99,4.99,2024-04-26,last close (payout unknown),0.0,open-end fund or ETF conversion: JGYIX,2023-12-14,taxable
+FEN,1284940,FIRST TRUST ENERGY INCOME & GROWTH FUND,2024-05-03,16.0,16.0,2024-05-07,last close (payout unknown),0.0,open-end fund or ETF conversion: EIPI,,taxable
+FIF,1513789,FIRST TRUST ENERGY INFRASTRUCTURE FUND,2024-05-03,18.1,18.1,2024-05-07,last close (payout unknown),0.0,open-end fund or ETF conversion: EIPI,,taxable
+FEI,1556336,FIRST TRUST MLP & ENERGY INCOME FUND,2024-05-03,9.83,9.83,2024-05-07,last close (payout unknown),0.0,open-end fund or ETF conversion: EIPI,,taxable
+FPL,1589420,FIRST TRUST NEW OPPORTUNITIES MLP & ENERGY FUND,2024-05-03,7.76,7.76,2024-05-07,last close (payout unknown),0.0,open-end fund or ETF conversion: EIPI,,taxable
+CBH,1701809,Virtus Convertible & Income 2024 Target Term Fund,2024-08-26,9.185,9.2342,2024-09-04,alpaca cash merger,0.0,liquidation,2023-08-29,taxable
+KSM,846596,DWS STRATEGIC MUNICIPAL INCOME TRUST,2024-11-13,10.075,10.131,2024-11-22,alpaca cash merger,0.0,liquidation,2024-02-02,muni
+HIE,1519505,Miller/Howard High Income Equity Fund,2024-11-20,12.56,12.6341694,2024-11-25,alpaca cash merger,0.0,liquidation,2023-12-04,taxable
+IHTA,1698508,Invesco High Income 2024 Target Term Fund,2024-11-25,7.54,7.5671,2024-12-04,alpaca cash merger,0.0,liquidation,2023-11-06,taxable
+MHI,1223026,"PIONEER MUNICIPAL HIGH INCOME FUND, INC.",2025-08-22,8.945,8.753865,2025-08-27,alpaca cash + escrow payments,0.1669,liquidation,2025-05-08,muni
+MAV,1258943,"PIONEER MUNICIPAL HIGH INCOME ADVANTAGE FUND, INC.",2025-08-22,8.08,7.813919,2025-08-27,alpaca cash + escrow payments,0.1464,liquidation,2025-05-08,muni
+MIO,1864290,"Pioneer Municipal High Income Opportunities Fund, Inc.",2025-08-22,11.385,11.411419,2025-08-27,alpaca cash + escrow payments,0.1842,liquidation,2025-01-03,muni
+PHT,1166258,"PIONEER HIGH INCOME FUND, INC.",2025-09-25,8.32,8.49057747,2025-09-30,alpaca cash + escrow payments,0.35306246999999996,liquidation,2025-05-08,taxable
+HNW,1388126,"Pioneer Diversified High Income Fund, Inc.",2025-09-25,12.805,12.98148041,2025-09-30,alpaca cash + escrow payments,1.5865804099999998,liquidation,2025-05-08,taxable
+PHD,1305767,"Pioneer Floating Rate Fund, Inc.",2025-10-10,9.95,10.133249000000001,2025-10-15,alpaca cash + escrow payments,0.3947,liquidation,2025-05-08,taxable
+EVM,1177161,Eaton Vance California Municipal Bond Fund,2025-10-24,9.46,9.607845,2025-10-28,alpaca cash merger,0.0,liquidation,2025-08-04,muni
+ENX,1177162,Eaton Vance New York Municipal Bond Fund,2025-10-24,10.0,10.02959,2025-10-28,alpaca cash merger,0.0,liquidation,2025-08-04,muni
+CHN,845379,"China Fund, Inc.",2025-10-29,18.19,18.33546,2025-10-31,alpaca cash + escrow payments,0.0,liquidation,2025-06-20,taxable
+KTF,839533,DWS MUNICIPAL INCOME TRUST,2026-11-13,8.23,8.29,2026-11-20,alpaca cash merger,0.0,liquidation,2026-02-02,muni
