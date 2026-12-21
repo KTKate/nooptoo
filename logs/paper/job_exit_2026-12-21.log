@@ -1,0 +1,157 @@
+== paper job exit 2026-12-21 08:49:53 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-21",
+ "orders": [
+  {
+   "symbol": "BB",
+   "qty": 46,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "DFH",
+   "qty": 93,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "EROC",
+   "qty": 71,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GLXY",
+   "qty": 54,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "INFQ",
+   "qty": 57,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "PWP",
+   "qty": 73,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "QMCO",
+   "qty": 31,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SNDK",
+   "qty": 6,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "UMAC",
+   "qty": 51,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+BB 200 {"id":"be9af5d4-a31f-4ccc-8fa1-4c6aa87008ea","client_order_id":"c11040b6-cdcf-44a4-94ca-f2a27e487da7","created_at":"2026-12-21T13:50:00.634172739Z","updated_at":"2026-12-21T13:50:00.634899169Z","submi
+DFH 200 {"id":"d2f965a5-f09a-4b11-bf96-cf7f24216e82","client_order_id":"71f8ceb8-4d58-4362-82a9-f87f351be5dd","created_at":"2026-12-21T13:50:00.948977106Z","updated_at":"2026-12-21T13:50:00.950245399Z","submi
+EROC 200 {"id":"f5274010-839b-4bf3-aba5-a524741d912f","client_order_id":"bb47455b-4148-4862-84eb-6f52e3a4f78a","created_at":"2026-12-21T13:50:01.276917417Z","updated_at":"2026-12-21T13:50:01.277383777Z","submi
+GLXY 200 {"id":"c0c4ab4c-26c9-487f-9cbc-1a06b9789b62","client_order_id":"5bcaca79-2d0c-4512-94a6-5353fcb25ebc","created_at":"2026-12-21T13:50:01.591629846Z","updated_at":"2026-12-21T13:50:01.592087843Z","submi
+INFQ 200 {"id":"97eaa8d9-2046-4ecf-b120-e39975c88e83","client_order_id":"6dbab9f7-81db-4c29-89f8-9f34271c3e38","created_at":"2026-12-21T13:50:01.948493702Z","updated_at":"2026-12-21T13:50:01.948951139Z","submi
+PWP 200 {"id":"28c585ab-2e98-40af-88a9-885f2d5e251a","client_order_id":"9fe235f7-1d64-4018-8a40-2f05471d2cc0","created_at":"2026-12-21T13:50:02.271082086Z","updated_at":"2026-12-21T13:50:02.271481915Z","submi
+QMCO 200 {"id":"706edd73-bc31-49be-ab32-dd5acdf9e7d1","client_order_id":"1f7eefd7-8135-4c55-8fb3-f686c33f63b8","created_at":"2026-12-21T13:50:02.585206182Z","updated_at":"2026-12-21T13:50:02.585596728Z","submi
+SNDK 200 {"id":"c232a5af-e579-4b93-97fc-f9e0977cea6b","client_order_id":"bce3c453-85f4-4c85-89ac-b3d7ac59e06b","created_at":"2026-12-21T13:50:02.93635768Z","updated_at":"2026-12-21T13:50:02.936752181Z","submit
+UMAC 200 {"id":"6b887b62-8e62-4c3e-8813-8471246a6115","client_order_id":"067b14e7-9b38-4a2e-a368-a4eecd464d78","created_at":"2026-12-21T13:50:03.438410419Z","updated_at":"2026-12-21T13:50:03.438847395Z","submi
+{
+ "day": "2026-12-21",
+ "from_entry": "entry_2026-12-18.json",
+ "equity": 5908.85,
+ "orders": [
+  {
+   "symbol": "QMCO",
+   "qty": 7,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "DFH",
+   "qty": 24,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SNDK",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "BB",
+   "qty": 11,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GLXY",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "INFQ",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "UMAC",
+   "qty": 11,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "PWP",
+   "qty": 20,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "EROC": "not easy to borrow"
+ },
+ "submitted": true,
+ "at": "2026-12-21 09:36:43.022207-05:00"
+}
+QMCO 200 {"id":"28c65dbe-49d2-4162-a5e8-2bfba242e1a1","client_order_id":"96581b74-463c-439e-af42-e5e405064921","created_at":"2026-12-21T14:36:43.344899795Z","updated_at":"2026-12-21T14:36:43.346083451Z","submi
+DFH 200 {"id":"c991eda2-ba22-4729-90a7-19cb0abfdd76","client_order_id":"56bb64ae-4d17-4fdb-ae50-c5795f2a751c","created_at":"2026-12-21T14:36:43.680774698Z","updated_at":"2026-12-21T14:36:43.684805595Z","submi
+SNDK 200 {"id":"5471a84e-b81e-4e1a-b801-38e38a73dd77","client_order_id":"21c3c35d-717c-409b-856b-f393c04a9bd6","created_at":"2026-12-21T14:36:44.031133056Z","updated_at":"2026-12-21T14:36:44.032516561Z","submi
+BB 200 {"id":"6fe425a1-e731-4ae5-a1f2-7560920846b0","client_order_id":"cd211f57-afa0-4095-a1c2-30c480fb59b4","created_at":"2026-12-21T14:36:44.361464123Z","updated_at":"2026-12-21T14:36:44.362650002Z","submi
+GLXY 200 {"id":"ff394513-e703-4ea9-a392-15b42df9b772","client_order_id":"e57442aa-ec96-4088-868e-88fe95903d61","created_at":"2026-12-21T14:36:44.731058495Z","updated_at":"2026-12-21T14:36:44.733841169Z","submi
+INFQ 200 {"id":"a290ffa5-376e-4690-8ad2-ca7850537591","client_order_id":"ea99d0a7-dd3a-4780-a87c-6820eee74e94","created_at":"2026-12-21T14:36:45.084197835Z","updated_at":"2026-12-21T14:36:45.08648149Z","submit
+UMAC 200 {"id":"8d793485-2d96-4980-97e6-3d2b9b06fe69","client_order_id":"a99d05f5-0928-40b0-b237-13e4962af07b","created_at":"2026-12-21T14:36:45.420892427Z","updated_at":"2026-12-21T14:36:45.42222765Z","submit
+PWP 200 {"id":"eceaa01e-760d-428d-a4aa-8e5e42b18c9a","client_order_id":"c9acc43d-1f2a-431e-935b-4584db9c6a70","created_at":"2026-12-21T14:36:45.760092457Z","updated_at":"2026-12-21T14:36:45.761318667Z","submi
