@@ -1,0 +1,179 @@
+== paper job exit 2026-12-22 08:50:00 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-22",
+ "orders": [
+  {
+   "symbol": "BBWI",
+   "qty": 42,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CAG",
+   "qty": 45,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GME",
+   "qty": 29,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "IMMX",
+   "qty": 96,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "LW",
+   "qty": 11,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "M",
+   "qty": 32,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "NSP",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SBH",
+   "qty": 35,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "VKTX",
+   "qty": 21,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ZGN",
+   "qty": 59,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+BBWI 200 {"id":"a0f83ff6-486c-4170-99fc-f7356cf2f21e","client_order_id":"7dfda89b-ec9a-46a1-b99e-edeb5814cba5","created_at":"2026-12-22T13:50:04.482299705Z","updated_at":"2026-12-22T13:50:04.482773335Z","submi
+CAG 200 {"id":"e7180a2b-7213-48ad-a091-ee72eb207b04","client_order_id":"6b023271-ed00-417f-92ef-83f681d07fe5","created_at":"2026-12-22T13:50:04.804220105Z","updated_at":"2026-12-22T13:50:04.804717491Z","submi
+GME 200 {"id":"fd863f63-a585-40a4-91cc-d944131a19d6","client_order_id":"8487d297-3a9d-489a-a2ab-ccd7407b01b7","created_at":"2026-12-22T13:50:05.107530461Z","updated_at":"2026-12-22T13:50:05.107899665Z","submi
+IMMX 200 {"id":"a206bde4-ddd4-4ff0-b841-ff0e2cefccf9","client_order_id":"ba5e6fda-53ea-472b-8bbe-cae4ea0a899e","created_at":"2026-12-22T13:50:05.475990121Z","updated_at":"2026-12-22T13:50:05.47636925Z","submit
+LW 200 {"id":"68188e74-402a-4f74-9908-ad3a68280008","client_order_id":"7110e0fe-a33a-47cb-886b-2fe4c214615b","created_at":"2026-12-22T13:50:05.795453456Z","updated_at":"2026-12-22T13:50:05.795836791Z","submi
+M 200 {"id":"57065ded-38fe-4ba0-8af4-8d32c98e3aca","client_order_id":"dd30326a-f93e-4aa8-8c6b-1f4bd2619dc7","created_at":"2026-12-22T13:50:06.169503612Z","updated_at":"2026-12-22T13:50:06.169883722Z","submi
+NSP 200 {"id":"492689a6-2d7e-404a-9c71-7cc7e00c1490","client_order_id":"ebf7a5a8-c691-49e1-8053-4bb13b07d0db","created_at":"2026-12-22T13:50:06.484502511Z","updated_at":"2026-12-22T13:50:06.48487577Z","submit
+SBH 200 {"id":"841d2220-b727-483a-be75-6160c641c1d5","client_order_id":"fe6f54c9-f92e-4375-beb5-9526b949b47a","created_at":"2026-12-22T13:50:06.813608019Z","updated_at":"2026-12-22T13:50:06.813965145Z","submi
+VKTX 200 {"id":"d213c95f-10bb-4b8b-b3f8-1bdaba24e26f","client_order_id":"d1f32457-0277-43a9-a28c-3c344ba8b92a","created_at":"2026-12-22T13:50:07.150485095Z","updated_at":"2026-12-22T13:50:07.150913638Z","submi
+ZGN 200 {"id":"19cee424-af07-4134-8f48-71ebef0a428b","client_order_id":"0706384e-a5a7-4eeb-b3c3-27ca207a0609","created_at":"2026-12-22T13:50:07.506297844Z","updated_at":"2026-12-22T13:50:07.506805766Z","submi
+{
+ "day": "2026-12-22",
+ "from_entry": "entry_2026-12-21.json",
+ "equity": 5901.91,
+ "orders": [
+  {
+   "symbol": "VKTX",
+   "qty": 5,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "LW",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "BBWI",
+   "qty": 10,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "IMMX",
+   "qty": 24,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "M",
+   "qty": 8,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CAG",
+   "qty": 11,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GME",
+   "qty": 7,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SBH",
+   "qty": 8,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ZGN",
+   "qty": 14,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "NSP",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {},
+ "submitted": true,
+ "at": "2026-12-22 09:35:45.394441-05:00"
+}
+VKTX 200 {"id":"a9969e43-ac98-46c6-b595-be37fdfdd76b","client_order_id":"eea051ad-839d-4d67-8b44-fcdc79eef381","created_at":"2026-12-22T14:35:45.796702161Z","updated_at":"2026-12-22T14:35:45.797611164Z","submi
+LW 200 {"id":"95753875-f014-49de-ad57-4d8ff433045f","client_order_id":"62bce6ac-1961-421f-baef-f096f2990ea4","created_at":"2026-12-22T14:35:46.169544304Z","updated_at":"2026-12-22T14:35:46.170965146Z","submi
+BBWI 200 {"id":"6910296c-ee89-42f2-a1bb-f5afb70e628e","client_order_id":"f5ef7850-ef5e-482e-a14a-8b29d791c842","created_at":"2026-12-22T14:35:46.579875942Z","updated_at":"2026-12-22T14:35:46.581279988Z","submi
+IMMX 200 {"id":"902ae569-0422-4bb4-b46a-77b548b34a78","client_order_id":"e8c47f95-7a62-4086-b268-af7f44587723","created_at":"2026-12-22T14:35:46.96568772Z","updated_at":"2026-12-22T14:35:46.967398677Z","submit
+M 200 {"id":"da3f9f58-2170-42a1-bf45-0b9c3dbcc854","client_order_id":"87d5af40-6359-48c5-a3c5-16e39316e222","created_at":"2026-12-22T14:35:47.359054591Z","updated_at":"2026-12-22T14:35:47.360579638Z","submi
+CAG 200 {"id":"8ac933a0-3908-4df9-902d-46f7bc108465","client_order_id":"1398570b-ca93-4ecd-88b8-888271c4d43e","created_at":"2026-12-22T14:35:47.774309894Z","updated_at":"2026-12-22T14:35:47.775922713Z","submi
+GME 200 {"id":"f1333477-c723-45ea-bbe0-ea74f0f9e0ed","client_order_id":"062390af-acc0-4e1e-88a9-745a69130c7d","created_at":"2026-12-22T14:35:48.280732168Z","updated_at":"2026-12-22T14:35:48.282159739Z","submi
+SBH 200 {"id":"822081c2-dfdf-4d62-b83e-3734a047c56b","client_order_id":"4594c241-736d-4bf2-9a75-e84e8c34642f","created_at":"2026-12-22T14:35:48.676445568Z","updated_at":"2026-12-22T14:35:48.677791197Z","submi
+ZGN 200 {"id":"c28298f4-5f00-43aa-a26e-ea80d218504b","client_order_id":"cb8e644b-bffc-4974-aa62-84c9094db798","created_at":"2026-12-22T14:35:49.181334923Z","updated_at":"2026-12-22T14:35:49.183164587Z","submi
+NSP 200 {"id":"d523c93d-06df-4741-9586-4795fb490818","client_order_id":"b5c1d304-aa17-46c6-8914-a07954abfa09","created_at":"2026-12-22T14:35:49.542893561Z","updated_at":"2026-12-22T14:35:49.544526771Z","submi
