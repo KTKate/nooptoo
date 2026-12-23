@@ -1,0 +1,166 @@
+== paper job exit 2026-12-23 08:49:59 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-23",
+ "orders": [
+  {
+   "symbol": "ARWR",
+   "qty": 13,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "BBWI",
+   "qty": 43,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CBRL",
+   "qty": 9,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "COCO",
+   "qty": 10,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "FIVE",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ODC",
+   "qty": 8,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "PENN",
+   "qty": 34,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SPB",
+   "qty": 8,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "WSM",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "XNCR",
+   "qty": 16,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+ARWR 200 {"id":"8a13ce21-2bcf-41ff-8449-9663174a398c","client_order_id":"7be3317c-ca25-4c71-a5c6-1b01989c6a73","created_at":"2026-12-23T13:50:03.739653131Z","updated_at":"2026-12-23T13:50:03.740071759Z","submi
+BBWI 200 {"id":"b556396a-89b7-4d7b-b7f1-bdefeab5fa43","client_order_id":"7e1c1658-df9f-4d8a-bcc2-034198a51fda","created_at":"2026-12-23T13:50:04.087554353Z","updated_at":"2026-12-23T13:50:04.088017888Z","submi
+CBRL 200 {"id":"ebd47add-6f7b-41c6-94e2-afbe0db0ff13","client_order_id":"8977b502-a81e-4f87-b42d-e30c58432fdb","created_at":"2026-12-23T13:50:04.456253883Z","updated_at":"2026-12-23T13:50:04.456666071Z","submi
+COCO 200 {"id":"bf993b29-58c2-4f41-a9e4-cf5dc2ce9af0","client_order_id":"d3b785b8-eb96-4394-acef-5faee1630e8f","created_at":"2026-12-23T13:50:04.802608555Z","updated_at":"2026-12-23T13:50:04.803435666Z","submi
+FIVE 200 {"id":"ec2df119-99e9-4960-9e59-e5557004dfc0","client_order_id":"44868d91-727e-4136-aa01-f5d9f98b79c3","created_at":"2026-12-23T13:50:05.13329772Z","updated_at":"2026-12-23T13:50:05.133774014Z","submit
+ODC 200 {"id":"bf1c328c-8214-4338-b7f2-27fae4df0b68","client_order_id":"9c277319-790d-43d7-91cf-d0ed99cf8cfe","created_at":"2026-12-23T13:50:05.453002868Z","updated_at":"2026-12-23T13:50:05.453416308Z","submi
+PENN 200 {"id":"d218dca6-11ad-479f-804f-ab340bb10b4a","client_order_id":"bac3ae15-d01b-4d4b-a37a-99e1104e0f43","created_at":"2026-12-23T13:50:05.773052112Z","updated_at":"2026-12-23T13:50:05.773489298Z","submi
+SPB 200 {"id":"1f05793c-8dac-4919-be68-fd1ca541c120","client_order_id":"1e1dd9fa-fde7-4449-91ac-da2b54c0cbaf","created_at":"2026-12-23T13:50:06.232353184Z","updated_at":"2026-12-23T13:50:06.232778022Z","submi
+WSM 200 {"id":"de93698e-d75a-411d-bf7f-b6f64bf535af","client_order_id":"92cb6e57-d902-4988-8ccd-ed136bf09d1e","created_at":"2026-12-23T13:50:06.601652284Z","updated_at":"2026-12-23T13:50:06.602118633Z","submi
+XNCR 200 {"id":"3e7ee8bf-f32b-4cb3-b357-d2ebe9321ffc","client_order_id":"eefa8122-8d94-472f-9dff-bb86096765b7","created_at":"2026-12-23T13:50:06.978301849Z","updated_at":"2026-12-23T13:50:06.978698373Z","submi
+{
+ "day": "2026-12-23",
+ "from_entry": "entry_2026-12-22.json",
+ "equity": 5887.07,
+ "orders": [
+  {
+   "symbol": "BBWI",
+   "qty": 10,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ARWR",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "PENN",
+   "qty": 8,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "CBRL",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "XNCR",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SPB",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "COCO",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ODC",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "WSM": "no price or qty 0",
+  "FIVE": "no price or qty 0"
+ },
+ "submitted": true,
+ "at": "2026-12-23 09:33:59.004342-05:00"
+}
+BBWI 200 {"id":"e0ff15c3-ee08-4f2d-8e9e-feab63a46c36","client_order_id":"1be1dc4c-21df-4e1b-985e-64892e288ba0","created_at":"2026-12-23T14:33:59.327230725Z","updated_at":"2026-12-23T14:33:59.328295582Z","submi
+ARWR 200 {"id":"9d54cb75-523a-461b-806b-8c5df362d766","client_order_id":"8dfe3e3c-e115-4ec5-87d0-1c02dfdd80ca","created_at":"2026-12-23T14:33:59.756020881Z","updated_at":"2026-12-23T14:33:59.75724012Z","submit
+PENN 200 {"id":"5e84ded7-cd4f-458c-974c-462eca841c9d","client_order_id":"6bf0aa4c-7de0-4d99-988b-78bc613e97d1","created_at":"2026-12-23T14:34:00.194974231Z","updated_at":"2026-12-23T14:34:00.196546089Z","submi
+CBRL 200 {"id":"1c4ef3ed-ace4-41d8-b3b8-9067b5d99e3c","client_order_id":"77a27d72-0fb6-489f-a0c5-8ef1722c6059","created_at":"2026-12-23T14:34:00.621229013Z","updated_at":"2026-12-23T14:34:00.622852749Z","submi
+XNCR 200 {"id":"b72a8674-6fe4-4074-a374-d8f162361a0e","client_order_id":"c3c1e265-4ff7-4a31-9125-f2502cfbdb3a","created_at":"2026-12-23T14:34:00.975214612Z","updated_at":"2026-12-23T14:34:00.976494171Z","submi
+SPB 200 {"id":"96b8cc47-853f-41b2-8bae-62164469e8fe","client_order_id":"bbc86c51-c194-4cef-86c8-ab3b941d2304","created_at":"2026-12-23T14:34:01.360180471Z","updated_at":"2026-12-23T14:34:01.361888703Z","submi
+COCO 200 {"id":"88bbe7a7-4bf6-48b7-9cc0-75b510441d81","client_order_id":"b32848aa-e339-4f88-b905-6bae1b47f990","created_at":"2026-12-23T14:34:01.818423496Z","updated_at":"2026-12-23T14:34:01.82066595Z","submit
+ODC 200 {"id":"d12c4ce2-4322-4cba-8062-29a3ba4af0d2","client_order_id":"81242c5b-e2fa-4b71-8c04-0df497867522","created_at":"2026-12-23T14:34:02.199250066Z","updated_at":"2026-12-23T14:34:02.200771358Z","submi
