@@ -1,0 +1,90 @@
+== paper job exit 2026-12-24 08:50:04 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '13:00')
+{
+ "day": "2026-12-24",
+ "orders": [
+  {
+   "symbol": "AGL",
+   "qty": 6,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "FIVE",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GO",
+   "qty": 54,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "KOD",
+   "qty": 5,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "MTN",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ODC",
+   "qty": 8,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SMG",
+   "qty": 11,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SPB",
+   "qty": 8,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "VOR",
+   "qty": 29,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "YOU",
+   "qty": 11,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+AGL 200 {"id":"e8d72877-5f21-48cb-b12b-ba82b2d2a838","client_order_id":"7ccde803-b88f-44e4-b95d-8305aaac0140","created_at":"2026-12-24T13:50:09.15903366Z","updated_at":"2026-12-24T13:50:09.15950022Z","submitt
+FIVE 200 {"id":"1384101f-26a9-4f97-85d3-e1c4a5581a07","client_order_id":"02912f6d-6559-4dd5-962a-5b116c4103f5","created_at":"2026-12-24T13:50:09.535294491Z","updated_at":"2026-12-24T13:50:09.535738127Z","submi
+GO 200 {"id":"e20b0613-fe1d-4360-be85-266f8fc04d3e","client_order_id":"6f6e9c0f-6c68-458b-8985-860322762639","created_at":"2026-12-24T13:50:09.944436555Z","updated_at":"2026-12-24T13:50:09.944850465Z","submi
+KOD 200 {"id":"c619d81a-8a56-479f-88fe-7c6955fbb29e","client_order_id":"92fe058f-6bb1-48da-9836-d4b83d1a2033","created_at":"2026-12-24T13:50:10.280154271Z","updated_at":"2026-12-24T13:50:10.280594231Z","submi
+MTN 200 {"id":"1f933b2f-5a50-4064-af23-28118538a622","client_order_id":"2dd36348-56c7-43d6-b86d-600e5a75344f","created_at":"2026-12-24T13:50:10.607842784Z","updated_at":"2026-12-24T13:50:10.608399569Z","submi
+ODC 200 {"id":"d42d98ed-bde7-4c45-92ef-73a90a86cac5","client_order_id":"dacaa755-6c6a-4ed0-85a2-7447efdf141f","created_at":"2026-12-24T13:50:10.930386109Z","updated_at":"2026-12-24T13:50:10.930772478Z","submi
+SMG 200 {"id":"10cae53c-cbc9-46c7-a39a-1c455d0726ac","client_order_id":"ca98605e-3396-4ac0-b9ad-9dfe82062007","created_at":"2026-12-24T13:50:11.26596698Z","updated_at":"2026-12-24T13:50:11.266424477Z","submit
+SPB 200 {"id":"d9b71138-bf0f-4d18-b506-f5079f16fd8f","client_order_id":"6b72160d-369c-4b7e-a4a1-08750ca08b6e","created_at":"2026-12-24T13:50:11.578835553Z","updated_at":"2026-12-24T13:50:11.579234411Z","submi
+VOR 200 {"id":"701b8b49-8c22-45d2-9a8e-c9727b25e671","client_order_id":"a812b707-fd62-4600-8ff0-e7344eeacd46","created_at":"2026-12-24T13:50:11.900056665Z","updated_at":"2026-12-24T13:50:11.900491737Z","submi
+YOU 200 {"id":"4ea82485-48e6-4a20-bc4c-e4c86bafa052","client_order_id":"2c01e345-a4e8-4a6a-aa29-9f4a2b7979b4","created_at":"2026-12-24T13:50:12.237770796Z","updated_at":"2026-12-24T13:50:12.238360651Z","submi
+not a full session, no day shorts today
