@@ -26,8 +26,11 @@ results/idea_log.csv.
 - idea search still to finish: inversion of our own results
 
 ## Shadows (no orders; scored from prices after the fact)
-- 218L: forward record from 2027-01-04 of the limit-on-close book "20 names with the most late falls in 60
-  sessions, limit 3% below the 15:30 price"; score both fill prices each quarter (first: 2027-04-01)
+- 218L: forward record from 2027-01-04 of the limit-on-close book "20 names with the most late falls in 60 sessions,
+  limit 3% below the 15:30 price" (rule in results/study218L_frozen.json). A few days after each quarter end run
+  `python src/study218_loc_bids.py forward 2027-01-04 <last day of the quarter>`; the pass rule is read once, at the
+  first run with at least 150 fills (expected 2027-06-30). Refresh data/local/alpaca_assets_*.parquet first so new
+  listings are included
 - 216: TLT last 3 trading days of each month vs T-bills; score at the start of each month (first: 2027-01-04)
 - 212: 17 muni closed-end funds from the 2026-12-17 close to 2027-01-29 vs MUB; 30 small-cap losers to 2027-01-11 vs IWM
 - 217A: closed-end fund rights offerings expiring from 2026-10 on (buy day 10, hold 40 days, vs the fund-type average);

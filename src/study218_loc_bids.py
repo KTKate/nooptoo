@@ -69,7 +69,9 @@ Design (written before any return was computed)
     on the $10,000 book at (b). Pass: all three. Caveat: (b) fails and all three hold at fill version (a). Reject:
     otherwise.
 
-    python src/study218_loc_bids.py daily | panels | days | spread | choice | confirm
+    python src/study218_loc_bids.py daily | panels | days | spread | choice | confirm | sizes
+    python src/study218_loc_bids.py forward 2027-01-04 END    (study 218L, the forward test of the lead frozen in
+        results/study218L_frozen.json; cumulative from the first forward day; own caches in data/local/loc218/fwd/)
 Output: results/study218_choice.csv (all settings, choice period), study218_frozen.json, study218_confirm.csv,
         study218_confirm_all_settings.csv (bar proxy, context), study218_fills.csv (frozen book, official prints),
         study218_by_year.csv, study218_controls.csv, study218_verdict.json
@@ -154,7 +156,7 @@ CHOICE_END, CONF_START = "2023-12-31", "2024-01-01"
 HALF_DAYS = {"2016-11-25", "2017-07-03", "2017-11-24", "2018-07-03", "2018-11-23", "2018-12-24", "2019-07-03",
              "2019-11-29", "2019-12-24", "2020-11-27", "2020-12-24", "2021-11-26", "2022-11-25", "2023-07-03",
              "2023-11-24", "2024-07-03", "2024-11-29", "2024-12-24", "2025-07-03", "2025-11-28", "2025-12-24",
-             "2026-11-27", "2026-12-24"}
+             "2026-11-27", "2026-12-24", "2027-11-26", "2028-07-03", "2028-11-24"}
 MIN_PX, ADV_LO, ADV_HI, MAX_PX = 2.0, 0.3e6, 20e6, 500.0
 XS = [0.010, 0.015, 0.020, 0.030]
 M1_RANGES = [("2022-01-01", "2023-12-31"), ("2024-01-01", END)]      # days of the 15:48 arm
@@ -1065,6 +1067,136 @@ def run_sizes():
 
 
 
+# ------------------------------------------------------------------ forward test of the unregistered lead (study 218L)
+LEAD_FROZEN = os.path.join(RES, "study218L_frozen.json")
+
+
+def lead_stats(f, ndays, min_cross):
+    """Summary of official fills for the forward test. Fill version (a) = official close, (b) = limit; "small
+    cross at the limit" prices every fill whose closing cross (print size x print price) is below min_cross at the
+    limit and the others at the close. Best fills are ranked by dollars at (a)."""
+    out = stats(f, ndays)
+    if not len(f):
+        return out
+    small = (f.c_size * f.C < min_cross).values
+    net_h = np.where(small, f.net_b, f.net_a)
+    m, t = cl_t(net_h, f.date.values)
+    out.update(small_cross_share=small.mean(), net_small_at_limit_bp=m * 1e4, t_small_at_limit=t,
+               usd_yr_small_at_limit=np.where(small, f.usd_b, f.usd_a).sum() / (ndays / 252.0),
+               usd_total_a=f.usd_a.sum(),
+               top10_share_of_usd_a=f.usd_a.nlargest(10).sum() / f.usd_a.sum() if f.usd_a.sum() > 0 else np.nan,
+               median_close_cross_usd=(f.c_size * f.C).median(),
+               exit_at_cross=(f.exit_src == "cross").mean())
+    g = f.drop(f.usd_a.nlargest(5).index)
+    m, t = cl_t(g.net_a.values, g.date.values)
+    out.update(ex5_fills=len(g), ex5_net_a_bp=m * 1e4, ex5_t_a=t, ex5_usd_yr_a=g.usd_a.sum() / (ndays / 252.0))
+    return out
+
+
+def run_forward(start, end, lookback_days=190):
+    """Forward test of the lead frozen in results/study218L_frozen.json: rebuild the book of every order day in
+    [start, end] from data before that day, score it with official prints, write results/study218L_forward.csv
+    (one row per fill) and results/study218L_forward_summary.csv. Uses its own caches in data/local/loc218/fwd/
+    (daily bars are fetched again on every run; intraday day files and prints are kept) and reads no result file
+    other than the frozen rule."""
+    global DIR, START, END, _P, _W
+    Z = json.load(open(LEAD_FROZEN))
+    x, rule = Z["X"], Z["rule"]
+    assert rule == "freq" and Z["order"]["size_usd"] == NOTIONAL and Z["order"]["book"] == BOOK
+    t0 = time.time()
+    nreq = [0]
+    get0 = A.get
+
+    def counted(path, params, tries=8):
+        nreq[0] += 1
+        return get0(path, params, tries)
+    A.get = counted
+    DIR = os.path.join(A.LOCAL, "loc218", "fwd")
+    os.makedirs(p("b30"), exist_ok=True)
+    _P = _W = None
+    today = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
+    START = (pd.Timestamp(start) - pd.Timedelta(days=lookback_days)).strftime("%Y-%m-%d")
+    END = min(pd.Timestamp(end) + pd.Timedelta(days=16), today).strftime("%Y-%m-%d")
+    for f in ("d1_raw.parquet", "d1_all.parquet", "panels.npz"):      # the daily window is fetched again on every run
+        if os.path.exists(p(f)):
+            os.remove(p(f))
+    json.dump({"n": 0, "hs1545": {"factor": Z["cost"]["half_spread_factor"]}, "hs0931": {"factor": Z["cost"]["half_spread_factor"]}},
+              open(p("spread_calib.json"), "w"))
+    fetch_daily()
+    P = panels()
+    days, cols, U = P["days"], P["cols"], P["U"]
+    half = np.isin(days.strftime("%Y-%m-%d"), list(HALF_DAYS))
+    i0 = int(np.searchsorted(days, pd.Timestamp(start)))
+    i1 = int(np.searchsorted(days, pd.Timestamp(end), side="right"))
+    if i0 < 81:
+        raise SystemExit("not enough daily history before the start")
+    todo = [i for i in range(i0 - 60, i1) if U[i].any() and not half[i]
+            and not os.path.exists(p("b30", f"auc_{days[i].date()}.parquet"))]
+    print("forward: sessions", len(days), "order days", i1 - i0, "intraday days to fetch", len(todo), flush=True)
+    with ThreadPoolExecutor(8) as ex:
+        res = list(ex.map(_day_one, [(days[i].strftime("%Y-%m-%d"), list(cols[U[i]]) + ["SPY"]) for i in todo]))
+    for i, r in zip(todo, res):
+        if r is None:
+            raise SystemExit(f"intraday bars failed for {days[i].date()}; run again")
+        r[0].to_parquet(p("b30", f"ref_{days[i].date()}.parquet"), index=False)
+        r[1].to_parquet(p("b30", f"auc_{days[i].date()}.parquet"), index=False)
+    W = wide()
+    cover = (~np.isnan(W["REF"]) & U).sum(1) / np.maximum(U.sum(1), 1)
+    odd = (cover < 0.5) & ~half & (np.arange(len(days)) >= i0 - 60) & (np.arange(len(days)) < i1)
+    if odd.any():                                                       # an unlisted early close: no orders
+        print("days with under half of the universe trading 15:00-15:30, no orders:", [str(d.date()) for d in days[odd]])
+        W["ELIG"][odd] = False
+    pm = period_mask(W, start, end) & ~W["half"] & ~odd
+    pm[-1] = False                                                      # the last session has no exit yet
+    nd = int(pm.sum())
+    sc = score(W, rule, x)
+    books = {"lead": book_of(sc, W["ELIG"])}
+    v = Z["variant_for_information"]
+    books["variant"] = book_of(sc, W["ELIG"] & (score(W, "aucdollar", x) >= v["min_median_cross_usd"]))
+    fills, rows = [], []
+    for nm, bk in books.items():
+        of = official_fills(W, bk & pm[:, None], x)
+        fo = of[of.filled].copy()
+        fo.insert(0, "book", nm)
+        fills.append(fo)
+        r = dict(book=nm, first_order_day=str(days[pm][0].date()) if nd else None,
+                 last_order_day=str(days[pm][-1].date()) if nd else None, order_days=nd,
+                 orders_day=(bk & pm[:, None]).sum() / max(nd, 1), touch_not_filled=int(of.touch.sum()),
+                 **lead_stats(fo, nd, Z["pass_rule"]["small_cross_usd"]))
+        rows.append(r)
+    fa = pd.concat(fills, ignore_index=True)
+    keep = ["book", "date", "ticker", "ref", "L", "C", "C_bar", "c_size", "sh", "exit_date", "exit_src", "o_print", "o_size",
+            "o_first", "o_exit_raw", "gap", "no_exit", "ret_a", "ret_b", "cost", "net_a", "net_b", "usd_a", "usd_b", "adv", "pxl",
+            "hs_c", "hs_o"]
+    fa[keep].to_csv(os.path.join(RES, "study218L_forward.csv"), index=False, float_format="%.6f")
+    sm = pd.DataFrame(rows)
+    lead = sm.iloc[0]
+    n = int(lead.fills)
+    ready = n >= Z["pass_rule"]["min_fills"]
+    ok = bool(ready and lead.get("t_a", 0) > 2 and lead.get("net_a_bp", 0) > 0 and lead.get("net_small_at_limit_bp", 0) > 0)
+    sm["status"] = ["Pass" if ok else ("Fail" if ready else f"not scorable yet ({n} of {Z['pass_rule']['min_fills']} fills)"),
+                    "information only"]
+    sm.to_csv(os.path.join(RES, "study218L_forward_summary.csv"), index=False, float_format="%.4f")
+    A.get = get0
+    pd.set_option("display.width", 250)
+    for _, r in sm.iterrows():
+        print(f"\n{r.book}: {r.status}; order days {r.order_days} ({r.first_order_day}..{r.last_order_day}), "
+              f"orders a day {r.orders_day:.1f}, fills {int(r.fills)} ({r.fills_wk:.1f} a week), close equal to limit {r.touch_not_filled}")
+        if r.fills:
+            print(f"  (a) filled at the official close: net {r.net_a_bp:+.1f} bp, t {r.t_a:.2f}, win {r.win_a:.0%}, median {r.med_a_bp:+.1f} bp, "
+                  f"${r.usd_yr_a:+,.0f} a year, worst fill {r.worst_a_bp / 100:+.1f}%")
+            print(f"  (b) filled at the limit: net {r.net_b_bp:+.1f} bp, t {r.t_b:.2f}, ${r.usd_yr_b:+,.0f} a year")
+            print(f"  crosses under ${Z['pass_rule']['small_cross_usd']:,.0f} at the limit, others at the close ({r.small_cross_share:.0%} of fills): "
+                  f"net {r.net_small_at_limit_bp:+.1f} bp, t {r.t_small_at_limit:.2f}, ${r.usd_yr_small_at_limit:+,.0f} a year")
+            top = "more than all" if not np.isfinite(r.top10_share_of_usd_a) else f"{r.top10_share_of_usd_a:.0%}"
+            print(f"  10 best fills hold {top} of the dollars at (a) (total ${r.usd_total_a:+,.0f}); without the 5 best fills: net {r.ex5_net_a_bp:+.1f} bp, "
+                  f"t {r.ex5_t_a:.2f}, ${r.ex5_usd_yr_a:+,.0f} a year; median closing cross ${r.median_close_cross_usd:,.0f}; "
+                  f"exit at the opening cross {r.exit_at_cross:.0%}; fills without an exit {int(r.no_exit)}")
+    print(f"\nrequests {nreq[0]}, run time {time.time() - t0:.0f}s")
+
+
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "daily":
@@ -1082,3 +1214,5 @@ if __name__ == "__main__":
         run_confirm()
     elif cmd == "sizes":
         run_sizes()
+    elif cmd == "forward":
+        run_forward(sys.argv[2], sys.argv[3])
