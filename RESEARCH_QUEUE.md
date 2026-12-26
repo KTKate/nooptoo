@@ -21,8 +21,12 @@ data-access check, then pre-registered tests. At most one idea round a week. Eve
 results/idea_log.csv.
 
 ## Running (idea round 2, started 2026-12-26; all ideas and scores in results/idea_log.csv)
-- idea searches in progress: new public data sources; market mechanics and forced flows; then small-size special
-  situations and inversion of our own results
+- 218 (running): limit-on-close buy orders 1.5-2% below the afternoon price in small stocks, sold at the next opening
+  auction; fills follow from the official closing print
+- 219 (queued): S&P 600 deletions that leave the S&P 1500: buy the last close in the index, hold 20-40 days vs IJR
+- 220 (queued): federal awards (USAspending) that are large against a small company's revenue: buy next open, hold
+  5-20 days vs IWM
+- idea searches still to finish: being paid to hold a risk (incl. listed options); inversion of our own results
 
 ## Shadows (no orders; scored from prices after the fact)
 - 216: TLT last 3 trading days of each month vs T-bills; score at the start of each month (first: 2027-01-04)
