@@ -1,6 +1,80 @@
 """Study 218: limit-on-close buy orders below the 15:30 price in small stocks, sold at the next opening auction.
 
-(docstring completed below after the design is frozen; see DESIGN in this file)
+Question
+  Does a book of limit-on-close (LOC) buy orders placed X% below the afternoon price in small stocks, sold at the
+  next opening auction, earn money after costs for a $10,000 Alpaca account? A LOC buy fills in the exchange
+  closing auction only when the official closing price is at or below the limit, and it fills at the closing price,
+  so the order buys only on days when the stock falls between the order time and the close. Hypothesis: such late
+  falls in small stocks come from sellers who must trade at the close and partly reverse by the next open.
+
+Data (Alpaca SIP, read-only GET on the data endpoints through alpaca_data.get; caches in data/local/loc218/)
+  d1_raw, d1_all   daily bars 2016-01-04..2026-12-24, raw and adjusted for splits and dividends, requested with
+                   asof="-" (the ticker as it traded on the day) for every ticker string in the Alpaca asset lists
+                   (active and inactive) on NYSE, NASDAQ, NYSE American, plus OTC symbols of up to 4 letters and
+                   5-letter OTC symbols ending in Q without the Q (names that left an exchange), whose name does not
+                   match BAD_NAME (ETFs, funds, preferreds, warrants, units, rights, notes).
+  b30/ref_*        per day, every universe name: the 30-minute bar 15:00-15:30 ET.
+  b30/auc_*        per day, every universe name: the 1-minute bars 16:00-16:09 ET (the closing cross prints there).
+  spread_sample    last NBBO quote before 15:45 and before 09:31 for 770 random universe stock-days (70 a year).
+  prints_close/open  frozen book only: the primary-exchange closing cross print ('6') with its size on the order day
+                   and the opening cross print ('O') with its size on the exit day, from SIP trades.
+  m1/              frozen book only: 1-minute bars 15:30-15:47 (the 15:48 reference arm, 2022-01 onward).
+  No day sampling: every trading day is used (about 5 requests a day).
+
+Design (written before any return was computed)
+  Universe of day D (information before D only): raw close of the last traded day (within 5 sessions) at least $2;
+    median dollar volume of the 20 sessions before D between $0.3M and $20M (sessions without a trade count as
+    zero; at least 20 sessions since the first bar).
+  Order on day D for a universe name: D is not a half day; the stock traded in the 15:00-15:30 bar. Reference =
+    close of that bar (the last consolidated trade before 15:30 that updates the last sale; the free delayed SIP
+    feed shows it by 15:46). A name with no trade in that bar gets no order (the full "last trade at or before
+    15:30" would need about four times the requests). Reference between $1 and $500. No order when a split or
+    another corporate action above 5% takes effect at the next session (known in advance).
+    Limit L = reference x (1 - X) rounded down to a cent, X in {1.0, 1.5, 2.0, 3.0}%. Shares = floor($500 / L).
+  Fill: the official close C (Alpaca daily bar close) is strictly below L and a closing cross happened. C equal to
+    L is reported separately and is not a fill. In the grid the cross is a proxy: a 1-minute bar 16:00-16:09 that
+    trades at C (its volume = cross size). For the frozen book the cross is the '6' print itself.
+  Fill price: (a) the official close C; (b) the limit L (the worst price our own order could cause).
+  Exit: the next session with a trade (within 10 sessions; later than the next session is flagged). Grid: Alpaca
+    daily bar open (first trade), adjusted for splits and dividends. Frozen book: the official opening cross print;
+    without one, the first regular trade (else the bar open), and that leg is charged the full 09:31 half-spread
+    + 2.3 bp instead of the auction cost. A fill with no trade in the next 10 sessions (ticker change, merger,
+    halt) is valued at a zero gross return, counted and listed; a second line values it at a total loss.
+  Cost per side: 1.3 + 0.1 x half-spread + 2.5 bp. Half-spread = core.half_spread_model (lagged 20-day dollar
+    volume, price, volatility) at 15:45 for the closing leg and at 09:31 for the opening leg, each multiplied by
+    max(1, mean quoted half-spread of the universe sample / mean model value) (spread_calib).
+  Book: 20 names a day, chosen among the names with an order by a score from data before D:
+    rand       random
+    freq       most days in the past 60 sessions with a cross and C at or below reference x (1 - X); ties to the
+               higher 20-day volatility
+    aucshare   highest 60-session mean of cross volume / day volume
+    aucdollar  highest 60-session median of cross dollars
+    vol        highest 20-day volatility of daily log returns
+    thin       lowest 20-day median dollar volume
+    liq        highest 20-day median dollar volume
+    No index or ETF ownership data is available; aucshare is the nearest proxy.
+  Statistics: fills a week, net bp per fill for (a) and (b), t-statistic with standard errors clustered by day, win
+    rate, dollars a year on the $10,000 book (shares x fill price x net return), worst fill, by year.
+  Controls: the close-to-next-open return of every eligible stock-day (base rate); fills on days when SPY fell
+    more than 1% from its 15:00-15:30 bar close to its close against other days; filled against unfilled orders of
+    the same book; fills with an earnings report dated D or D+1 against the others (Nasdaq calendar, from 2019-06,
+    a split and not a filter); cross size against the order.
+  Protocol: choice period 2016-01..2023-12, 28 settings (7 rules x 4 X), exit at the daily bar open. Chosen
+    setting: among those with net (b) > 0, t (b) > 2, a positive (b) mean in at least 6 of 8 years and at least
+    $200 a year (b), the highest dollars a year (b); if none qualifies, the highest net bp per fill (b) among
+    settings with at least one fill a week. Frozen in results/study218_frozen.json and committed. Then the frozen
+    book is scored once on 2024-01..2026-12 with official prints.
+  Pass rule (confirmation period, frozen book, official prints): mean net gain per fill at fill version (b) above
+    zero with t > 2 clustered by day; the (b) mean positive in at least 2 of 2024, 2025, 2026; at least $200 a year
+    on the $10,000 book at (b). Pass: all three. Caveat: (b) fails and all three hold at fill version (a). Reject:
+    otherwise.
+
+    python src/study218_loc_bids.py daily | panels | days | spread | choice | confirm
+Output: results/study218_choice.csv (all settings, choice period), study218_frozen.json, study218_confirm.csv,
+        study218_confirm_all_settings.csv (bar proxy, context), study218_fills.csv (frozen book, official prints),
+        study218_by_year.csv, study218_controls.csv, study218_verdict.json
+
+RESULTS_PLACEHOLDER
 """
 import json
 import os
@@ -27,6 +101,7 @@ HALF_DAYS = {"2016-11-25", "2017-07-03", "2017-11-24", "2018-07-03", "2018-11-23
              "2026-11-27", "2026-12-24"}
 MIN_PX, ADV_LO, ADV_HI, MAX_PX = 2.0, 0.3e6, 20e6, 500.0
 XS = [0.010, 0.015, 0.020, 0.030]
+M1_RANGES = [("2022-01-01", "2023-12-31"), ("2024-01-01", END)]      # days of the 15:48 arm
 NOTIONAL, BOOK = 500.0, 20
 
 # names that are not common stock (ETFs, funds, preferreds, warrants, units, rights, notes)
@@ -180,95 +255,68 @@ def panels():
     return _P
 
 
-def segments(gap=30):
-    """Per ticker, the date ranges that cover its universe days (runs closer than `gap` sessions are joined)."""
-    P = panels()
-    days, U = P["days"], P["U"]
-    half = np.isin(days.strftime("%Y-%m-%d"), list(HALF_DAYS))
-    out = []
-    for j, t in enumerate(P["cols"]):
-        idx = np.flatnonzero(U[:, j] & ~half)
-        if not len(idx):
-            continue
-        cut = np.flatnonzero(np.diff(idx) > gap)
-        a = np.r_[idx[0], idx[cut + 1]]
-        b = np.r_[idx[cut], idx[-1]]
-        out += [(t, days[x], days[y], int(((idx >= x) & (idx <= y)).sum())) for x, y in zip(a, b)]
-    return pd.DataFrame(out, columns=["ticker", "a", "b", "udays"])
-
-
-# ------------------------------------------------------------------ 30-minute bars, reduced to one row per day
-B30_COLS = ["ticker", "date", "ref", "ref_hm", "v_pre", "n_pre", "lo_pre", "o_first", "o1530", "l1530", "c1530", "v1530",
-            "n1530", "o1600", "v1600", "n1600"]
-
-
-def _reduce30(t, bl):
-    """Bars of one ticker -> one row per day. ref = close of the last 30-minute bar that starts between 09:30 and
-    15:00 ET (the last consolidated trade at or before 15:30 that updates the last sale); the 15:30 bar; the 16:00
-    bar (its first trade is the closing cross when there is one; its volume is the cross plus any other trade to
-    16:30)."""
-    if not bl:
-        return None
-    ts = pd.to_datetime(pd.Series([b["t"] for b in bl]), utc=True).dt.tz_convert("America/New_York").dt.tz_localize(None)
-    d = pd.DataFrame({"date": ts.dt.normalize().values, "hm": (ts.dt.hour * 100 + ts.dt.minute).values,
-                      "o": [b["o"] for b in bl], "l": [b["l"] for b in bl], "c": [b["c"] for b in bl],
-                      "v": [b["v"] for b in bl], "n": [b["n"] for b in bl]})
-    d = d[(d.hm >= 930) & (d.hm <= 1600)]
-    if not len(d):
-        return None
-    pre = d[d.hm <= 1500]
-    g = pre.groupby("date")
-    out = pd.DataFrame({"ref": g.c.last(), "ref_hm": g.hm.last(), "v_pre": g.v.sum(), "n_pre": g.n.sum(),
-                        "lo_pre": g.l.min(), "o_first": g.o.first()})
-    b1 = d[d.hm == 1530].set_index("date")
-    b2 = d[d.hm == 1600].set_index("date")
-    out = out.join(b1[["o", "l", "c", "v", "n"]].rename(columns=lambda k: k + "1530"), how="outer")
-    out = out.join(b2[["o", "v", "n"]].rename(columns=lambda k: k + "1600"), how="outer")
-    out = out.reset_index().rename(columns={"index": "date"})
-    out.insert(0, "ticker", t)
-    return out[B30_COLS]
-
-
-def _b30_one(seg):
-    t, a, b = seg
-    prm = dict(symbols=t, timeframe="30Min", start=utc(f"{pd.Timestamp(a).date()} 09:00"),
-               end=utc(f"{pd.Timestamp(b).date()} 16:31"), limit=10000, adjustment="raw", feed="sip", sort="asc", asof="-")
-    bl, pages = [], 0
+# ------------------------------------------------------------------ intraday bars, one request batch per day
+def _bars_day(syms, d, tf, a, b):
+    prm = dict(symbols=",".join(syms), timeframe=tf, start=utc(f"{d} {a}"), end=utc(f"{d} {b}"), limit=10000,
+               adjustment="raw", feed="sip", sort="asc", asof="-")
+    rows = []
     while True:
-        try:
-            j = A.get("bars", prm)
-        except RuntimeError as e:
-            print("b30 err", t, str(e)[:150], flush=True)
-            return None, pages
-        pages += 1
-        bl.extend((j.get("bars") or {}).get(t, []))
+        j = A.get("bars", prm)
+        for s_, bl in (j.get("bars") or {}).items():
+            rows.extend((s_, x["t"], x["o"], x["h"], x["l"], x["c"], x["v"], x["n"]) for x in bl)
         if not j.get("next_page_token"):
             break
         prm["page_token"] = j["next_page_token"]
-    return _reduce30(t, bl), pages
+    return rows
 
 
-def fetch_b30(part=None, nparts=1, batch=150, workers=8):
-    """Fetch every segment (resumable: one parquet per batch of segments)."""
-    sg = segments().sort_values(["ticker", "a"]).reset_index(drop=True)
-    print("segments", len(sg), "tickers", sg.ticker.nunique(), "universe days", int(sg.udays.sum()), flush=True)
-    t0, npages = time.time(), 0
-    for k in range(0, len(sg), batch):
-        if part is not None and (k // batch) % nparts != part:
+def _day_one(job):
+    """One day, every universe name: the 15:00-15:30 thirty-minute bar (reference = its close, the last
+    consolidated trade before 15:30 that updates the last sale) and the 1-minute bars 16:00-16:09 (the closing
+    cross is the print at the daily close in these bars)."""
+    d, syms = job
+    for k in range(4):
+        try:
+            r = _bars_day(syms, d, "30Min", "15:00:00", "15:29:59")
+            c = _bars_day(syms, d, "1Min", "16:00:00", "16:09:59")
+            break
+        except RuntimeError as e:
+            print("day err", d, str(e)[:150], flush=True)
+            r = c = None
+            time.sleep(5)
+    if r is None:
+        return None
+    r = pd.DataFrame(r, columns=["ticker", "t", "o", "h", "l", "c", "v", "n"])
+    r = r[r.t.str[11:16].isin(["19:00", "20:00"])]                 # the 15:00 ET bar (UTC 19:00 in summer, 20:00 in winter)
+    c = pd.DataFrame(c, columns=["ticker", "t", "o", "h", "l", "c", "v", "n"])
+    c["mm"] = c.t.str[14:16].astype(int) if len(c) else 0
+    r["date"] = pd.Timestamp(d)
+    c["date"] = pd.Timestamp(d)
+    return r[["ticker", "date", "c", "l", "v", "n"]], c[["ticker", "date", "mm", "o", "h", "l", "v", "n"]]
+
+
+def fetch_days(part=0, nparts=1, batch=20, workers=10):
+    """Resumable: one pair of parquet files per batch of `batch` days."""
+    P = panels()
+    days, cols, U = P["days"], P["cols"], P["U"]
+    half = np.isin(days.strftime("%Y-%m-%d"), list(HALF_DAYS))
+    idx = [i for i in range(len(days)) if U[i].any() and not half[i]]
+    t0 = time.time()
+    for b_, k in enumerate(range(0, len(idx), batch)):
+        if b_ % nparts != part:
             continue
-        fn = p("b30", f"{k:06d}.parquet")
-        if os.path.exists(fn):
+        fr, fc = p("b30", f"ref_{k:05d}.parquet"), p("b30", f"auc_{k:05d}.parquet")
+        if os.path.exists(fr) and os.path.exists(fc):
             continue
-        jobs = [(r.ticker, r.a, r.b) for r in sg.iloc[k:k + batch].itertuples()]
+        jobs = [(days[i].strftime("%Y-%m-%d"), list(cols[U[i]]) + ["SPY"]) for i in idx[k:k + batch]]
         with ThreadPoolExecutor(workers) as ex:
-            res = list(ex.map(_b30_one, jobs))
-        npages += sum(r[1] for r in res)
-        parts = [r[0] for r in res if r[0] is not None]
-        d = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=B30_COLS)
-        d.to_parquet(fn, index=False)
-        print("b30", k + batch, "/", len(sg), "rows", len(d), "requests", npages, f"{time.time() - t0:.0f}s", flush=True)
-
-
+            res = list(ex.map(_day_one, jobs))
+        if any(x is None for x in res):
+            print("batch failed, not saved", k, flush=True)
+            continue
+        pd.concat([x[0] for x in res], ignore_index=True).to_parquet(fr, index=False)
+        pd.concat([x[1] for x in res], ignore_index=True).to_parquet(fc, index=False)
+        print("days", k + batch, "/", len(idx), jobs[-1][0], f"{time.time() - t0:.0f}s", flush=True)
 
 
 # ------------------------------------------------------------------ quoted spread sample (cost calibration)
@@ -347,23 +395,30 @@ def wide():
     P = panels()
     days, cols = P["days"], P["cols"]
     T, N = P["C"].shape
-    fs = sorted(f for f in os.listdir(p("b30")) if f.endswith(".parquet"))
-    b = pd.concat([pd.read_parquet(p("b30", f)) for f in fs], ignore_index=True).drop_duplicates(["ticker", "date"])
+    W = dict(P)
+    C = P["C"]
+    rd = lambda pre: pd.concat([pd.read_parquet(p("b30", f)) for f in sorted(os.listdir(p("b30"))) if f.startswith(pre)],
+                               ignore_index=True)
+    b = rd("ref_").drop_duplicates(["ticker", "date"])
     ii, jj = days.get_indexer(b.date), cols.get_indexer(b.ticker)
     ok = (ii >= 0) & (jj >= 0)
-
-    def mat(col, dt="float64"):
-        m = np.full((T, N), np.nan, dt)
-        m[ii[ok], jj[ok]] = b[col].values[ok]
-        return m
-    W = dict(P)
-    W["REF"], W["REFHM"] = mat("ref"), mat("ref_hm", "float32")
-    W["V1600"] = mat("v1600", "float32")
-    W["HAVE30"] = np.zeros((T, N), bool)
-    W["HAVE30"][ii[ok], jj[ok]] = True
-    del b
-    W["AUC"] = np.nan_to_num(W["V1600"]) > 0                        # a 16:00 bar exists: closing-cross proxy
-    CA, OA, C = P["CA"], P["OA"], P["C"]
+    W["REF"] = np.full((T, N), np.nan)
+    W["REF"][ii[ok], jj[ok]] = b.c.values[ok]
+    W["HAVE"] = np.zeros(T, bool)                                    # days with intraday data
+    W["HAVE"][np.unique(ii[ok])] = True
+    a = rd("auc_")
+    ii, jj = days.get_indexer(a.date), cols.get_indexer(a.ticker)
+    ok = (ii >= 0) & (jj >= 0)
+    a, ii, jj = a[ok], ii[ok], jj[ok]
+    cl = C[ii, jj]
+    at = (a.l.values - 1e-9 <= cl) & (cl <= a.h.values + 1e-9)       # a 16:00-16:09 minute bar that trades at the daily close
+    a, ii, jj = a[at], ii[at], jj[at]
+    o = np.argsort(a.v.values, kind="stable")                         # the largest such bar is written last
+    W["V1600"] = np.full((T, N), np.nan, "float32")
+    W["V1600"][ii[o], jj[o]] = a.v.values[o]
+    del a, b
+    W["AUC"] = np.nan_to_num(W["V1600"]) > 0                        # closing-cross proxy
+    CA, OA = P["CA"], P["OA"]
     NXO, FACN, GAP = np.full((T, N), np.nan), np.full((T, N), np.nan), np.zeros((T, N), "int8")
     FAC = C / CA
     for k in range(10, 0, -1):                                      # the nearest later session with an open wins
@@ -378,7 +433,7 @@ def wide():
     half = np.isin(days.strftime("%Y-%m-%d"), list(HALF_DAYS))
     last = np.zeros(T, bool)
     last[-1] = True
-    W["ELIG"] = (P["U"] & ~half[:, None] & ~last[:, None] & (W["REF"] >= 1.0) & (W["REF"] <= MAX_PX) & ~W["SPLIT"]
+    W["ELIG"] = (P["U"] & ~half[:, None] & ~last[:, None] & W["HAVE"][:, None] & (W["REF"] >= 1.0) & (W["REF"] <= MAX_PX) & ~W["SPLIT"]
                  & (cols.values != "SPY")[None, :])
     k = spread_calib()
     vol = np.nan_to_num(P["VOL"], nan=0.03)
@@ -444,7 +499,7 @@ def fills_of(W, book, x, ref=None, touch=False, need_auc=True):
     hit = (np.abs(C - L) < 1e-9) if touch else (C < L - 1e-9)
     m = book & hit & (W["AUC"] if need_auc else True)
     ii, jj = np.nonzero(m)
-    f = pd.DataFrame(dict(date=days[ii], ticker=cols[jj], ref=R[ii, jj], ref_hm=W["REFHM"][ii, jj], L=L[ii, jj],
+    f = pd.DataFrame(dict(date=days[ii], ticker=cols[jj], ref=R[ii, jj], L=L[ii, jj],
                           C=C[ii, jj], ret_bar=W["RET"][ii, jj], gap=W["GAP"][ii, jj], cost=W["COST"][ii, jj],
                           hs_c=W["HS_C"][ii, jj], hs_o=W["HS_O"][ii, jj], v1600=W["V1600"][ii, jj],
                           auc=W["AUC"][ii, jj], adv=W["ADV"][ii, jj], pxl=W["PXL"][ii, jj], o_next_raw=np.nan))
@@ -453,10 +508,12 @@ def fills_of(W, book, x, ref=None, touch=False, need_auc=True):
     return finish(f)
 
 
-def finish(f, ret_col="ret_bar"):
-    """Returns and dollars per fill. No exit price within 10 sessions = total loss."""
+def finish(f, ret_col="ret_bar", noexit=0.0):
+    """Returns and dollars per fill. No exit price within 10 sessions: gross return `noexit` (0 = flat, -1 = total
+    loss), flagged in no_exit."""
     f = f.copy()
-    r = f[ret_col].fillna(-1.0)
+    f["no_exit"] = f[ret_col].isna()
+    r = f[ret_col].fillna(noexit)
     f["sh"] = np.floor(NOTIONAL / f.L)
     f["ret_a"] = r                                                   # (a) filled at the official close
     f["ret_b"] = (1.0 + r) * f.C / f.L - 1.0                         # (b) filled at the limit
@@ -501,6 +558,8 @@ def stats(f, ndays):
         out[f"med_{v}_bp"] = f["net_" + v].median() * 1e4
         by = f.groupby("year")["net_" + v].mean()
         out[f"pos_years_{v}"] = f"{int((by > 0).sum())}/{len(by)}"
+    out["no_exit"] = int(f.no_exit.sum())
+    out["net_b_bp_noexit_total_loss"] = (f.net_b - f.no_exit * (f.C / f.L)).mean() * 1e4
     out["fall_bp"] = (f.C / f.ref - 1).mean() * 1e4
     out["c_below_l_bp"] = (f.C / f.L - 1).mean() * 1e4
     return out
@@ -558,8 +617,7 @@ def controls(W, bk, x, a, b, label):
     el = W["ELIG"] & pm[:, None]
     ii, jj = np.nonzero(el)
     base = pd.DataFrame(dict(date=days[ii], ret=W["RET"][ii, jj], auc=W["AUC"][ii, jj], cost=W["COST"][ii, jj],
-                             v1600=np.nan_to_num(W["V1600"][ii, jj]), c=W["C"][ii, jj], ref=W["REF"][ii, jj],
-                             hm=W["REFHM"][ii, jj]))
+                             v1600=np.nan_to_num(W["V1600"][ii, jj]), c=W["C"][ii, jj], ref=W["REF"][ii, jj]))
     m, t = cl_t(base.ret.values, base.date.values)
     rows.append(dict(period=label, item="all eligible stock-days: close to next open, gross", n=len(base), bp=m * 1e4, t=t))
     rows.append(dict(period=label, item="all eligible stock-days: round-trip cost model", n=len(base), bp=base.cost.mean() * 1e4))
@@ -576,8 +634,9 @@ def controls(W, bk, x, a, b, label):
                      value=(NOTIONAL > 0.05 * usd).mean()))
     rows.append(dict(period=label, item="share of crosses where a $500 order is above 20% of the cross", n=len(au),
                      value=(NOTIONAL > 0.20 * usd).mean()))
-    rows.append(dict(period=label, item="share of eligible stock-days whose reference bar is the 15:00 bar", n=len(base),
-                     value=(base.hm == 1500).mean()))
+    un_ = W["U"] & pm[:, None] & ~W["half"][:, None] & W["HAVE"][:, None]
+    rows.append(dict(period=label, item="share of universe stock-days with a trade in the 15:00-15:30 bar", n=int(un_.sum()),
+                     value=(un_ & ~np.isnan(W["REF"])).sum() / un_.sum()))
     for xx in XS:
         lf = base.c < limit_px(base.ref.values, xx) - 1e-9
         rows.append(dict(period=label, item=f"X={xx:.3f}: share of eligible stock-days closing below the limit", n=len(base),
@@ -628,11 +687,7 @@ def controls(W, bk, x, a, b, label):
                 rows.append(dict(period=label, item=f"book fills from 2019-06, {nm}: net ({v})", n=len(sub), bp=m * 1e4, t=t))
     except Exception as err:                                           # the calendar is optional
         print("earnings split skipped:", err)
-    # reference age, exit delay, auction size of the fills
-    for nm, sub in (("reference from the 15:00 bar", f[f.ref_hm == 1500]), ("older reference", f[f.ref_hm < 1500])):
-        for v in ("a", "b"):
-            m, t = cl_t(sub["net_" + v].values, sub.date.values)
-            rows.append(dict(period=label, item=f"book fills, {nm}: net ({v})", n=len(sub), bp=m * 1e4, t=t))
+    # exit delay, auction size of the fills
     rows.append(dict(period=label, item="book fills with no trade on the next session (exit later or total loss)", n=len(f),
                      value=(f.gap != 1).mean()))
     fr = f.sh / f.v1600
@@ -675,11 +730,12 @@ def run_choice():
                     for k_, v in best.items()},
         universe=dict(min_prior_close=MIN_PX, adv20_median_low=ADV_LO, adv20_median_high=ADV_HI, max_ref=MAX_PX, min_ref=1.0,
                       half_days_excluded=True, skip_if_corporate_action_above_5pct_next_session=True),
-        order=dict(reference="close of the last 30-minute SIP bar starting 09:30..15:00 ET on day D",
+        order=dict(reference="close of the 30-minute SIP bar 15:00-15:30 ET on day D; no order without a trade in that bar",
                    limit="reference x (1 - X) rounded down to a cent", size_usd=NOTIONAL, book=BOOK,
                    fill="official closing cross print exists and its price is strictly below the limit",
                    exit="official opening cross print of the next session; without one, the first regular trade, "
-                        "charged the full 09:31 half-spread + 2.3 bp instead of the auction cost"),
+                        "charged the full 09:31 half-spread + 2.3 bp instead of the auction cost; no trade within "
+                        "10 sessions: zero gross return, counted, with a total-loss line beside it"),
         cost=dict(per_side_bp="1.3 + 0.1 x half-spread + 2.5", close_leg_half_spread="core.half_spread_model 15:45 x factor",
                   open_leg_half_spread="core.half_spread_model 09:31 x factor", calibration=k),
         pass_rule=dict(period="2024-01-02..2026-12-23, frozen book, official prints",
@@ -740,12 +796,15 @@ def fetch_prints(pairs, kind, workers=8):
         have.to_parquet(fn, index=False)
         print("prints", kind, min(k + 400, len(todo)), "/", len(todo), flush=True)
     have["date"] = pd.to_datetime(have.date)
+    for k in ("px", "size", "first"):
+        have[k] = pd.to_numeric(have[k], errors="coerce")
     return have
 
 
-def fetch_m1(W, bk, tag, workers=8):
-    """Close of the last 1-minute bar starting 15:30..15:47 for the book names of each day (the 15:48 arm)."""
-    fn = p("m1", f"{tag}.parquet")
+def fetch_m1(W, bk, tag, a, b, workers=8):
+    """Close of the last 1-minute bar starting 15:30..15:47 for the book names of each day in [a, b] (the 15:48
+    arm; a name without a trade in those minutes keeps the 15:30 reference)."""
+    fn = p("m1", f"{tag}_{a[:7]}_{b[:7]}.parquet")
     if os.path.exists(fn):
         return pd.read_parquet(fn)
     days, cols = W["days"], W["cols"]
@@ -769,7 +828,8 @@ def fetch_m1(W, bk, tag, workers=8):
                 break
             prm["page_token"] = j["next_page_token"]
         return [(days[i], s_, c) for s_, c in out.items()]
-    idx = [i for i in range(len(days)) if bk[i].any()]
+    pm = period_mask(W, a, b)
+    idx = [i for i in range(len(days)) if bk[i].any() and pm[i]]
     with ThreadPoolExecutor(workers) as ex:
         rows = [r for rr in ex.map(one, idx) for r in rr]
     d = pd.DataFrame(rows, columns=["date", "ticker", "c1548"])
@@ -777,12 +837,14 @@ def fetch_m1(W, bk, tag, workers=8):
     return d
 
 
-def official_fills(W, bk, x):
-    """The frozen book scored with official prints: an order is filled when the closing cross print exists and its
+def official_fills(W, bk, x, sample=None):
+    """The frozen book scored with official prints (sample: at most that many random candidate orders): an order is filled when the closing cross print exists and its
     price is strictly below the limit. Exit at the opening cross of the exit session; without one, at the first
     regular trade (else the daily bar open), charged the full 09:31 half-spread + 2.3 bp for that leg."""
     days = W["days"]
     cand = pd.concat([fills_of(W, bk, x, need_auc=False), fills_of(W, bk, x, touch=True, need_auc=False)], ignore_index=True)
+    if sample is not None and len(cand) > sample:
+        cand = cand.sample(sample, random_state=218).sort_values(["date", "ticker"]).reset_index(drop=True)
     di = days.get_indexer(cand.date)
     cand["exit_date"] = days[np.minimum(di + np.maximum(cand.gap.values, 1), len(days) - 1)]
     cand["has_exit"] = cand.gap.values > 0
@@ -798,8 +860,8 @@ def official_fills(W, bk, x):
                       on=["ticker", "exit_date"], how="left")
     ex = cand.o_print.fillna(cand.o_first).fillna(cand.o_exit_raw)
     cand["exit_src"] = np.where(cand.o_print.notna(), "cross", np.where(cand.o_first.notna(), "first trade", "bar open"))
-    cand["ret_off"] = (1.0 + cand.ret_bar) * (ex / cand.o_exit_raw) - 1.0
-    cand.loc[~cand.has_exit, "ret_off"] = np.nan                     # no exit within 10 sessions: total loss in finish()
+    cand["ret_off"] = (1.0 + cand.ret_bar) * (ex / cand.o_exit_raw) * (cand.C / cand.c_print.fillna(cand.C)) - 1.0
+    cand.loc[~cand.has_exit, "ret_off"] = np.nan                     # no exit within 10 sessions: see finish()
     cand["cost_auction"] = cand.cost
     nocross = cand.o_print.isna()
     cand.loc[nocross, "cost"] = (3.8 + 0.1 * cand.hs_c[nocross] + cand.hs_o[nocross] + 2.3) / 1e4
@@ -818,53 +880,67 @@ def frozen():
     return json.load(open(fz))
 
 
-def run_confirm():
+def run_confirm(choice_sample=600):
     Z = frozen()
     W = wide()
     rule, x = Z["rule"], Z["X"]
     days = W["days"]
     bk = book_of(score(W, rule, x), W["ELIG"])
     out, by = [], []
-    periods = (("choice 2016-01..2023-12", START, CHOICE_END), ("confirmation 2024-01..2026-12", CONF_START, END))
-    of = official_fills(W, bk, x)
-    of.to_parquet(p("official_candidates.parquet"), index=False)
-    m1 = fetch_m1(W, bk, f"{rule}_{x}")
+    periods = (("choice 2016-01..2023-12", START, CHOICE_END, choice_sample), ("confirmation 2024-01..2026-12", CONF_START, END, None))
+    m1 = pd.concat([fetch_m1(W, bk, f"{rule}_{x}", a_, b_) for a_, b_ in M1_RANGES], ignore_index=True)
     R48 = W["REF"].copy()
     R48[days.get_indexer(m1.date), W["cols"].get_indexer(m1.ticker)] = m1.c1548.values
+    m1_days = np.zeros(len(days), bool)
+    for a_, b_ in M1_RANGES:
+        m1_days |= period_mask(W, a_, b_)
     fills_all = []
-    for lab, a, b in periods:
+    for lab, a, b, smp in periods:
         pm = period_mask(W, a, b)
         nd = order_days(W, a, b)
-        ofp = of[(of.date >= a) & (of.date <= b)]
+        ofp = official_fills(W, bk & pm[:, None], x, smp)
+        ofp.to_parquet(p(f"official_{lab[:6]}.parquet"), index=False)
         fo = ofp[ofp.filled]
         fb = fills_of(W, bk & pm[:, None], x)
-        f48 = fills_of(W, bk & pm[:, None], x, ref=R48)
-        out.append(dict(period=lab, version="frozen book, official prints (the test)", **stats(fo, nd),
-                        touch_fills=int(ofp.touch.sum())))
+        pm48 = pm & m1_days
+        f48 = fills_of(W, bk & pm48[:, None], x, ref=R48)
+        fb48 = fills_of(W, bk & pm48[:, None], x)
+        nd48 = int((pm48 & ~W["half"]).sum())
+        if smp is None:
+            out.append(dict(period=lab, version="frozen book, official prints (the test)", **stats(fo, nd),
+                            touch_fills=int(ofp.touch.sum())))
+            out.append(dict(period=lab, version="frozen book, official prints, fills without an exit as a total loss",
+                            **stats(finish(fo.drop(columns=["no_exit"]), "ret_off", noexit=-1.0), nd)))
+            out.append(dict(period=lab, version="frozen book, close equal to the limit (not counted as fills), official prints",
+                            **stats(ofp[ofp.touch], nd)))
+            for y, s_ in fo.groupby("year"):
+                by.append(dict(period=lab, version="official prints", year=y,
+                               **stats(s_, order_days(W, f"{y}-01-01", f"{y}-12-31"))))
+        else:
+            out.append(dict(period=lab, version=f"frozen book, official prints, random sample of {smp} candidate orders "
+                                                "(per-fill figures only)", **stats(fo, nd)))
         out.append(dict(period=lab, version="frozen book, 16:00-bar fill proxy and daily bar open", **stats(fb, nd)))
-        out.append(dict(period=lab, version="frozen book, 15:48 reference (needs paid real-time data), bar proxy",
-                        **stats(f48, nd)))
-        tf = ofp[ofp.touch]
-        out.append(dict(period=lab, version="frozen book, close equal to the limit (not counted as fills), official prints",
-                        **stats(tf, nd)))
-        for y, s_ in fo.groupby("year"):
-            by.append(dict(period=lab, version="official prints", year=y, **stats(s_, order_days(W, f"{y}-01-01", f"{y}-12-31"))))
+        if nd48:
+            out.append(dict(period=lab, version="frozen book, 15:48 reference (needs paid real-time data), bar proxy, "
+                                                f"{nd48} days", **stats(f48, nd48)))
+            out.append(dict(period=lab, version=f"frozen book, 15:30 reference on the same {nd48} days, bar proxy",
+                            **stats(fb48, nd48)))
         for y, s_ in fb.groupby("year"):
             by.append(dict(period=lab, version="bar proxy", year=y, **stats(s_, order_days(W, f"{y}-01-01", f"{y}-12-31"))))
-        fo = fo.assign(period=lab)
-        fills_all.append(fo)
+        fills_all.append(fo.assign(period=lab))
         # print checks
-        n_c = len(ofp)
-        out.append(dict(period=lab, version="check: orders with bar close at or below the limit", fills=n_c,
-                        share_with_close_print=ofp.c_print.notna().mean(),
-                        share_print_equals_bar_close=(ofp.c_print - ofp.C_bar).abs().lt(1e-9)[ofp.c_print.notna()].mean(),
-                        share_16bar_when_print=ofp.auc[ofp.c_print.notna()].mean(),
-                        share_print_when_16bar=ofp.c_print.notna()[ofp.auc].mean()))
+        hp = ofp.c_print.notna()
+        out.append(dict(period=lab, version="check: candidate orders (bar close at or below the limit)", fills=len(ofp),
+                        share_with_close_print=hp.mean(),
+                        share_print_equals_bar_close=(ofp.c_print - ofp.C_bar).abs().lt(1e-9)[hp].mean(),
+                        share_proxy_when_print=ofp.auc[hp].mean(), share_print_when_proxy=hp[ofp.auc].mean(),
+                        proxy_volume_over_print_size_median=(ofp.v1600 / ofp.c_size)[hp & ofp.auc].median()))
         if len(fo):
             fr = fo.sh / fo.c_size
             out.append(dict(period=lab, version="check: official fills", fills=len(fo),
                             exit_at_cross=(fo.exit_src == "cross").mean(), exit_first_trade=(fo.exit_src == "first trade").mean(),
                             exit_bar_open=(fo.exit_src == "bar open").mean(), no_exit_10_sessions=(~fo.has_exit).mean(),
+                            exit_later_than_next_session=(fo.gap > 1).mean(),
                             order_above_5pct_of_close_cross=(fr > 0.05).mean(), order_above_20pct_of_close_cross=(fr > 0.20).mean(),
                             order_above_100pct_of_close_cross=(fr > 1.0).mean(), median_close_cross_usd=(fo.c_size * fo.C).median(),
                             order_above_5pct_of_open_cross=(fo.sh / fo.o_size > 0.05)[fo.o_size.notna()].mean(),
@@ -875,8 +951,8 @@ def run_confirm():
     res.to_csv(os.path.join(RES, "study218_confirm.csv"), index=False, float_format="%.4f")
     pd.DataFrame(by).to_csv(os.path.join(RES, "study218_by_year.csv"), index=False, float_format="%.4f")
     fa = pd.concat(fills_all, ignore_index=True)
-    keep = ["period", "date", "ticker", "ref", "ref_hm", "L", "C", "C_bar", "c_size", "sh", "exit_date", "exit_src", "o_print",
-            "o_size", "o_first", "o_exit_raw", "gap", "ret_bar", "ret_a", "ret_b", "cost", "net_a", "net_b", "usd_a", "usd_b",
+    keep = ["period", "date", "ticker", "ref", "L", "C", "C_bar", "c_size", "sh", "exit_date", "exit_src", "o_print",
+            "o_size", "o_first", "o_exit_raw", "gap", "no_exit", "ret_bar", "ret_a", "ret_b", "cost", "net_a", "net_b", "usd_a", "usd_b",
             "adv", "pxl", "hs_c", "hs_o", "v1600"]
     fa[keep].to_csv(os.path.join(RES, "study218_fills.csv"), index=False, float_format="%.6f")
     # all settings on the confirmation period (context only: bar proxy; the test is the frozen row above)
@@ -916,12 +992,8 @@ if __name__ == "__main__":
     elif cmd == "panels":
         P = panels()
         print(P["U"].shape, "universe names a day: mean", P["U"].sum(1)[25:].mean())
-    elif cmd == "b30":
-        fetch_b30(*(int(x) for x in sys.argv[2:4])) if len(sys.argv) > 3 else fetch_b30()
-    elif cmd == "segments":
-        sg = segments()
-        print("segments", len(sg), "tickers", sg.ticker.nunique(), "universe days", int(sg.udays.sum()),
-              "span days", int(((sg.b - sg.a).dt.days * 252 / 365.25 + 1).sum()))
+    elif cmd == "days":
+        fetch_days(*(int(x) for x in sys.argv[2:4]))
     elif cmd == "spread":
         print(json.dumps(spread_calib(), indent=1))
     elif cmd == "choice":
