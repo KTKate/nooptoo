@@ -641,6 +641,76 @@ def first_look():
     return pd.DataFrame(rows), T
 
 
+# ------------------------------------------------------------------ step 3: when was the award knowable?
+GOV_RE = re.compile(r"\b(BARDA|Biomedical Advanced Research|NIH|National Institutes? of Health|NIAID|HHS|Health and "
+                    r"Human Services|CDC|Department of Defense|DoD|Army|Navy|Naval|NAVSEA|NAVAIR|Air Force|Space "
+                    r"Force|Marine Corps|Defense Logistics|DLA|DARPA|Missile Defense|Special Operations|SOCOM|"
+                    r"Department of Energy|DOE|NASA|Veterans Affairs|Homeland Security|DHS|TSA|Customs and Border|"
+                    r"FEMA|Coast Guard|Department of State|USAID|Department of|U\.S\. Government|federal government|"
+                    r"government contract|GSA|General Services Administration|Corps of Engineers|NOAA|FAA|"
+                    r"Federal Aviation|Bureau of Prisons|Postal Service|Medicare|CMS)\b")
+AWARD_RE = re.compile(r"\b(award(ed|s)?|contract|order|grant|task order|delivery order|option|funding|modification)\b",
+                      re.I)
+
+
+def _strip_html(x):
+    x = re.sub(r"(?is)<(script|style).*?</\1>", " ", x)
+    x = re.sub(r"(?s)<[^>]+>", " ", x)
+    x = x.replace("&nbsp;", " ").replace("&#160;", " ").replace("&amp;", "&")
+    x = re.sub(r"&#\d+;|&[a-z]+;", " ", x)
+    return re.sub(r"\s+", " ", x).strip()
+
+
+def timing_sample(n_each=20, seed=220):
+    """For 20 civilian and 20 Defense design-period events (liquid, largest row of the company-day, no other
+    event of the company in the 10 trading days before): every 8-K document of the company filed within 45
+    calendar days of the action date that EDGAR full-text search returns for award words; each is fetched and
+    scored (government word, award word, a dollar amount). The candidate list is written for manual reading."""
+    e, _ = load_events()
+    x = e[(e.action_date >= DESIGN[0]) & (e.action_date <= DESIGN[1]) & e.liquid & e.fresh10]
+    smp = pd.concat([x[x.grp == g].sample(min(n_each, (x.grp == g).sum()), random_state=seed)
+                     for g in ("civilian", "Defense")]).sort_values("action_date")
+    rows = []
+    for k, r in enumerate(smp.itertuples()):
+        a = (r.action_date - pd.Timedelta(days=45 + k % 3)).strftime("%Y-%m-%d")       # vary the range (FTS cache)
+        b = (r.action_date + pd.Timedelta(days=45 + k % 5)).strftime("%Y-%m-%d")
+        url = ("https://efts.sec.gov/LATEST/search-index?q=contract%20OR%20award%20OR%20awarded%20OR%20grant%20OR%20order"
+               f"&ciks={int(r.cik):010d}&forms=8-K&dateRange=custom&startdt={a}&enddt={b}")
+        fn = cpath("fts", f"{int(r.cik)}_{r.action_date:%Y%m%d}.json")
+        if os.path.exists(fn):
+            j = json.load(open(fn))
+        else:
+            j = sec_get(url).json()
+            json.dump(j, open(fn, "w"))
+        hits = j.get("hits", {}).get("hits", [])
+        base = dict(ticker=r.ticker, sec_name=r.sec_name, grp=r.grp, cls=r.cls, action_date=r.action_date,
+                    obligation=r.obligation, ceiling=r.ceiling, ratio=r.ratio, agency=r.sub_agency,
+                    report_lag_days=r.report_lag_days, ret_m10_m1=r.ret_m10_m1, ret_d0=r.ret_d0,
+                    description=(r.description or "")[:80], n_hits=len(hits))
+        if not hits:
+            rows.append(base)
+        for h in hits[:25]:
+            so = h["_source"]
+            acc, doc = h["_id"].split(":")
+            dfn = cpath("fts", "docs", acc + "_" + doc.replace("/", "_"))
+            if os.path.exists(dfn):
+                txt = open(dfn, encoding="utf-8", errors="replace").read()
+            else:
+                q = sec_get(f"https://www.sec.gov/Archives/edgar/data/{int(r.cik)}/{acc.replace('-', '')}/{doc}")
+                txt = _strip_html(q.text) if q is not None else ""
+                open(dfn, "w", encoding="utf-8").write(txt)
+            gov = sorted(set(m.group(0) for m in GOV_RE.finditer(txt)))
+            amt = re.findall(r"\$\s?[\d,.]+\s?(?:million|billion|M\b)", txt)[:4]
+            rows.append(dict(base, file_date=so.get("file_date"), form=so.get("form"), doc_type=so.get("file_type"),
+                             items=",".join(so.get("items") or []), gov_words=";".join(gov)[:80],
+                             amounts=";".join(amt), award_words=len(AWARD_RE.findall(txt)),
+                             days_from_action=(pd.Timestamp(so.get("file_date")) - r.action_date).days,
+                             title=txt[:220], doc=h["_id"]))
+    out = pd.DataFrame(rows)
+    out.to_csv(cpath("timing_candidates.csv"), index=False)
+    return out
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "run"
     if what == "awards":
@@ -657,3 +727,5 @@ if __name__ == "__main__":
         counts_by_year(finish_events())
     elif what == "look":
         first_look()
+    elif what == "timing":
+        timing_sample()

@@ -423,7 +423,7 @@ studies = [
      "Reject",
      "Positive in 8 of 10 years (+242 bp net over MUB in 2016-20, +84 bp in 2021-25) but the confirmation t is 1.28, "
      "below the required 2; the 2021 entry lost 388 bp when munis fell in January 2022. Stronger after down years "
-     "(+472 bp in 2018 and 2022). About $84-163 a year on $10,000. Five confirmation years is a small sample. 2026 is "
+     "(+438 and +470 bp net in 2018 and 2022). About $84-163 a year on $10,000. Five confirmation years is a small sample. 2026 is "
      "a down year: 17 funds recorded at the 12-17 close as a no-order shadow, scored 2027-01-29."),
     ("216", "Treasury ETFs at month end: hold TLT for the last 3 trading days of each month, T-bills otherwise (ETF and "
      "window chosen on 2003-15, confirmed once on 2016-01..2026-11)", "Candidate",

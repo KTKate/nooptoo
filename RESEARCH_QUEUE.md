@@ -23,7 +23,6 @@ results/idea_log.csv.
 ## Running (idea round 2, started 2026-12-26; all ideas and scores in results/idea_log.csv)
 - 220 (running): federal awards (USAspending) that are large against a small company's revenue: buy next open, hold
   5-20 days vs IWM
-- idea search still to finish: inversion of our own results
 
 ## Shadows (no orders; scored from prices after the fact)
 - 218L: forward record from 2027-01-04 of the limit-on-close book "20 names with the most late falls in 60 sessions,
@@ -35,6 +34,18 @@ results/idea_log.csv.
 - 212: 17 muni closed-end funds from the 2026-12-17 close to 2027-01-29 vs MUB; 30 small-cap losers to 2027-01-11 vs IWM
 - 217A: closed-end fund rights offerings expiring from 2026-10 on (buy day 10, hold 40 days, vs the fund-type average);
   score each quarter with src/study217_cef_events.py
+
+- Pooled reading of 216 + 217A + 212 (fixed 2026-12-26, before any new score): each leg sized as in its own study
+  on $10,000, monthly excess over T-bills (216) or the leg's benchmark (212: MUB; 217A: fund-type average), summed
+  in dollars. Read once after 36 months of new data (2029-12); pass if the monthly sum has t > 2 and at least 2 of 3
+  years are positive. Context, not a result: the six forced-flow confirmations (212, 216, 217A, 217B, 218, 219) all
+  have positive t (1.28, 2.2, 1.44, 0.6, 0.13, 0.53)
+
+## Known errors (not fixed: paper-job files need the owner's approval)
+- src/shadow.py drops any move above 40% as a split. Three dropped trades were real falls (XRPN 10-05 -42%, JAGX
+  10-30 -41%, IVA 12-08 -83%). Corrected shadow results: ADR losers +3.9 bp a night (t 0.09), not +32.4; small-cap
+  no-news -2.0, not +12.5
+- logs/paper/equity.csv dates are one day late; fills.csv keeps only auction orders (2 rows)
 
 ## Parked
 - 214 follow-up: a small real-order test of evening bids 2% below the close (a few $400 bids for 2-3 weeks,
@@ -230,7 +241,8 @@ results/idea_log.csv.
   news since the previous close, analyst targets, fundamentals, premarket move; long side only (study 29 found the
   short side works only in hard-to-borrow names)
 
-- 93: fresh test of "halve the book when any pick is tech hardware" (study 90 lead) on nights after 2026-10-08,
+- (2026-12-26 check, 51 nights: +17 bp a night vs the live book, t 0.89; not decidable before about 2027-03)
+  93: fresh test of "halve the book when any pick is tech hardware" (study 90 lead) on nights after 2026-10-08,
   scored from the paper picks at auction prints; decide in 2027 Q1
 
 
