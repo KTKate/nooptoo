@@ -26,7 +26,9 @@ results/idea_log.csv.
 - 219 (queued): S&P 600 deletions that leave the S&P 1500: buy the last close in the index, hold 20-40 days vs IJR
 - 220 (queued): federal awards (USAspending) that are large against a small company's revenue: buy next open, hold
   5-20 days vs IWM
-- idea searches still to finish: being paid to hold a risk (incl. listed options); inversion of our own results
+- 221 (queued): resting bids near $0.985 for USDC and USDT on Alpaca's crypto order book (outside stocks; tape study
+  only, 18 event days since 2023)
+- idea search still to finish: inversion of our own results
 
 ## Shadows (no orders; scored from prices after the fact)
 - 216: TLT last 3 trading days of each month vs T-bills; score at the start of each month (first: 2027-01-04)
@@ -226,8 +228,8 @@ results/idea_log.csv.
 
 - 100: skip Monday-night entries as a pre-registered forward test (study 65 lead; at crosses 2.55 vs 2.38)
 
-- 109: confirm whether Alpaca still enforces the pattern-day-trader rule for accounts under $25k (owner check, not a
-  study; the day short depends on it)
+- 109: the round-2 idea search reports that FINRA retired the pattern-day-trader rule on 2026-06-04 (Regulatory
+  Notice 26-10, Alpaca post "FINRA Retires the PDT Rule"); owner to confirm in the Alpaca dashboard before relying on it
 
 - 117: log the IEX last trade and the SIP 15:45 price for each night's picks in the paper job (needs owner approval;
   study 113 assumed they match)
