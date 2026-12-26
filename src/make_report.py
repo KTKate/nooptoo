@@ -360,6 +360,15 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("220", "Federal contract or grant awards (USAspending) of at least 5% of the revenue of a listed company below $1B "
+     "revenue: buy from 1 to 10 days after the action date, hold 5-20 days, vs IWM (793 events 2016-26 from 168 "
+     "companies; first look on 2016-21 only, with a stop rule fixed in advance)", "Reject",
+     "Stopped at the first look; 2022-26 was not scored. Civilian awards (144 company-days): +1.4% on the day after the "
+     "action date (t 2.0), then a fall; entry 3 days later, when the record is public, loses 3.7% over 20 days (t "
+     "-2.8). Defense awards (107): mean +1.9% over 20 days from day 1 (t 1.0), median negative, from two vaccine names "
+     "in 2020-21; public Defense records come 90 days late and show nothing then. Largest t for any group from day 1 "
+     "on: 1.41, below the 1.5 required to continue. Of 480 rule cells, 1 has net t above 1.5 and 135 below -1.5. "
+     "Company 8-Ks followed the action date by a median of 3 days in a sample of 38."),
     ("218", "Limit-on-close buy orders in small stocks ($0.3-20M traded a day, about 1,700 names): limit 1% below the "
      "15:30 price on the 20 names with the largest closing auctions, $500 each, sold at the next opening cross (28 "
      "settings on 2016-23; frozen, then scored on 2024-26 with official prints)", "Reject",

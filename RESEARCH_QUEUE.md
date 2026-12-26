@@ -21,8 +21,7 @@ data-access check, then pre-registered tests. At most one idea round a week. Eve
 results/idea_log.csv.
 
 ## Running (idea round 2, started 2026-12-26; all ideas and scores in results/idea_log.csv)
-- 220 (running): federal awards (USAspending) that are large against a small company's revenue: buy next open, hold
-  5-20 days vs IWM
+- none (idea round 2 is finished; the next round may start on or after 2027-01-02)
 
 ## Shadows (no orders; scored from prices after the fact)
 - 218L: forward record from 2027-01-04 of the limit-on-close book "20 names with the most late falls in 60 sessions,
@@ -54,6 +53,9 @@ results/idea_log.csv.
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 220 Reject: federal awards of 5%+ of a small company's revenue: no rise after the action date that can be bought
+  (2016-21 first look; civilian awards fall 3.7% over 20 days from day 3, t -2.8; Defense t 1.0); stopped before
+  any confirmation run
 - 218 Reject: limit-on-close bids 1% below the 15:30 price in small stocks (largest closing auctions): +1.8 bp net
   a fill at the close price and -29.1 bp at the limit in 2024-26. Lead, not pre-registered: the book of names with
   the most recent late falls, limit 3% below, +119 bp a fill at the close price (t 3.9) in crosses of about $19k

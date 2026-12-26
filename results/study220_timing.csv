@@ -1,0 +1,41 @@
+ticker,action_date,filing_8k,note,sec_name,grp,cls,sub_agency,obligation,ratio,day0,initial_report_date,report_lag_days,ret_d0,in_event_table,calendar_days_8k_after_action,trading_days_8k_after_day0
+EBS,2016-05-06,,,EMERGENT BIOSOLUTIONS INC.,civilian,mod_contract,Centers for Disease Control and Prevention,4e+07,0.076513,2016-05-06,2016-05-06,0,0.0059577,True,,
+BCRX,2016-06-24,2016-07-05,press release of that day: NIAID funding $5.5M,"BioCryst Pharmaceuticals, Inc.",civilian,mod_contract,National Institutes of Health,5.4751e+06,0.11346,2016-06-24,2016-06-29,5,0.0039946,True,11,6
+VSEC,2016-07-20,,,VSE CORP,Defense,new_contract,Department of the Navy,7.1414e+07,0.13374,2016-07-20,2016-07-20,0,-0.011575,True,,
+BCRX,2016-08-15,,,"BioCryst Pharmaceuticals, Inc.",civilian,mod_contract,National Institutes of Health,4.1267e+06,0.085515,2016-08-15,2016-08-05,-10,-0.073485,True,,
+NCIT,2016-08-17,,,"NCI, Inc.",civilian,new_contract,Centers for Medicare and Medicaid Services,1.9336e+07,0.058049,2016-08-17,2016-08-05,-12,-0.01774,True,,
+KTOS,2016-08-30,,,"KRATOS DEFENSE & SECURITY SOLUTIONS, INC.",Defense,new_contract,Department of the Navy,5.3713e+07,0.081743,2016-08-30,2016-08-30,0,0.033736,True,,
+ORN,2016-09-22,,,"ORION GROUP HOLDINGS, INC.",Defense,new_contract,Department of the Navy,2.3371e+07,0.050099,2016-09-22,2016-09-22,0,0.049433,True,,
+AVAV,2016-09-27,,,"AEROVIRONMENT, INC.",Defense,mod_contract,Department of the Army,2.2203e+07,0.094992,2016-09-27,2016-09-22,-5,-0.0011966,True,,
+TLP,2017-04-27,,,TransMontaigne Partners LLC,Defense,mod_contract,Defense Logistics Agency,1.7636e+07,0.11564,2017-04-27,2017-07-07,71,-0.0023136,True,,
+GLDD,2017-06-28,,,Great Lakes Dredge & Dock Corporation,Defense,mod_contract,Department of the Army,8.8526e+07,0.11533,2017-06-28,2017-06-28,0,-0.015273,True,,
+PFSW,2017-10-05,,,"PFSweb, Inc.",civilian,new_contract,United States Mint,1.8611e+07,0.055613,2017-10-05,2017-10-06,1,-0.063318,True,,
+GLDD,2017-10-26,,,Great Lakes Dredge & Dock Corporation,Defense,new_contract,Department of the Army,2.133e+08,0.27788,2017-10-26,2017-10-26,0,0.017642,True,,
+CMRX,2017-11-17,,,"Chimerix, Inc.",civilian,mod_contract,Office of Assistant Secretary for Preparedness and Response,2.8129e+06,0.49331,2017-11-17,2017-12-20,33,0.036182,True,,
+AMRC,2018-01-11,,,"Ameresco, Inc.",civilian,new_contract,Federal Prison System / Bureau of Prisons,4.5344e+07,0.069628,2018-01-11,2018-01-11,0,-0.005627,True,,
+NPK,2018-02-26,2018-02-28,press release dated 2018-02-27: Army option award $58.2M,NATIONAL PRESTO INDUSTRIES INC,Defense,mod_contract,Department of the Army,5.8257e+07,0.17039,2018-02-26,2018-02-21,-5,-0.010361,True,2,2
+KTOS,2018-07-11,,,"KRATOS DEFENSE & SECURITY SOLUTIONS, INC.",Defense,new_contract,Department of the Navy,3.8608e+07,0.051347,2018-07-11,2018-07-10,-1,-0.00012851,True,,
+SPRO,2018-07-12,2018-07-16,press release: BARDA and DTRA award,"SPERO THERAPEUTICS, INC.",civilian,new_contract,Office of Assistant Secretary for Preparedness and Response,1.5658e+07,7.9121,2018-07-12,2018-07-12,0,0.0033253,True,4,2
+SIGA,2018-07-30,2018-08-01,8-K item 1.01 with the BARDA modification,SIGA TECHNOLOGIES INC,civilian,mod_contract,Office of Assistant Secretary for Preparedness and Response,5e+07,4.0753,2018-07-30,2018-07-29,-1,-0.017745,True,2,2
+SIGA,2018-09-10,2018-09-11,press release: BARDA contract of up to $629M,SIGA TECHNOLOGIES INC,civilian,new_contract,Office of Assistant Secretary for Preparedness and Response,5.1642e+07,4.2091,2018-09-10,2018-09-05,-5,-0.0291,True,1,1
+NPK,2018-09-21,2018-09-26,press release dated 2018-09-24: Army option award $46.8M,NATIONAL PRESTO INDUSTRIES INC,Defense,mod_contract,Department of the Army,4.6838e+07,0.14039,2018-09-21,2018-09-18,-3,-0.010852,True,5,3
+EBS,2019-01-14,,,EMERGENT BIOSOLUTIONS INC.,civilian,mod_contract,Office of Assistant Secretary for Preparedness and Response,1.45e+08,0.25851,2019-01-14,2019-02-22,39,-0.0082587,True,,
+AVAV,2019-03-15,,,"AEROVIRONMENT, INC.",Defense,new_contract,Department of the Army,1.7356e+07,0.064032,2019-03-15,2019-02-12,-31,-0.057411,True,,
+DLHC,2019-04-02,,,DLH Holdings Corp.,civilian,mod_contract,Department of Veterans Affairs,1.6079e+07,0.12068,2019-04-02,2019-04-03,1,-0.013034,True,,
+GIFI,2019-04-30,,,"Gulf Island Fabrication, Inc.",Defense,mod_contract,Department of the Navy,1.2856e+08,0.75173,2019-04-30,2019-04-30,0,-0.009418,True,,
+CRAY,2019-05-06,,8-K of 2019-05-07 is about a different award (DOE Frontier),CRAY INC,Defense,new_contract,Department of the Army,3.7098e+07,0.081365,2019-05-06,2019-05-02,-4,-0.010303,True,,
+NNI,2019-05-23,2019-05-17,"8-K item 1.01: Education Department contract change, before the funding action",,,,,,,,,,,False,-6,
+EBS,2019-08-30,2019-09-04,"press release: ACAM2000 contract, $170M first year",EMERGENT BIOSOLUTIONS INC.,civilian,new_contract,Office of Assistant Secretary for Preparedness and Response,1.6999e+08,0.21726,2019-08-30,2019-09-19,20,0.034328,True,5,2
+CTSO,2019-09-24,,,CYTOSORBENTS CORPORATION,Defense,new_contract,Department of the Air Force,2.9597e+06,0.13152,2019-09-24,2019-09-06,-18,-0.056595,True,,
+PSNL,2019-09-25,2019-09-26,8-K item 8.01: VA task order $38.1M,"Personalis, Inc.",civilian,new_contract,Department of Veterans Affairs,3.8073e+07,1.0079,2019-09-25,2019-09-24,-1,-0.034128,True,1,1
+IRDM,2019-11-18,,,Iridium Communications Inc.,Defense,mod_contract,Defense Information Systems Agency,8.3333e+07,0.15933,2019-11-18,2019-11-18,0,0.038547,True,,
+KVHI,2020-03-31,,,"KVH Industries, Inc.",civilian,new_contract,U.S. Coast Guard,9.0361e+06,0.059048,2020-03-31,2020-03-25,-6,0.0039096,True,,
+GEOS,2020-04-03,,,GEOSPACE TECHNOLOGIES CORPORATION,civilian,new_contract,U.S. Customs and Border Protection,1.0309e+07,0.1076,2020-04-03,2020-03-24,-10,-0.05333,True,,
+RVP,2020-05-01,2020-05-04,8-K item 8.01: HHS delivery order $83.8M,"Retractable Technologies, Inc",civilian,new_contract,Office of Assistant Secretary for Preparedness and Response,8.3788e+07,2.0046,2020-05-01,2020-04-24,-7,-0.0069886,True,3,1
+CTSO,2020-06-03,2020-06-11,press release: $2.9M STTR phase III contract,CYTOSORBENTS CORPORATION,Defense,new_contract,Department of the Army,2.8972e+06,0.11612,2020-06-03,2020-04-14,-50,-0.069791,True,8,6
+MRNA,2020-07-25,2020-07-27,press release dated Sunday 2020-07-26: BARDA expansion $472M,"Moderna, Inc.",civilian,mod_contract,Office of Assistant Secretary for Preparedness and Response,4.716e+08,7.8327,2020-07-27,2020-07-23,-2,0.080921,True,2,0
+GLDD,2020-08-14,,,Great Lakes Dredge & Dock Corporation,Defense,new_contract,Department of the Army,5.9453e+07,0.083558,2020-08-14,2020-08-07,-7,-0.0071166,True,,
+NVAX,2020-09-16,,,"NOVAVAX, INC",Defense,mod_contract,Department of the Army,8e+06,0.42868,2020-09-16,2020-09-16,0,0.078841,True,,
+AVAV,2021-05-21,,,"AEROVIRONMENT, INC.",Defense,new_contract,U.S. Special Operations Command,2.1022e+07,0.057234,2021-05-21,2021-05-18,-3,-0.0043266,True,,
+NNI,2021-06-09,2021-06-10,8-K item 1.01 with the contract modification,,,,,,,,,,,False,1,
+VSEC,2021-06-30,,,VSE CORPORATION,Defense,new_contract,Department of the Navy,4.1379e+07,0.062538,2021-06-30,2021-06-30,0,0.0027857,True,,

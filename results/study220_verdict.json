@@ -1,0 +1,59 @@
+{
+ "study": 220,
+ "verdict": "Reject",
+ "stopped_at": "step 2 (first look on 2016-2021)",
+ "confirmation_period_scored": false,
+ "frozen_rule_written": false,
+ "design_action_dates": [
+  "2016-01-19",
+  "2021-10-29"
+ ],
+ "group_level_stop_rule": "open of day +1 to close of day +5/+10/+20/+40, civilian and Defense, R 5/10/25: no positive mean with t >= 1.5 (clustered by entry day)",
+ "group_level_max_t_positive_delay_1_to_10": 1.4082102213964822,
+ "rule_cells_examined_net_of_cost": 480,
+ "rule_cells_net_t_above_1_5": 1,
+ "best_rule_cell": {
+  "grp": "civilian",
+  "cls": "mod_contract",
+  "R": 0.05,
+  "min_value": 7500000.0,
+  "delay": 5.0,
+  "hold": 20.0,
+  "n": 47.0,
+  "gross_excess": 0.050476133823394775,
+  "t_gross": 2.306180895116761,
+  "cost_rt": 0.013451262247376316,
+  "net_excess": 0.03702487157601846,
+  "t_net": 1.6997787643092404,
+  "median_net": 0.02869788667907443,
+  "usd_year_excess": 602.4613404053224
+ },
+ "events_with_prices": 666,
+ "events_liquid": 541,
+ "tickers": 146,
+ "timing_sample": {
+  "events": 38,
+  "with_award_8k": 11,
+  "median_calendar_days_8k_after_action": 3.0
+ },
+ "match_stats": {
+  "txns_ge_2m": 468280,
+  "txns_name_matched": 159068,
+  "txns_with_pit_revenue": 146121,
+  "txns_sized_by_assets": 53,
+  "txns_ambiguous_name": 128,
+  "txns_rev_below_1bn": 4062,
+  "events_dropped_registrant_was_shell": 16,
+  "events_ratio_ge_5pct_before_price_check": 793,
+  "ciks": 168,
+  "ciks_no_ticker": 3,
+  "events_no_ticker": 3,
+  "ciks_ticker_from_form345": 55,
+  "ciks_ticker_from_alpaca_name": 1,
+  "ciks_not_in_company_tickers": 59,
+  "events_priced_from_unmapped_series": 9,
+  "events_no_bars_at_date": 124,
+  "ciks_no_bars_at_any_event": 26,
+  "events_with_bars": 666
+ }
+}
