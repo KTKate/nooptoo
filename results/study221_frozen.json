@@ -1,0 +1,23 @@
+{
+ "bid": 0.985,
+ "size_usd_per_coin": 5000.0,
+ "exit": "10m",
+ "cancel_rule": "no bid while the last Kraken trade, seen with a 60 second delay, is below 0.995",
+ "fill_count": "strict: sell-taker volume printed strictly below the bid price",
+ "coins": [
+  "USDC/USD",
+  "USDT/USD"
+ ],
+ "fees": {
+  "maker": 0.0015,
+  "taker": 0.0025
+ },
+ "own_book_start": {
+  "USDC/USD": "2023-08-18",
+  "USDT/USD": "2023-06-15"
+ },
+ "end_exclusive": "2026-12-26",
+ "written_before_totals": true,
+ "written_utc": "2026-12-26T15:13:23Z",
+ "note": "Written after reading the raw list of low prints but before any fill, exit or profit total was computed."
+}

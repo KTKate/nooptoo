@@ -360,6 +360,15 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("221", "Outside stocks: resting limit bids at $0.985 for USDC and USDT ($5,000 each) on Alpaca's own crypto order book, "
+     "sold at the best bid 10 minutes after a fill (trade and quote records 2023-06..2026-12; rule fixed before totals)",
+     "Reject",
+     "98 runs of low prints, all local to Alpaca's book (Kraken never below 0.995): one market sell larger than the "
+     "market maker's bids trades down to 2% below $1. The fixed rule made +$317 in 3.4 years = $92 a year (0.92%) on "
+     "$10,000 reserved, against $382 of cash interest or $420 in T-bills; 6 full fills. Only bid 0.980 with a wider "
+     "fill count chosen afterwards beats interest (up to +$536 a year). The market maker's best bid grew from about "
+     "3,500 coins to 10 million (USDC) in 2025-26 and no fill over $100 occurs after 2026-06-19. A real loss of the "
+     "peg (USDC 2023-03, USDT 2022-05) would cost $133-414 without a cancel rule."),
     ("219", "Stocks removed from the S&P 600 that leave the S&P 1500 (226 events 2019-12..2026-11 from Wikipedia): buy the "
      "last close in the index, price at least $5, hold 5 days, vs IJR (chosen 2019-23 from 28 settings, confirmed "
      "2024-26)", "Reject",

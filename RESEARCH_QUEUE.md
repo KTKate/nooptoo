@@ -23,10 +23,8 @@ results/idea_log.csv.
 ## Running (idea round 2, started 2026-12-26; all ideas and scores in results/idea_log.csv)
 - 218 (running): limit-on-close buy orders 1.5-2% below the afternoon price in small stocks, sold at the next opening
   auction; fills follow from the official closing print
-- 220 (queued): federal awards (USAspending) that are large against a small company's revenue: buy next open, hold
+- 220 (running): federal awards (USAspending) that are large against a small company's revenue: buy next open, hold
   5-20 days vs IWM
-- 221 (queued): resting bids near $0.985 for USDC and USDT on Alpaca's crypto order book (outside stocks; tape study
-  only, 18 event days since 2023)
 - idea search still to finish: inversion of our own results
 
 ## Shadows (no orders; scored from prices after the fact)
@@ -42,6 +40,8 @@ results/idea_log.csv.
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 221 Reject: stablecoin bids at $0.985 on Alpaca's crypto book made $92 a year on $10,000 reserved, below cash interest
+  ($382); the market maker's bids grew 1,000-fold in 2025-26 and no fill over $100 occurs after 2026-06
 - 219 Reject: S&P 600 deletions leaving the S&P 1500, bought at the last index close and held 5 days: +4.08% net over
   IJR in 2019-23 (t 2.37) but +0.78% in 2024-26 (t 0.53); the pre-deletion fall and the overnight rebound are a
   quarter of their earlier size
