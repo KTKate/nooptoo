@@ -21,13 +21,13 @@ data-access check, then pre-registered tests. At most one idea round a week. Eve
 results/idea_log.csv.
 
 ## Running (idea round 2, started 2026-12-26; all ideas and scores in results/idea_log.csv)
-- 218 (running): limit-on-close buy orders 1.5-2% below the afternoon price in small stocks, sold at the next opening
-  auction; fills follow from the official closing print
 - 220 (running): federal awards (USAspending) that are large against a small company's revenue: buy next open, hold
   5-20 days vs IWM
 - idea search still to finish: inversion of our own results
 
 ## Shadows (no orders; scored from prices after the fact)
+- 218L: forward record from 2027-01-04 of the limit-on-close book "20 names with the most late falls in 60
+  sessions, limit 3% below the 15:30 price"; score both fill prices each quarter (first: 2027-04-01)
 - 216: TLT last 3 trading days of each month vs T-bills; score at the start of each month (first: 2027-01-04)
 - 212: 17 muni closed-end funds from the 2026-12-17 close to 2027-01-29 vs MUB; 30 small-cap losers to 2027-01-11 vs IWM
 - 217A: closed-end fund rights offerings expiring from 2026-10 on (buy day 10, hold 40 days, vs the fund-type average);
@@ -40,6 +40,9 @@ results/idea_log.csv.
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 218 Reject: limit-on-close bids 1% below the 15:30 price in small stocks (largest closing auctions): +1.8 bp net
+  a fill at the close price and -29.1 bp at the limit in 2024-26. Lead, not pre-registered: the book of names with
+  the most recent late falls, limit 3% below, +119 bp a fill at the close price (t 3.9) in crosses of about $19k
 - 221 Reject: stablecoin bids at $0.985 on Alpaca's crypto book made $92 a year on $10,000 reserved, below cash interest
   ($382); the market maker's bids grew 1,000-fold in 2025-26 and no fill over $100 occurs after 2026-06
 - 219 Reject: S&P 600 deletions leaving the S&P 1500, bought at the last index close and held 5 days: +4.08% net over

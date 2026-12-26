@@ -360,6 +360,16 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("218", "Limit-on-close buy orders in small stocks ($0.3-20M traded a day, about 1,700 names): limit 1% below the "
+     "15:30 price on the 20 names with the largest closing auctions, $500 each, sold at the next opening cross (28 "
+     "settings on 2016-23; frozen, then scored on 2024-26 with official prints)", "Reject",
+     "Frozen book 2024-26: 295 fills (2 a week), +1.8 bp net per fill at the official close (t 0.13, +$5 a year) and "
+     "-29.1 bp if filled at the limit (t -2.22); fails every pre-set test. Gross gain 17.2 bp against 15.5 bp of "
+     "costs; filled names did not beat the same night's market. Across all small stocks a close below the limit is "
+     "followed by +36 to +85 bp overnight before costs (t above 7), so late falls do partly reverse. Not "
+     "pre-registered: the 20 names with the most recent late falls, limit 3% below, earned +119 bp a fill at the "
+     "close price in 2024-26 (t 3.9, 7.5 fills a week) but -115 bp at the limit; median closing cross $19k, 10 fills "
+     "hold 57% of the dollars, worst fill -82%. That book needs new data or real orders."),
     ("221", "Outside stocks: resting limit bids at $0.985 for USDC and USDT ($5,000 each) on Alpaca's own crypto order book, "
      "sold at the best bid 10 minutes after a fill (trade and quote records 2023-06..2026-12; rule fixed before totals)",
      "Reject",

@@ -74,16 +74,63 @@ Output: results/study218_choice.csv (all settings, choice period), study218_froz
         study218_confirm_all_settings.csv (bar proxy, context), study218_fills.csv (frozen book, official prints),
         study218_by_year.csv, study218_controls.csv, study218_verdict.json
 
-Choice period 2016-01..2023-12 (run 2026-12-26; 16:00-bar fill proxy, daily bar open; results/study218_choice.csv)
-  Universe 1,619 names a day; 98% trade in the 15:00-15:30 bar; 98% of eligible stock-days have a closing cross.
-  Every eligible stock-day, close to next open: +8.3 bp gross. Every eligible name with a close below the limit:
-  +37 bp gross at X=1%, +48 at 1.5%, +61 at 2%, +85 at 3% (t above 7), before about 23-33 bp of costs.
-  Books of 20, net per fill: fill version (a) +4 to +60 bp for settings with at least one fill a week (t above 2 for
-  freq at every X and thin at X 1.5-3%); fill version (b) -35 to -199 bp (t -2.5 to -17.9), because the close is on
-  average 60-240 bp below the limit and (b) gives that up. No setting passes at (b).
-  Frozen by the fallback rule: aucdollar, X=1% (2.3 fills a week; (a) +24.9 bp, t 1.8, +$141 a year; (b) -35.4 bp,
-  t -2.5, -$194 a year). The confirmation period had not been scored when this file and
-  results/study218_frozen.json were committed.
+Results (run 2026-12-26; about 21,000 requests: daily bars 2,500, intraday bars 10,900, quotes 1,540, prints and
+  15:48 bars 6,000)
+  Universe: 5,598 tickers qualify on at least one day; 1,355 names a day in 2016 to 1,866 in 2021, mean 1,619 in
+    2016-2023 and 1,757 in 2024-2026; 98% of them trade in the 15:00-15:30 bar. A closing cross exists on 98%
+    (2016-23) and 99% (2024-26) of eligible stock-days, median size $216k and $358k; a $500 order is above 5% of the
+    cross on 9% and 7% of them, and on 14-29% of the days that close below a limit (study218_auction_size.csv).
+  Cost model: quoted half-spread in the sample 22 bp at 15:45 and 129 bp at 09:31 against 23 and 139 from
+    core.half_spread_model, so the model is used unchanged (factor 1.0); round trip 15-43 bp depending on the book.
+  Base rate, every eligible stock-day, close to next open: +8.3 bp gross (2016-23), +9.2 bp (2024-26). Every
+    eligible name that closes below the limit: +37 / +48 / +61 / +85 bp gross at X = 1 / 1.5 / 2 / 3% in 2016-23
+    and +36 / +45 / +60 / +85 bp in 2024-26 (t above 7).
+  Choice period, 28 settings (16:00-bar fill proxy, daily bar open; study218_choice.csv): fill version (a) +4 to
+    +60 bp net per fill for settings with at least one fill a week (t above 2 for freq at every X and thin at
+    1.5-3%). Fill version (b) -35 to -199 bp (t -2.5 to -17.9): the close is on average 60-240 bp below the limit,
+    and (b) gives that up. No setting passes at (b). Frozen by the fallback: aucdollar, X = 1% (2.3 fills a week;
+    (a) +24.9 bp, t 1.8, +$141 a year; (b) -35.4 bp, t -2.5, -$194 a year; (b) positive in 1 of 8 years).
+  Confirmation 2024-01..2026-12, frozen book, official prints (the test; study218_confirm.csv): 295 fills, 2.0 a
+    week. (a): gross +17.2 bp, cost 15.5, net +1.8 bp (t 0.13), win rate 53%, +$5 a year, worst fill -14.9%.
+    (b): net -29.1 bp (t -2.22), win rate 45%, -$143 a year, worst fill -15.2%. By year (a) / (b): 2024 +30.4 /
+    -0.8, 2025 -16.4 / -43.8, 2026 -5.1 / -38.7 bp. Closes equal to the limit (not fills): 28, +3.0 bp.
+  Verdict: Reject. The frozen rule fails all three tests at (b) and also at (a). At (b) every one of the 28
+    settings with at least one fill a week loses in both periods (2024-26, bar proxy: -29 to -208 bp).
+  Controls for the frozen book 2024-26: filled orders +15.9 bp gross to the next open, unfilled orders of the same
+    book +3.9 bp, filled minus the same day's universe mean -9.4 bp (t -1.1; 2016-23: +4.3, t 0.6). Days when SPY
+    fell more than 1% from 15:30 to the close (3 days, 31 fills): net (a) +52.8, (b) +0.1 bp; other days (a) -5.7,
+    (b) -33.6 bp (2016-23: 12 days, 161 fills, (a) -5.7, (b) -133.7; other days (a) +31.5, (b) -14.3). Fills with
+    an earnings report dated D or D+1 (30): (a) +5.7, (b) -27.4 bp; others (a) -0.2, (b) -30.3 bp.
+  Prints for the frozen book: every candidate order had a closing cross print; it equals the daily bar close in
+    98% (2024-26) and 99% (sample of 600, 2016-23); the differences are odd-lot crosses, which do not set the bar
+    close. Exit at the opening cross in 100% / 99.8%; the cross is 0.6 bp above the bar open. Median closing cross
+    of the fills $4.4M (2024-26) and $2.4M (2016-23); a $500 order is above 5% of it in 2.0% and 1.1% of fills;
+    above 5% of the opening cross (median $127k) in 2.0%.
+  15:48 reference (needs paid real-time data; bar proxy): 2024-26 66 fills (0.45 a week), (a) +23.1 bp (t 0.9),
+    (b) +0.8 bp (t 0.03), +$25 / +$1 a year; 2022-23 95 fills, (a) +50.8 (t 1.3), (b) +18.8 bp (t 0.5).
+  Not pre-registered, seen after the confirmation result (study218_context_freq.csv, study218_confirm_all_settings.csv):
+    the freq book at X = 3% earns at fill version (a) +59.8 bp (t 3.6, +$478 a year) in 2016-23 and, with official
+    prints, +119 bp (t 3.9, +$2,177 a year, 7.5 fills a week) in 2024-26; at (b) -139 and -115 bp. The median fill
+    earns +4 bp, the win rate is 51%, the 10 best fills hold 57% of the dollars, the worst fill loses 82%. The
+    closing cross of these fills has a median of $19k and the opening cross $9k; a $500 order is above 5% of the
+    closing cross in 36% of fills and above 5% of the opening cross in 51%. Whether a real order is filled near
+    (a) or near (b) in such crosses cannot be read from the tape. This is a lead for a separate frozen test, not
+    a result.
+  Limits: (1) the Alpaca asset lists miss many delisted and renamed tickers. Alpaca corporate-action records
+    (2020 on) name 3,538 further tickers of 1-4 letters; 2,824 of them would have been in the universe on some
+    day, 480-990 names a day in 2016-2023, 447 in 2024, 327 in 2025, 121 in 2026, against 1,355-1,866 in the
+    tested universe. Their type (stock, fund, SPAC) is unknown, so they were not added. Of the tested universe
+    24% (2016) falling to 2% (2026) of names have since stopped trading under their ticker. (2) Names are filtered
+    by the current name of the ticker; a reused ticker carries the newest company's name. (3) Bar closes and the
+    reference exclude odd-lot trades; an odd-lot closing cross does not set the daily close. (4) The grid uses the
+    daily bar open (first trade) and a bar proxy for the cross; only the frozen book and the freq context book
+    were scored with official prints, the choice period only on a sample of 600 orders. (5) The 16:00-16:09 bar
+    volume counts the cross twice until 2023; sizes are corrected by the measured ratio (2.07, then 1.10).
+  Not knowable from the tape: whether Alpaca routes a time_in_force=cls limit order to the listing exchange's
+    closing cross in time, how the cross price and the paired quantity change when our order is added (the order
+    is published in the imbalance feed and others can react), partial fills when the cross prices at our limit,
+    the price a market-on-open sell gets in a thin opening cross, and what happens when no opening cross occurs
+    (the order is cancelled and must be sold at the bid). Alpaca's paper account does not simulate auctions.
 """
 import json
 import os
@@ -994,6 +1041,30 @@ def run_confirm(choice_sample=600):
 
 
 
+def run_sizes():
+    """Closing-cross size against a $500 order for every eligible stock-day and for every close below the limit.
+    The 16:00-16:09 bar volume counts the cross twice until 2023 (median bar volume / print size 2.07 in the frozen
+    book's prints for 2016-2023, 1.10 for 2024-2026), so it is divided by that ratio."""
+    W = wide()
+    rows = []
+    for lab, a, b, k in (("choice 2016-01..2023-12", START, CHOICE_END, 2.07), ("confirmation 2024-01..2026-12", CONF_START, END, 1.10)):
+        el = W["ELIG"] & period_mask(W, a, b)[:, None]
+        sets = [("all eligible stock-days", el & W["AUC"], int(el.sum()))]
+        for x in XS:
+            below = el & (W["C"] < limit_px(W["REF"], x) - 1e-9)
+            sets.append((f"closes below the limit, X={x:.3f}", below & W["AUC"], int(below.sum())))
+        for nm, m, n_all in sets:
+            usd = W["V1600"][m] / k * W["C"][m]
+            rows.append(dict(period=lab, set=nm, stock_days=n_all, share_with_cross=m.sum() / n_all, median_cross_usd=np.median(usd),
+                             p10_cross_usd=np.percentile(usd, 10), order_above_5pct=(NOTIONAL > 0.05 * usd).mean(),
+                             order_above_20pct=(NOTIONAL > 0.20 * usd).mean(), order_above_100pct=(NOTIONAL > usd).mean()))
+    r = pd.DataFrame(rows)
+    r.to_csv(os.path.join(RES, "study218_auction_size.csv"), index=False, float_format="%.4f")
+    print(r.round(3).to_string(index=False))
+
+
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "daily":
@@ -1009,3 +1080,5 @@ if __name__ == "__main__":
         run_choice()
     elif cmd == "confirm":
         run_confirm()
+    elif cmd == "sizes":
+        run_sizes()
