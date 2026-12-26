@@ -20,8 +20,9 @@ When no runnable study is listed, follow docs/IDEA_PIPELINE.md: four independent
 data-access check, then pre-registered tests. At most one idea round a week. Every idea, run or not, is logged in
 results/idea_log.csv.
 
-## Running (idea round 1, started 2026-12-19; all ideas and scores in results/idea_log.csv)
-- none (idea round 1 is finished; the next round may start on or after 2026-12-26)
+## Running (idea round 2, started 2026-12-26; all ideas and scores in results/idea_log.csv)
+- idea searches in progress: new public data sources; market mechanics and forced flows; then small-size special
+  situations and inversion of our own results
 
 ## Shadows (no orders; scored from prices after the fact)
 - 216: TLT last 3 trading days of each month vs T-bills; score at the start of each month (first: 2027-01-04)

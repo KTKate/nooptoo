@@ -13,8 +13,9 @@ almost all rejected.
 | Best of many variants, then failed on new data | 12, 15 -> 211, 90 | A rule picked from hundreds of variants needs fresh data before it counts |
 | Benchmark beat it | 208, 209, 210 | Anything multi-week must beat SPY, not zero |
 
-Common factor: every study traded the 500 most traded US stocks or major ETFs, using public daily data. That is the part
-of the market where large funds compete hardest. A $10,000 account has no advantage there.
+Common factor: almost every study traded liquid US stocks (about 2,500 names with a price above $5 and more than $5M
+traded a day; studies 61, 133, 201-205 and 207 used the 500 most traded) or major ETFs, using public daily data. That
+is the part of the market where large funds compete hardest. A $10,000 account has no advantage there.
 
 ## Where a $10,000 account can have an advantage
 
