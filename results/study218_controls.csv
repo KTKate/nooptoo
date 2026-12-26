@@ -1,0 +1,75 @@
+period,item,n,bp,t,value
+choice 2016-01..2023-12,"all eligible stock-days: close to next open, gross",3162416,8.3298,4.7674,
+choice 2016-01..2023-12,all eligible stock-days: round-trip cost model,3162416,23.0166,,
+choice 2016-01..2023-12,eligible names a day (universe with a 15:30 reference),1997,,,1583.5834
+choice 2016-01..2023-12,universe names a day (before the reference test),1997,,,1618.5368
+choice 2016-01..2023-12,share of eligible stock-days with a 16:00 bar (closing cross proxy),3162416,,,0.9819
+choice 2016-01..2023-12,"closing cross dollars, median over eligible stock-days with a cross",3105332,,,447602.1600
+choice 2016-01..2023-12,share of crosses where a $500 order is above 5% of the cross,3105332,,,0.0540
+choice 2016-01..2023-12,share of crosses where a $500 order is above 20% of the cross,3105332,,,0.0124
+choice 2016-01..2023-12,share of universe stock-days with a trade in the 15:00-15:30 bar,3232218,,,0.9801
+choice 2016-01..2023-12,X=0.010: share of eligible stock-days closing below the limit,3162416,,,0.0559
+choice 2016-01..2023-12,"X=0.010: of those, share with a closing cross",176773,,,0.9734
+choice 2016-01..2023-12,"X=0.010: every eligible name filled (any book): close to next open, gross",172067,36.9516,7.7305,
+choice 2016-01..2023-12,X=0.015: share of eligible stock-days closing below the limit,3162416,,,0.0250
+choice 2016-01..2023-12,"X=0.015: of those, share with a closing cross",79179,,,0.9662
+choice 2016-01..2023-12,"X=0.015: every eligible name filled (any book): close to next open, gross",76499,48.0900,7.4905,
+choice 2016-01..2023-12,X=0.020: share of eligible stock-days closing below the limit,3162416,,,0.0128
+choice 2016-01..2023-12,"X=0.020: of those, share with a closing cross",40481,,,0.9611
+choice 2016-01..2023-12,"X=0.020: every eligible name filled (any book): close to next open, gross",38907,60.9680,7.7185,
+choice 2016-01..2023-12,X=0.030: share of eligible stock-days closing below the limit,3162416,,,0.0044
+choice 2016-01..2023-12,"X=0.030: of those, share with a closing cross",13861,,,0.9545
+choice 2016-01..2023-12,"X=0.030: every eligible name filled (any book): close to next open, gross",13231,84.7287,7.0551,
+choice 2016-01..2023-12,"book: filled orders, close to next open, gross (a)",912,43.0899,3.0849,
+choice 2016-01..2023-12,"book: unfilled orders, close to next open, gross",38628,1.7292,0.9166,
+choice 2016-01..2023-12,"book: filled orders minus the same day's eligible-universe mean, gross (a)",912,4.2999,0.6154,
+choice 2016-01..2023-12,"book fills, SPY fell more than 1% from 15:30 to the close: net (a)",161,-5.6662,-0.1304,12.0000
+choice 2016-01..2023-12,"book fills, SPY fell more than 1% from 15:30 to the close: net (b)",161,-133.7382,-3.7022,12.0000
+choice 2016-01..2023-12,"book fills, other days: net (a)",751,31.4888,2.2167,316.0000
+choice 2016-01..2023-12,"book fills, other days: net (b)",751,-14.2880,-1.0247,316.0000
+choice 2016-01..2023-12,"book fills from 2019-06, report dated D or D+1: net (a)",28,174.9031,3.0071,
+choice 2016-01..2023-12,"book fills from 2019-06, report dated D or D+1: net (b)",28,94.6452,1.9261,
+choice 2016-01..2023-12,"book fills from 2019-06, no report: net (a)",746,19.7375,1.2191,
+choice 2016-01..2023-12,"book fills from 2019-06, no report: net (b)",746,-42.8459,-2.5772,
+choice 2016-01..2023-12,book fills with no trade on the next session (exit later or total loss),912,,,0.0000
+choice 2016-01..2023-12,book fills: order shares above 5% of the 16:00 bar volume,912,,,0.0022
+choice 2016-01..2023-12,book fills: order shares above 20% of the 16:00 bar volume,912,,,0.0011
+choice 2016-01..2023-12,book fills: order shares above 100% of the 16:00 bar volume,912,,,0.0000
+choice 2016-01..2023-12,book fills: median 16:00 bar dollars,912,,,4735204.3850
+confirmation 2024-01..2026-12,"all eligible stock-days: close to next open, gross",1268971,9.2073,3.3250,
+confirmation 2024-01..2026-12,all eligible stock-days: round-trip cost model,1268971,23.0272,,
+confirmation 2024-01..2026-12,eligible names a day (universe with a 15:30 reference),741,,,1712.5115
+confirmation 2024-01..2026-12,universe names a day (before the reference test),741,,,1757.1646
+confirmation 2024-01..2026-12,share of eligible stock-days with a 16:00 bar (closing cross proxy),1268971,,,0.9911
+confirmation 2024-01..2026-12,"closing cross dollars, median over eligible stock-days with a cross",1257710,,,393335.2650
+confirmation 2024-01..2026-12,share of crosses where a $500 order is above 5% of the cross,1257710,,,0.0690
+confirmation 2024-01..2026-12,share of crosses where a $500 order is above 20% of the cross,1257710,,,0.0181
+confirmation 2024-01..2026-12,share of universe stock-days with a trade in the 15:00-15:30 bar,1302059,,,0.9756
+confirmation 2024-01..2026-12,X=0.010: share of eligible stock-days closing below the limit,1268971,,,0.0774
+confirmation 2024-01..2026-12,"X=0.010: of those, share with a closing cross",98188,,,0.9846
+confirmation 2024-01..2026-12,"X=0.010: every eligible name filled (any book): close to next open, gross",96676,35.7414,7.9908,
+confirmation 2024-01..2026-12,X=0.015: share of eligible stock-days closing below the limit,1268971,,,0.0373
+confirmation 2024-01..2026-12,"X=0.015: of those, share with a closing cross",47310,,,0.9773
+confirmation 2024-01..2026-12,"X=0.015: every eligible name filled (any book): close to next open, gross",46235,45.3401,9.1510,
+confirmation 2024-01..2026-12,X=0.020: share of eligible stock-days closing below the limit,1268971,,,0.0200
+confirmation 2024-01..2026-12,"X=0.020: of those, share with a closing cross",25349,,,0.9704
+confirmation 2024-01..2026-12,"X=0.020: every eligible name filled (any book): close to next open, gross",24598,60.1612,10.2007,
+confirmation 2024-01..2026-12,X=0.030: share of eligible stock-days closing below the limit,1268971,,,0.0072
+confirmation 2024-01..2026-12,"X=0.030: of those, share with a closing cross",9184,,,0.9579
+confirmation 2024-01..2026-12,"X=0.030: every eligible name filled (any book): close to next open, gross",8797,85.0018,8.0761,
+confirmation 2024-01..2026-12,"book: filled orders, close to next open, gross (a)",294,15.9095,1.2014,
+confirmation 2024-01..2026-12,"book: unfilled orders, close to next open, gross",14526,3.8647,1.4195,
+confirmation 2024-01..2026-12,"book: filled orders minus the same day's eligible-universe mean, gross (a)",294,-9.3986,-1.1356,
+confirmation 2024-01..2026-12,"book fills, SPY fell more than 1% from 15:30 to the close: net (a)",31,52.7906,1.5118,3.0000
+confirmation 2024-01..2026-12,"book fills, SPY fell more than 1% from 15:30 to the close: net (b)",31,0.1474,0.0036,3.0000
+confirmation 2024-01..2026-12,"book fills, other days: net (a)",263,-5.7480,-0.4071,162.0000
+confirmation 2024-01..2026-12,"book fills, other days: net (b)",263,-33.5707,-2.3757,162.0000
+confirmation 2024-01..2026-12,"book fills from 2019-06, report dated D or D+1: net (a)",30,5.6578,0.0791,
+confirmation 2024-01..2026-12,"book fills from 2019-06, report dated D or D+1: net (b)",30,-27.4416,-0.3823,
+confirmation 2024-01..2026-12,"book fills from 2019-06, no report: net (a)",264,-0.1703,-0.0136,
+confirmation 2024-01..2026-12,"book fills from 2019-06, no report: net (b)",264,-30.3079,-2.4576,
+confirmation 2024-01..2026-12,book fills with no trade on the next session (exit later or total loss),294,,,0.0000
+confirmation 2024-01..2026-12,book fills: order shares above 5% of the 16:00 bar volume,294,,,0.0000
+confirmation 2024-01..2026-12,book fills: order shares above 20% of the 16:00 bar volume,294,,,0.0000
+confirmation 2024-01..2026-12,book fills: order shares above 100% of the 16:00 bar volume,294,,,0.0000
+confirmation 2024-01..2026-12,book fills: median 16:00 bar dollars,294,,,5038750.7200

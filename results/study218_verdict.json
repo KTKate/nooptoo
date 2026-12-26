@@ -1,0 +1,32 @@
+{
+ "verdict": "Reject",
+ "pass_b": false,
+ "pass_a": false,
+ "test_row": {
+  "period": "confirmation 2024-01..2026-12",
+  "version": "frozen book, official prints (the test)",
+  "fills": 295,
+  "fills_wk": 1.9905533063427803,
+  "gross_a_bp": 17.233982949646432,
+  "cost_bp": 15.488189697265625,
+  "net_a_bp": 1.7457925429024266,
+  "t_a": 0.1320367926043807,
+  "win_a": 0.5288135593220339,
+  "usd_yr_a": 4.929674429758569,
+  "worst_a_bp": -1492.1231289699622,
+  "med_a_bp": 13.518726350889576,
+  "pos_years_a": "1/3",
+  "net_b_bp": -29.08068445253914,
+  "t_b": -2.217268942996987,
+  "win_b": 0.45084745762711864,
+  "usd_yr_b": -143.45982557306505,
+  "worst_b_bp": -1523.3226472509732,
+  "med_b_bp": -23.649875625598725,
+  "pos_years_b": "0/3",
+  "no_exit": 0.0,
+  "net_b_bp_noexit_total_loss": -29.08068445253914,
+  "fall_bp": -131.89576861538973,
+  "c_below_l_bp": -30.77706113640628,
+  "touch_fills": 28.0
+ }
+}
