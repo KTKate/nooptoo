@@ -24,3 +24,12 @@ round,date,lens,idea,score,status,reason
 1,2026-12-19,small size,SPACs below trust value,8,not run,Yield close to T-bills; redemption is a $100 voluntary action
 1,2026-12-19,small size,ETF liquidations; reverse-split round-ups; going-private cash-outs; CVRs,0,ruled out,"No discount, broker handling, or too few events"
 1,2026-12-19,recent research,Old anomalies moved to micro-caps,0,ruled out,2022-26 papers: costs absorb the micro-cap premium
+2,2026-12-26,new data,"Federal contract or grant award (USAspending) of at least 5-10% of a small listed company's revenue: buy next open, hold 5-20 days, vs IWM",9,queued as study 218,Never tested here; press release usually precedes the record; no stored publication date; ticker mapping is manual
+2,2026-12-26,new data,"Small biotech with a disclosed FDA decision date: buy 40 days before, sell 2-3 days before, vs XBI",8,not run,Known to specialist biotech funds; no published number found; dates must be parsed from 8-K text
+2,2026-12-26,new data,"FDA 510(k) clearance in the database before any press release: buy next open, hold 5-10 days",8,not run,"History holds decision dates only, so a clean test needs forward collection; material clearances are announced the same week"
+2,2026-12-26,new data,"Stocks with 2x single-stock ETFs down 5%+ at 15:45: buy the closing auction, sell the next open",7,not run,Funds already trade against the flow; dip-buying inflows offset it; asset history for one issuer only
+2,2026-12-26,new data,"Buy 5 days after an 8-K item 1.05 cybersecurity incident, hold 20-40 days",6,not run,"About 27 events a year, 110 in total; no evidence of a rebound"
+2,2026-12-26,new data,"Form 144 filed with no Form 4 sale following: buy, hold one month",6,not run,Published gain (0.3-0.5%) below small-stock costs; cousin of rejected insider studies
+2,2026-12-26,new data,"Form 144 sales, delisting notices (8-K 3.01), non-reliance (4.02), late-filing notices as signals",0,ruled out,All predict falls: short side only; possible exclusion lists for the overnight book
+2,2026-12-26,new data,Clinical trial record changes (ClinicalTrials.gov history),0,blocked,Record history returns 403 or a CAPTCHA; snapshots now behind sign-in
+2,2026-12-26,new data,"Fails-to-deliver, FINRA short volume and short interest, N-PORT, ARK holdings, WARN notices, patents, lobbying, job postings",0,ruled out,"Old or already tested (study 49), published late, no direction, or no free history"
