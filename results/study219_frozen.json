@@ -1,0 +1,48 @@
+{
+ "study": 219,
+ "frozen_at": "2026-12-26T15:00:14Z",
+ "H": 5,
+ "cond": "px_ge5",
+ "entry": "official close of the last day in the index (market-on-close)",
+ "exit": "official close H trading days later; last available close if the stock has stopped trading",
+ "benchmark": "IJR total return (Alpaca adjustment=all) over the same days",
+ "cost_per_side_bp": "1.3 + 0.1 x half_spread_model(adv20, price, vol20, 15:45) + 2.5",
+ "choice_period": [
+  "2019-12-01",
+  "2023-12-31"
+ ],
+ "confirm_period": [
+  "2024-01-01",
+  "last event whose exit day has passed"
+ ],
+ "selection_rule": "highest clustered t of net excess among H in [5, 10, 20, 40] x ['all', 'px_ge5', 'px_lt5', 'r60_le_m20', 'r60_gt_m20', 'adv_ge5m', 'adv_lt5m'] with n >= 30",
+ "settings_tried": 28,
+ "settings_eligible": 28,
+ "settings_passing_choice": 1,
+ "chosen_passes_choice": true,
+ "choice_stats": {
+  "n": 67.0,
+  "gross_mean": 0.0418913700436799,
+  "cost": 0.0011103491807839,
+  "net_mean": 0.0407810208628959,
+  "net_median": 0.0208399240069471,
+  "t": 3.0673498432780555,
+  "t_cl": 2.373276203671801,
+  "win": 0.6268656716417911,
+  "years_pos": 4.0,
+  "usd_yr": 1011.7879022115752,
+  "usd_excess_yr": 981.0907429735812,
+  "taken": 48.0,
+  "skipped": 19.0,
+  "by_year": "2020:+35.16%(1) 2021:+2.32%(6) 2022:+3.81%(12) 2023:+3.72%(48)"
+ },
+ "pass_rule": {
+  "t_clustered_min": 2.0,
+  "years_positive_min": "2 of 3 (2024, 2025, 2026 by entry year; mean net excess > 0)",
+  "usd_per_year_min": 200.0,
+  "usd_definition": "book of $10,000, $2,000 a position in whole shares, at most 5 open, idle cash earns nothing, a slot freed at a close can be reused at the same close, surplus events on a day are taken in alphabetical ticker order: BOTH the position P&L net of costs AND the same P&L minus IJR over the same days must reach $200 a year",
+  "t_definition": "mean net excess over IJR per trade / standard error clustered by entry day"
+ },
+ "events_sha256": "74bb37867cdfd347cc810eb41cc8d40470dc7bf0d58e7c43fed4f0a5c6476ee2",
+ "data_end": "2026-12-24"
+}
