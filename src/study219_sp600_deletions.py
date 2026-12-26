@@ -69,13 +69,44 @@ Output
   results/study219_trades.csv    every class c event of both periods with its returns
   results/study219_by_year.csv   net excess by year, all events and the frozen condition, each H
 
-Results
-  Choice period (2019-12 .. 2023-12): 123 class c removals, 122 tradable (GTX had no trade on its last day).
-    Chosen: H = 5, price >= $5: 67 events, net excess +4.08% a trade (median +2.08%, clustered t 2.37, plain t
-    3.07, win 63%), positive in 4 of 4 years, book +$1,012 a year (+$981 over IJR), 48 taken, 19 skipped. It is the
-    only one of 28 settings that passes the rule on the choice period.
-  Confirmation: see RESULTS_CONFIRM below (added after the confirmation was scored; the design above was not
-    changed).
+Results (run 2026-12-26, prices to 2026-12-24; the text below was added after the confirmation was scored, the
+code and the design above are as committed in 6cf7e04)
+  Events: 502 changes. By year (rows / class c): 2019 4/2, 2020 51/20, 2021 58/12, 2022 60/24, 2023 94/65,
+    2024 77/44, 2025 73/30, 2026 85/29. Classes of the removals: c 226, acquired 159, moved up 98, bankrupt or
+    suspended 9, renames 10. From 2021-04 to 2026-12 the monthly constituent snapshots show 461 departures, 419 of
+    them in the table. Of the 42 others most are ticker changes; at least two are removals missing from the table
+    (ANIK and ENTA, 2023-09) and three 2026 cases (IAC, VSCO, MSGS) were not identified. 2019-12 .. 2021-03 cannot
+    be checked and has fewer rows a year (51, 58) than later years, so it is probably incomplete.
+  Data checks: 225 of 226 class c removals traded on their last day in the index (GTX was halted); volume that
+    day was 12.6 times the 20-day median (above 2 times for 96%), which confirms tickers and dates. Opening cross
+    found for all 224 first days out. One bad adjustment replaced by rule 2 in the event set (DOUG 2023-06-21).
+  Choice period (2019-12 .. 2023-12): 123 class c removals, 122 tradable.
+    All events, net excess over IJR: H5 +3.10% (clustered t 1.73), H10 +3.16% (1.21), H20 +0.79% (0.33),
+    H40 -0.77% (-0.26). Chosen: H = 5, price >= $5: 67 events, +4.08% a trade (median +2.08%, clustered t 2.37,
+    plain t 3.07, win 63%), positive in 4 of 4 years, book +$1,012 a year (+$981 over IJR), 48 taken, 19 skipped.
+    It was the only one of 28 settings that passed the rule on the choice period. Stopped before the exit (last
+    exchange price used; all moved to OTC after bankruptcy): VAL, OAS, GPOR, BGG, TLRD, BBBY; none of them is in
+    the chosen setting.
+  Confirmation (2024-01-02 .. 2026-11-17, 103 class c removals, all tradable, every exit day reached):
+    Frozen rule H = 5, price >= $5: 79 events on 19 entry days, gross +0.88%, cost 0.10%, net excess +0.78% a
+    trade (median +0.89%, clustered t 0.53, plain t 0.83, win 57%); 2024 +1.24% (36), 2025 -1.10% (23), 2026
+    +2.13% (20); book +$333 a year, +$203 over IJR (54 taken, 25 skipped). Entry at the next open: +0.42%
+    (t 0.29). All events: H5 +0.55% (t 0.37), H10 -0.35% (-0.24), H20 -0.14% (-0.07), H40 -1.14% (-0.61).
+    One stock stopped before the exit (NVRI, bars end 2026-05-29; H >= 10 only).
+  Context: from the announcement close to the last close in the index the event stocks lost 9.7% against IJR in
+    the choice period (3.7% from the next open) and 2.5% in the confirmation period (0.7% from the next open, not
+    significant). From the last close in the index to the next open they gained +0.99% (t 3.7) and +0.26% (t 3.0).
+  Controls, gross excess over IJR after the close of L, choice / confirmation: additions from outside the S&P
+    1500 H5 -0.32% / +0.10%, H40 -3.32% (t -2.1) / +0.99% (t 0.7); removals moved up to the 400 H5 +1.47% (t 2.0)
+    / -1.95% (t -2.4); additions moved down from the 400 H5 -0.38% / +0.58%.
+  Verdict: Reject. Two of the three conditions hold (2 of 3 years positive, $333 and $203 a year), but the net
+    excess per trade is +0.78% with clustered t 0.53 against the required t above 2. The rebound after the forced
+    selling that the choice period showed (+4.1% in five days) is about one fifth as large in 2024-2026 and not
+    distinguishable from zero; the drop before the deletion that it reversed also shrank (9.7% to 2.5%).
+  Limits: Wikipedia is the only event source (two known missing removals, early years unverified); Alpaca has no
+    OTC prices, so stocks that moved to OTC keep their last exchange price (a -100% figure is in the result
+    files); 79 confirmation trades on 19 days give a standard error of about 1.5%, so an edge below about 3% a
+    trade cannot be confirmed with this sample. No orders are placed by this script.
 
     python src/study219_sp600_deletions.py events | prices | check | choice | freeze | dryrun | confirm | sample
 """

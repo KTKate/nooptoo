@@ -360,6 +360,14 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("219", "Stocks removed from the S&P 600 that leave the S&P 1500 (226 events 2019-12..2026-11 from Wikipedia): buy the "
+     "last close in the index, price at least $5, hold 5 days, vs IJR (chosen 2019-23 from 28 settings, confirmed "
+     "2024-26)", "Reject",
+     "Choice period +4.08% net over IJR per trade (t 2.37, 67 events, 48 of them in 2023). Confirmation +0.78% (t 0.53, "
+     "79 trades on 19 entry days; 2024 +1.2%, 2025 -1.1%, 2026 +2.1%); holds of 10-40 days are negative. The fall "
+     "from announcement to the last index day shrank from -9.7% to -2.5%, and the rebound from that close to the next "
+     "open from +0.99% (t 3.7) to +0.26% (t 3.0): the selling pressure is a quarter of its 2020-23 size. Wikipedia's "
+     "table is incomplete before 2021-04."),
     ("215", "Insider purchases above $250k filed after the close: buy the next opening cross, sell that close, at most 5 "
      "names a day (study 75's rule, fixed on 2020-23; fresh periods 2016-19 and 2026-04..2026-12)", "Reject",
      "2016-19, never used before: +28.5 bp net over the universe per trade (t 6.3, 2,812 trades, positive each year). "

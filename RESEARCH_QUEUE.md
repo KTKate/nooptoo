@@ -23,7 +23,6 @@ results/idea_log.csv.
 ## Running (idea round 2, started 2026-12-26; all ideas and scores in results/idea_log.csv)
 - 218 (running): limit-on-close buy orders 1.5-2% below the afternoon price in small stocks, sold at the next opening
   auction; fills follow from the official closing print
-- 219 (queued): S&P 600 deletions that leave the S&P 1500: buy the last close in the index, hold 20-40 days vs IJR
 - 220 (queued): federal awards (USAspending) that are large against a small company's revenue: buy next open, hold
   5-20 days vs IWM
 - 221 (queued): resting bids near $0.985 for USDC and USDT on Alpaca's crypto order book (outside stocks; tape study
@@ -43,6 +42,9 @@ results/idea_log.csv.
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 219 Reject: S&P 600 deletions leaving the S&P 1500, bought at the last index close and held 5 days: +4.08% net over
+  IJR in 2019-23 (t 2.37) but +0.78% in 2024-26 (t 0.53); the pre-deletion fall and the overnight rebound are a
+  quarter of their earlier size
 - 215 Reject: insider buys above $250k filed after the close, open to close: +28.5 bp net over the universe in
   2016-19 (t 6.3) but -0.5 bp in 2026-04 to 12 (648 trades); the reaction has moved into the overnight gap
 - 214 Caveat: evening bids 2% below the close pass the tape tests (+120 bp net a fill, t 2.29, 13 fills a week,
