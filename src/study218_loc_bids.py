@@ -74,7 +74,16 @@ Output: results/study218_choice.csv (all settings, choice period), study218_froz
         study218_confirm_all_settings.csv (bar proxy, context), study218_fills.csv (frozen book, official prints),
         study218_by_year.csv, study218_controls.csv, study218_verdict.json
 
-RESULTS_PLACEHOLDER
+Choice period 2016-01..2023-12 (run 2026-12-26; 16:00-bar fill proxy, daily bar open; results/study218_choice.csv)
+  Universe 1,619 names a day; 98% trade in the 15:00-15:30 bar; 98% of eligible stock-days have a closing cross.
+  Every eligible stock-day, close to next open: +8.3 bp gross. Every eligible name with a close below the limit:
+  +37 bp gross at X=1%, +48 at 1.5%, +61 at 2%, +85 at 3% (t above 7), before about 23-33 bp of costs.
+  Books of 20, net per fill: fill version (a) +4 to +60 bp for settings with at least one fill a week (t above 2 for
+  freq at every X and thin at X 1.5-3%); fill version (b) -35 to -199 bp (t -2.5 to -17.9), because the close is on
+  average 60-240 bp below the limit and (b) gives that up. No setting passes at (b).
+  Frozen by the fallback rule: aucdollar, X=1% (2.3 fills a week; (a) +24.9 bp, t 1.8, +$141 a year; (b) -35.4 bp,
+  t -2.5, -$194 a year). The confirmation period had not been scored when this file and
+  results/study218_frozen.json were committed.
 """
 import json
 import os
