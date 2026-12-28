@@ -1,0 +1,104 @@
+{
+ "day": "2026-12-28",
+ "strategy": "blend",
+ "model": "blend_ensemble5_night_2026Q4.txt_jump2026Q4",
+ "ml_top": {
+  "SECZ": 0.98452,
+  "KARD": 0.96023,
+  "EROC": 0.95663,
+  "SNDX": 0.93902,
+  "DFTX": 0.93875,
+  "SVV": 0.93061,
+  "ETSY": 0.92808,
+  "DCO": 0.91446,
+  "DSGN": 0.90966,
+  "FLO": 0.90152
+ },
+ "uncapped_top": {
+  "SECZ": 0.98452,
+  "KARD": 0.96023,
+  "EROC": 0.95663,
+  "SNDX": 0.93902,
+  "DFTX": 0.93875,
+  "SVV": 0.93061,
+  "ETSY": 0.92808,
+  "DCO": 0.91446,
+  "DSGN": 0.90966,
+  "FLO": 0.90152
+ },
+ "equity": 5869.5,
+ "orders": [
+  {
+   "symbol": "SECZ",
+   "qty": 102,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "KARD",
+   "qty": 45,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "EROC",
+   "qty": 70,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "SNDX",
+   "qty": 75,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "DFTX",
+   "qty": 17,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "SVV",
+   "qty": 59,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "ETSY",
+   "qty": 8,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "DCO",
+   "qty": 3,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "DSGN",
+   "qty": 70,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "FLO",
+   "qty": 115,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  }
+ ],
+ "submitted": true,
+ "notional": 5697.28
+}
