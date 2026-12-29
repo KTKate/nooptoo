@@ -1,0 +1,166 @@
+== paper job exit 2026-12-29 08:49:38 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-29",
+ "orders": [
+  {
+   "symbol": "DCO",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "DFTX",
+   "qty": 17,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "DSGN",
+   "qty": 70,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "EROC",
+   "qty": 70,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ETSY",
+   "qty": 8,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "FLO",
+   "qty": 115,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "KARD",
+   "qty": 45,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SECZ",
+   "qty": 102,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SNDX",
+   "qty": 75,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SVV",
+   "qty": 59,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+DCO 200 {"id":"f42581cc-0681-4bfd-b666-e0cbba395c14","client_order_id":"d7325c85-e832-4f8a-9d81-1ee1ab35b54e","created_at":"2026-12-29T13:49:43.040728572Z","updated_at":"2026-12-29T13:49:43.04112705Z","submit
+DFTX 200 {"id":"a603ed82-874b-421b-a10b-eb4d009e4670","client_order_id":"84ef1acc-db71-440e-9fcf-c6b2eada5257","created_at":"2026-12-29T13:49:43.371178147Z","updated_at":"2026-12-29T13:49:43.371648642Z","submi
+DSGN 200 {"id":"b5fa291c-8c74-4a88-96a8-21c36224bf87","client_order_id":"80bee174-bb92-494c-ae58-f8cf0b1ce250","created_at":"2026-12-29T13:49:43.766055012Z","updated_at":"2026-12-29T13:49:43.766494761Z","submi
+EROC 200 {"id":"bb153b86-44a5-49c3-9933-39447c2fd7fa","client_order_id":"75cd8f50-d92f-4671-ae98-9e41e151fce0","created_at":"2026-12-29T13:49:44.071175152Z","updated_at":"2026-12-29T13:49:44.071579719Z","submi
+ETSY 200 {"id":"acb59b80-e65b-48f9-9dd2-41feb0f575a5","client_order_id":"5730ec38-4a79-4ca6-a247-4ed2ddc8caed","created_at":"2026-12-29T13:49:44.421601311Z","updated_at":"2026-12-29T13:49:44.422132378Z","submi
+FLO 200 {"id":"92cd0cc1-58f6-4f24-bf9a-c464907fea9e","client_order_id":"f25a4705-20ba-4320-b4c8-b777647d8a6a","created_at":"2026-12-29T13:49:44.797262092Z","updated_at":"2026-12-29T13:49:44.797722623Z","submi
+KARD 200 {"id":"af82ed46-d2c0-4268-9edb-63bbf5cea9b3","client_order_id":"d9d4244b-4e68-478c-9cf4-4fc68f329c75","created_at":"2026-12-29T13:49:45.116283674Z","updated_at":"2026-12-29T13:49:45.116652187Z","submi
+SECZ 200 {"id":"76129e21-0c1e-4649-b894-0016166cf8e1","client_order_id":"0500eb5e-3571-40b1-ba36-1d23ff54762c","created_at":"2026-12-29T13:49:45.400309583Z","updated_at":"2026-12-29T13:49:45.40070077Z","submit
+SNDX 200 {"id":"fd9d59cc-7ede-4744-9f0f-02199f660f6e","client_order_id":"a359538e-7e1a-4696-8a42-327330dc98d3","created_at":"2026-12-29T13:49:45.773489212Z","updated_at":"2026-12-29T13:49:45.775018567Z","submi
+SVV 200 {"id":"7ae4bf06-a7f8-4692-922d-cb04a314412f","client_order_id":"c9bcc9ca-372b-40fb-909f-ac0eded6fb1d","created_at":"2026-12-29T13:49:46.069240119Z","updated_at":"2026-12-29T13:49:46.069595712Z","submi
+{
+ "day": "2026-12-29",
+ "from_entry": "entry_2026-12-28.json",
+ "equity": 5739.64,
+ "orders": [
+  {
+   "symbol": "KARD",
+   "qty": 11,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "EROC",
+   "qty": 16,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SNDX",
+   "qty": 18,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "DFTX",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SVV",
+   "qty": 14,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "ETSY",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "DSGN",
+   "qty": 17,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "FLO",
+   "qty": 28,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "SECZ": "not easy to borrow",
+  "DCO": "no price or qty 0"
+ },
+ "submitted": true,
+ "at": "2026-12-29 09:33:56.558500-05:00"
+}
+KARD 200 {"id":"116eb86e-f539-4289-9a55-957e42b85f8f","client_order_id":"6f2cacaa-6530-45a7-8aad-d06b49b7641c","created_at":"2026-12-29T14:33:56.937936114Z","updated_at":"2026-12-29T14:33:56.939835113Z","submi
+EROC 200 {"id":"d18749eb-b2be-4774-b083-44b505e3e9b2","client_order_id":"6c07fda0-80aa-4cd1-8965-1fa0a152acac","created_at":"2026-12-29T14:33:57.256447151Z","updated_at":"2026-12-29T14:33:57.258758488Z","submi
+SNDX 200 {"id":"2a5d6982-1865-4046-8de8-7b6c17e18b5d","client_order_id":"22d1ea7e-0859-4fc6-bd36-d9ca092747dc","created_at":"2026-12-29T14:33:57.596718078Z","updated_at":"2026-12-29T14:33:57.59923955Z","submit
+DFTX 200 {"id":"ed623669-bdd1-4dbf-b4aa-6af9679acbe6","client_order_id":"30a308b9-a747-485e-aaba-c8cce11ea319","created_at":"2026-12-29T14:33:57.878363357Z","updated_at":"2026-12-29T14:33:57.888720462Z","submi
+SVV 200 {"id":"fea0e4a9-62e0-4182-a7e4-f9c1e94c8426","client_order_id":"c9ceca1b-a717-49fc-81e5-d8d079fc9cd8","created_at":"2026-12-29T14:33:58.228644419Z","updated_at":"2026-12-29T14:33:58.23027185Z","submit
+ETSY 200 {"id":"94c6a5e8-b5c0-44ba-91c5-8fb422df1fc8","client_order_id":"8d520a4b-939d-4e3f-a1c1-eafe1a2fcc3a","created_at":"2026-12-29T14:33:58.690452552Z","updated_at":"2026-12-29T14:33:58.691907915Z","submi
+DSGN 200 {"id":"e0b308a7-e227-4ba5-b7e8-bf80a68f4de4","client_order_id":"aa56529e-4dc9-4725-9a89-0f3aa36607f0","created_at":"2026-12-29T14:33:58.988366223Z","updated_at":"2026-12-29T14:33:58.990516148Z","submi
+FLO 200 {"id":"e9b24187-6f69-40f3-8e9c-8a10b3daee2c","client_order_id":"d0efe44d-3324-450f-8315-b61cf0555353","created_at":"2026-12-29T14:33:59.376393745Z","updated_at":"2026-12-29T14:33:59.377825142Z","submi
