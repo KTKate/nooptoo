@@ -1,0 +1,39 @@
+{
+ "day": "2026-12-30",
+ "from_entry": "entry_2026-12-29.json",
+ "equity": 5732.63,
+ "orders": [
+  {
+   "symbol": "AXTI",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "COHU",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "HUN",
+   "qty": 17,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "FORM": "not easy to borrow",
+  "NUAI": "not easy to borrow",
+  "ALAB": "no price or qty 0",
+  "TER": "no price or qty 0",
+  "BE": "no price or qty 0",
+  "GNRC": "no price or qty 0",
+  "WDC": "no price or qty 0"
+ },
+ "submitted": true,
+ "at": "2026-12-30 09:34:25.532333-05:00"
+}

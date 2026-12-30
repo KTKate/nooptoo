@@ -1,0 +1,131 @@
+== paper job exit 2026-12-30 08:49:35 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-30",
+ "orders": [
+  {
+   "symbol": "ALAB",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "AXTI",
+   "qty": 17,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "BE",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "COHU",
+   "qty": 14,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "FORM",
+   "qty": 8,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GNRC",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "HUN",
+   "qty": 70,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "NUAI",
+   "qty": 111,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "TER",
+   "qty": 2,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "WDC",
+   "qty": 1,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+ALAB 200 {"id":"5d6b6c85-7fc5-42a3-a3b1-ba2bf7f3a536","client_order_id":"6adf39ab-be20-4342-a8bc-48e0f08e8969","created_at":"2026-12-30T13:49:40.280553483Z","updated_at":"2026-12-30T13:49:40.280974795Z","submi
+AXTI 200 {"id":"9ddca788-e772-42ee-aa5e-28bf22c9aede","client_order_id":"07b60e86-7588-4af1-97cc-c0b452bf693f","created_at":"2026-12-30T13:49:40.743356959Z","updated_at":"2026-12-30T13:49:40.743754735Z","submi
+BE 200 {"id":"7b9dc05c-7dba-4aed-b1d6-150187313369","client_order_id":"c666173b-a468-4ff2-a15d-7b2c55bae29e","created_at":"2026-12-30T13:49:41.073358942Z","updated_at":"2026-12-30T13:49:41.073799854Z","submi
+COHU 200 {"id":"355564f2-296e-49a3-bdf6-612dc359b654","client_order_id":"0754d783-c8b4-42a9-9360-37ea3d4f60bf","created_at":"2026-12-30T13:49:41.417819784Z","updated_at":"2026-12-30T13:49:41.418211292Z","submi
+FORM 200 {"id":"5746cc5c-923d-4e6d-b664-b90541e21ad8","client_order_id":"1ccdea8a-7a79-45b8-b067-a322b37761f3","created_at":"2026-12-30T13:49:41.726320336Z","updated_at":"2026-12-30T13:49:41.726725714Z","submi
+GNRC 200 {"id":"b4d68147-23ff-4a46-9a40-8113bcc18a50","client_order_id":"1471fe29-8c3e-40e2-ad3a-dea64dd2fe58","created_at":"2026-12-30T13:49:42.26609568Z","updated_at":"2026-12-30T13:49:42.266647067Z","submit
+HUN 200 {"id":"d722f9b6-8191-43cb-9c66-0412b495e5e2","client_order_id":"ba772973-59c5-4e6a-a03a-fa4dc8fabf59","created_at":"2026-12-30T13:49:42.591805325Z","updated_at":"2026-12-30T13:49:42.592250993Z","submi
+NUAI 200 {"id":"1fde9a5d-a6c8-4635-9b15-99452e2c7db7","client_order_id":"a20ee519-3236-44af-8f69-cb7b4ae23fe9","created_at":"2026-12-30T13:49:42.910855651Z","updated_at":"2026-12-30T13:49:42.911281209Z","submi
+TER 200 {"id":"92cfe8e6-729e-4760-ab21-b9730155222e","client_order_id":"09e8f155-3261-44fe-96d9-a5893812d246","created_at":"2026-12-30T13:49:43.202816252Z","updated_at":"2026-12-30T13:49:43.203318055Z","submi
+WDC 200 {"id":"225b84df-ba86-48f9-8645-31cf673eae1b","client_order_id":"dc469015-a878-4cf9-8b2a-9c78c5b59c32","created_at":"2026-12-30T13:49:43.595337104Z","updated_at":"2026-12-30T13:49:43.595730134Z","submi
+{
+ "day": "2026-12-30",
+ "from_entry": "entry_2026-12-29.json",
+ "equity": 5732.63,
+ "orders": [
+  {
+   "symbol": "AXTI",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "COHU",
+   "qty": 3,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "HUN",
+   "qty": 17,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {
+  "FORM": "not easy to borrow",
+  "NUAI": "not easy to borrow",
+  "ALAB": "no price or qty 0",
+  "TER": "no price or qty 0",
+  "BE": "no price or qty 0",
+  "GNRC": "no price or qty 0",
+  "WDC": "no price or qty 0"
+ },
+ "submitted": true,
+ "at": "2026-12-30 09:34:25.532333-05:00"
+}
+AXTI 200 {"id":"617d3d28-5350-44c9-9831-c52e40da5be3","client_order_id":"22dfe06c-2bfd-46e6-930f-68a05083106b","created_at":"2026-12-30T14:34:25.876462676Z","updated_at":"2026-12-30T14:34:25.877482125Z","submi
+COHU 200 {"id":"7ef5131f-c902-4b06-9855-87266a86828e","client_order_id":"9a89d33f-3724-45ed-a3ab-d1de7c7cf6ee","created_at":"2026-12-30T14:34:26.265865471Z","updated_at":"2026-12-30T14:34:26.267200593Z","submi
+HUN 200 {"id":"b0927dba-1948-4fbc-af38-cc6ae3c75f5d","client_order_id":"1bc4c2b3-1c3f-4037-b4d5-2f6a6e5c70d9","created_at":"2026-12-30T14:34:26.639997099Z","updated_at":"2026-12-30T14:34:26.641926773Z","submi
