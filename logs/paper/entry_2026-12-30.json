@@ -1,0 +1,104 @@
+{
+ "day": "2026-12-30",
+ "strategy": "blend",
+ "model": "blend_ensemble5_night_2026Q4.txt_jump2026Q4",
+ "ml_top": {
+  "IAG": 0.9678,
+  "HUN": 0.96214,
+  "SA": 0.95177,
+  "HBM": 0.93735,
+  "NEXA": 0.93667,
+  "DNA": 0.93533,
+  "KEP": 0.93358,
+  "GOOS": 0.93277,
+  "YETI": 0.92724,
+  "LZB": 0.92482
+ },
+ "uncapped_top": {
+  "IAG": 0.9678,
+  "HUN": 0.96214,
+  "SA": 0.95177,
+  "HBM": 0.93735,
+  "NEXA": 0.93667,
+  "DNA": 0.93533,
+  "KEP": 0.93358,
+  "GOOS": 0.93277,
+  "YETI": 0.92724,
+  "LZB": 0.92482
+ },
+ "equity": 5746.27,
+ "orders": [
+  {
+   "symbol": "IAG",
+   "qty": 35,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "HUN",
+   "qty": 75,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "SA",
+   "qty": 26,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "HBM",
+   "qty": 31,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "NEXA",
+   "qty": 58,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "DNA",
+   "qty": 86,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "KEP",
+   "qty": 57,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "GOOS",
+   "qty": 87,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "YETI",
+   "qty": 18,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "LZB",
+   "qty": 26,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  }
+ ],
+ "submitted": true,
+ "notional": 5681.35
+}
