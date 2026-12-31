@@ -1,0 +1,130 @@
+{
+ "day": "2026-12-31",
+ "recorded_at": "2026-12-31 15:56:10.403849-05:00",
+ "news_window": [
+  "2026-12-30 20:45:00+00:00",
+  "2026-12-31 20:45:00+00:00"
+ ],
+ "n_news_symbols": 626,
+ "smallcap_nonews": {
+  "SWRD": {
+   "loss": 0.2365,
+   "px": 1.84
+  },
+  "CSAI": {
+   "loss": 0.1726,
+   "px": 1.87
+  },
+  "NCT": {
+   "loss": 0.1464,
+   "px": 8.220000267028809
+  },
+  "EAF": {
+   "loss": 0.1175,
+   "px": 8.71
+  },
+  "SPRY": {
+   "loss": 0.1116,
+   "px": 3.225
+  },
+  "NWCL": {
+   "loss": 0.1114,
+   "px": 3.83
+  },
+  "TOYO": {
+   "loss": 0.0989,
+   "px": 3.37
+  },
+  "FTH": {
+   "loss": 0.0954,
+   "px": 5.925
+  },
+  "MOVE": {
+   "loss": 0.0942,
+   "px": 2.885
+  },
+  "HWBK": {
+   "loss": 0.0934,
+   "px": 34.695
+  }
+ },
+ "adr_loser": {
+  "KC": {
+   "loss": 0.0276,
+   "px": 6.69
+  },
+  "CMPS": {
+   "loss": 0.0229,
+   "px": 10.865
+  },
+  "BSBR": {
+   "loss": 0.0218,
+   "px": 4.715
+  },
+  "GFI": {
+   "loss": 0.0216,
+   "px": 35.71
+  },
+  "EMBJ": {
+   "loss": 0.0216,
+   "px": 19.46
+  }
+ },
+ "spy_meanrev": {
+  "SPY": {
+   "action": "hold",
+   "px": 722.62,
+   "down3": true,
+   "above5": false
+  },
+  "QQQ": {
+   "action": "hold",
+   "px": 662.2,
+   "down3": true,
+   "above5": false
+  }
+ },
+ "day_short": {
+  "IMMR": {
+   "etb": true,
+   "shortable": true
+  },
+  "CGAU": {
+   "etb": true,
+   "shortable": true
+  },
+  "AAUC": {
+   "etb": true,
+   "shortable": true
+  },
+  "FSM": {
+   "etb": true,
+   "shortable": true
+  },
+  "VCTR": {
+   "etb": true,
+   "shortable": true
+  },
+  "LXU": {
+   "etb": true,
+   "shortable": true
+  },
+  "MGTX": {
+   "etb": true,
+   "shortable": true
+  },
+  "DCO": {
+   "etb": true,
+   "shortable": true
+  },
+  "SCCO": {
+   "etb": true,
+   "shortable": true
+  }
+ },
+ "universe": {
+  "smallcap": 735,
+  "smallcap_priced": 730,
+  "adr": 166
+ }
+}

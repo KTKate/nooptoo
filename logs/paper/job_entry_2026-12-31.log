@@ -1,0 +1,1322 @@
+== paper job entry 2026-12-31 15:05:54 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+Fetching 270 files:   0%|          | 0/270 [00:00<?, ?it/s]Fetching 270 files:  16%|█▋        | 44/270 [00:00<00:00, 437.04it/s]Fetching 270 files:  35%|███▌      | 95/270 [00:00<00:00, 476.95it/s]Fetching 270 files:  55%|█████▍    | 148/270 [00:00<00:00, 500.59it/s]Fetching 270 files:  74%|███████▎  | 199/270 [00:00<00:00, 492.87it/s]Fetching 270 files:  92%|█████████▏| 249/270 [00:00<00:00, 314.54it/s]Fetching 270 files: 100%|██████████| 270/270 [00:00<00:00, 380.62it/s]
+pulled Incarnadin/nooptoo-market-data into /home/user/nooptoo/data/local
+daily: last 2026-12-29, fetching from 2026-12-15 for 5549 tickers; 0 new tickers
+Crumb fetch rate-limited (HTTP 429), continuing without crumb
+$ACA: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$ACHV: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$AES: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$ACVA: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$ADIL: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+5 Failed downloads:
+['ACA', 'ACHV', 'AES', 'ACVA', 'ADIL']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  0
+$ALDF: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$AIXC: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$ALIS: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+3 Failed downloads:
+['ALDF', 'AIXC', 'ALIS']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  150
+$ARI: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$ATKR: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+2 Failed downloads:
+['ARI', 'ATKR']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  300
+  450
+$BIPC: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$BNT: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$BKH: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$BLFS: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+4 Failed downloads:
+['BIPC', 'BNT', 'BKH', 'BLFS']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  600
+$BWMN: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$BZH: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$BOW: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+3 Failed downloads:
+['BWMN', 'BZH', 'BOW']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  750
+$CCO: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$CBZ: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$CCXI: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+3 Failed downloads:
+['CCO', 'CBZ', 'CCXI']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  900
+$CLGN: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$COLA: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+2 Failed downloads:
+['CLGN', 'COLA']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  1050
+$CRMT: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+1 Failed download:
+['CRMT']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  1200
+$DBRG: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+1 Failed download:
+['DBRG']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  1350
+$DYNC: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$DSGR: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$DV: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+3 Failed downloads:
+['DYNC', 'DSGR', 'DV']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  1500
+$EZRA: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+1 Failed download:
+['EZRA']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  1650
+$FGNX: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+1 Failed download:
+['FGNX']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  1800
+$FSEA: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$GBTG: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+2 Failed downloads:
+['FSEA', 'GBTG']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  1950
+  2100
+$HKIT: possibly delisted; no timezone found
+
+1 Failed download:
+['HKIT']: possibly delisted; no timezone found
+  2250
+$IHD: possibly delisted; no timezone found
+$IAE: possibly delisted; no timezone found
+$IBO: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$INDV: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$HZO: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+5 Failed downloads:
+['IHD', 'IAE']: possibly delisted; no timezone found
+['IBO', 'INDV', 'HZO']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  2400
+$JACS: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$IPEX: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$IPXG: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$INM: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$ITGR: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$IPFX: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$JATT: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+7 Failed downloads:
+['JACS', 'IPEX', 'IPXG', 'INM', 'ITGR', 'IPFX', 'JATT']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  2550
+$KPTI: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$KAZR: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$KNRX: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$KVUE: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$KTF: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$LAB: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+6 Failed downloads:
+['KPTI', 'KAZR', 'KNRX', 'KVUE', 'KTF', 'LAB']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  2700
+$LNAI: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$LRHC: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+2 Failed downloads:
+['LNAI', 'LRHC']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  2850
+$LXFR: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$MAMK: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$LXP: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+3 Failed downloads:
+['LXFR', 'MAMK', 'LXP']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  3000
+$MGPI: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$MLEC: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$MIMI: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+3 Failed downloads:
+['MGPI', 'MLEC', 'MIMI']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  3150
+$NATH: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+1 Failed download:
+['NATH']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  3300
+$NSTS: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$NVNI: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$NWE: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+3 Failed downloads:
+['NSTS', 'NVNI', 'NWE']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  3450
+$OGN: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$OMEX: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$NXTC: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+3 Failed downloads:
+['OGN', 'OMEX', 'NXTC']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  3600
+$PCRX: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$PBK: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$PASG: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$PERF: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+4 Failed downloads:
+['PCRX', 'PBK', 'PASG', 'PERF']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  3750
+$PSKY: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+1 Failed download:
+['PSKY']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  3900
+$QRVO: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$RAMP: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$PTLE: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$PSNL: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+4 Failed downloads:
+['QRVO', 'RAMP', 'PTLE', 'PSNL']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  4050
+$RPID: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$ROKU: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+2 Failed downloads:
+['RPID', 'ROKU']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  4200
+$SBXD: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+1 Failed download:
+['SBXD']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  4350
+$SLP: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+1 Failed download:
+['SLP']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  4500
+$SVA: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$SSTI: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$SPKL: possibly delisted; no timezone found
+
+3 Failed downloads:
+['SVA', 'SSTI']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+['SPKL']: possibly delisted; no timezone found
+  4650
+$TECH: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$TCBI: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+2 Failed downloads:
+['TECH', 'TCBI']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  4800
+  4950
+$UUU: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$VRME: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$VACI: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$VAL: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$UTZ: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+5 Failed downloads:
+['UUU', 'VRME', 'VACI', 'VAL', 'UTZ']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+  5100
+$WBD: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$WEAV: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$WALD: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$VSME: possibly delisted; no timezone found
+$WPRT: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+$VTAK: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+
+6 Failed downloads:
+['WBD', 'WEAV', 'WALD', 'WPRT', 'VTAK']: possibly delisted; no price data found  (1d 2026-12-15 -> 2026-12-31)
+['VSME']: possibly delisted; no timezone found
+  5250
+  5400
+tickers with changed history (splits): ['OMH', 'ONCY', 'RENX', 'SLBT', 'VRAX']
+daily updated to 2026-12-30
+err 2026-12-21 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-23 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-24 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-22 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-21 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-23 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-24 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-22 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-21 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-23 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-24 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-22 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-21 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-23 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-24 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-22 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-25 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-29 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-28 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-30 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-25 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err err 2026-12-30 2026-12-28 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+
+err 2026-12-29 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-25 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-29 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-28 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-30 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-25 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-30 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-28 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-29 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-01 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-31 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-04 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-05 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-01 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-31 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+errerr 2027-01-04 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+ 2027-01-05 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-01 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2026-12-31 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-05 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-04 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-01 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+errerr 2027-01-05 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30) 2026-12-31 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+
+err 2027-01-04 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+errerr 2027-01-08 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+ 2027-01-06 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-07 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-11 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-06 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-08 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-07 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-11 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+errerr 2027-01-06 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+ 2027-01-07 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-08 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-11 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-08 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-07 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-06 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-11 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-12 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-13 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-14 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-15 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-12 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-13 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-14 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-15 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-12 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-13 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-14 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-15 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-13 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-12 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-14 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-15 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-19 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-18 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-20 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-21 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-19 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-18 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-20 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-21 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-19 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-18 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-20 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-21 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-19 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-18 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-20 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-21 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-22 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-25 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-26 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-27 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-22 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-25 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-26 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-27 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-22 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-25 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-26 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-27 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-22 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-25 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-26 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-27 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-28 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-29 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-28 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-29 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-28 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-29 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-29 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+err 2027-01-28 HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=30)
+earnings: fetched 30 days, 0 rows
+      date  equity     pnl
+2026-12-24 5881.38  -20.05
+2026-12-24 5873.71   -7.67
+2026-12-29 5857.15  -16.56
+2026-12-30 5748.09 -109.06
+2026-12-31 5736.56  -11.53
+       day symbol  qty    close  next_open     ret   cost      pnl                                       model
+2026-09-29   ECAT   71  13.9700      14.00  0.0021 0.0009   1.2216                  ensemble5_night_2026Q3.txt
+2026-09-29    ASC   54  18.4400      18.69  0.0136 0.0009  12.5887                  ensemble5_night_2026Q3.txt
+2026-09-29   STNG   12  83.5700      85.72  0.0257 0.0009  24.9225                  ensemble5_night_2026Q3.txt
+2026-09-29    NAT  126   7.9800       8.09  0.0138 0.0009  12.9698                  ensemble5_night_2026Q3.txt
+2026-09-29    HYT  128   7.8100       7.84  0.0038 0.0009   2.9522                  ensemble5_night_2026Q3.txt
+2026-09-29   HESM   26  37.6300      37.91  0.0074 0.0008   6.4736                  ensemble5_night_2026Q3.txt
+2026-09-29     TK   70  14.1100      14.25  0.0099 0.0009   8.8645                  ensemble5_night_2026Q3.txt
+2026-09-29    IDT   13  75.5600      75.18 -0.0050 0.0010  -5.9037                  ensemble5_night_2026Q3.txt
+2026-09-29    ADX   38  25.7100      25.75  0.0016 0.0009   0.6101                  ensemble5_night_2026Q3.txt
+2026-09-29    AES   67  14.8600      14.87  0.0007 0.0008  -0.1537                  ensemble5_night_2026Q3.txt
+2026-10-01   NKTR   21  46.9900      47.11  0.0026 0.0009   1.6355 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-01     SA   36  27.2500      27.82  0.0209 0.0010  19.5382 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-01   UMAC   46  21.7800      22.23  0.0207 0.0009  19.8195 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-01   SCTX   58  17.1750      17.50  0.0189 0.0012  17.6623 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-01    EQX   92  10.8200      11.06  0.0222 0.0009  21.2315 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-01   FRVO   70  14.4600      14.53  0.0048 0.0008   4.0514 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-01   TDAY  143   7.0600       7.17  0.0156 0.0009  14.8197 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-01   OCUL  136   7.2900       7.40  0.0151 0.0009  14.0705 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-01    ELE   54  18.3700      18.81  0.0240 0.0010  22.7496 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-01    JBL    3 299.7900     303.70  0.0130 0.0009  10.9168 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-02   FIGR   35  28.5300      28.45 -0.0028 0.0008  -3.6380 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-02    GEN   45  21.9900      21.99  0.0000 0.0008  -0.8065 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-02   QMCO   29  34.5000      34.50  0.0000 0.0010  -0.9547 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-02   ELMT   45  22.1300      22.13  0.0000 0.0011  -1.1451 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-02    BXC   13  73.6400      72.62 -0.0139 0.0012 -14.4219 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-02   WOLF   28  35.2800      34.04 -0.0351 0.0009 -35.6262 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-02   KLRA   97  10.3900      10.48  0.0087 0.0009   7.7806 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-02   PPTA   49  20.3800      20.38  0.0000 0.0009  -0.9228 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-02   CCXI   83  11.9900      12.08  0.0075 0.0009   6.6027 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-02     NG  153   6.5500       6.59  0.0061 0.0009   5.2054 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-05   ALVO  162   6.1100       6.07 -0.0065 0.0010  -7.4398 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-05   BRUN   68  14.3300      15.53  0.0837 0.0009  80.6914 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-05   BETA   48  20.7000      20.87  0.0082 0.0009   7.2937 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-05    DFH  101   9.8900      10.00  0.0111 0.0009  10.1814 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-05   ACMR   13  76.1700      77.04  0.0114 0.0009  10.3716 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-05    RDW   96  10.4300      10.55  0.0115 0.0009  10.6630 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-05   FRVO   73  13.4600      13.60  0.0104 0.0008   9.3989 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-05   DKNG   50  19.6000      19.55 -0.0026 0.0008  -3.2948 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-05   AADX   85  11.5100      11.55  0.0035 0.0009   2.5310 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-05   SPHR    8 110.8000     110.31 -0.0044 0.0009  -4.7291 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-06   APMD   53  18.6500      18.66  0.0005 0.0011  -0.5293 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-06   MRVL    3 287.0100     280.91 -0.0213 0.0008 -18.9832 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-06    STX    1 805.6300     784.49 -0.0262 0.0008 -21.8110 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-06    HUT   10  92.2200      89.20 -0.0327 0.0008 -30.9835 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-06    WDC    2 411.0400     401.08 -0.0242 0.0008 -20.5881 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-06   SYRE   12  80.1100      78.91 -0.0150 0.0009 -15.2383 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-06   EROC   73  13.7100      13.27 -0.0321 0.0009 -33.0298 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-06   BRUN   65  15.1700      14.70 -0.0310 0.0009 -31.4737 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-06   AMKR   18  53.3900      51.90 -0.0279 0.0008 -27.6346 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-06   CAMT    6 154.5500     150.29 -0.0276 0.0011 -26.5452 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-07   SITM    1 665.1600     652.66 -0.0188 0.0010 -13.1828 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-07    MXL    9 107.3600     103.18 -0.0389 0.0009 -38.4907 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-07    CYD   34  28.1800      28.50  0.0114 0.0012   9.7339 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-07   TSEM    3 248.2500     240.91 -0.0296 0.0009 -22.6876 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-07   BRUN   70  13.7500      13.99  0.0175 0.0009  15.9065 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-07   ABSI  107   9.2200       9.04 -0.0195 0.0009 -20.1297 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-07   ACMR   13  72.7700      70.78 -0.0273 0.0009 -26.7503 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-07   COHR    2 334.5600     319.99 -0.0435 0.0008 -29.6976 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-07   TTMI    7 128.2000     126.23 -0.0154 0.0009 -14.5784 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-07    MEI   65  15.1100      14.79 -0.0212 0.0011 -21.8318 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-08   AAOI    9 105.9000     112.51  0.0624 0.0008  58.7031 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-08    MXL   10  93.7000      96.59  0.0308 0.0009  28.0708 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-08   BRUN   79  12.1000      12.43  0.0273 0.0009  25.1890 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-08    OBX   79  12.2400      12.25  0.0008 0.0011  -0.2337 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-08   AXTI   13  71.6600      73.67  0.0280 0.0008  25.3528 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-08   COHR    3 302.3500     318.50  0.0534 0.0008  47.6978 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-08   SHAZ   24  39.0500      38.35 -0.0179 0.0009 -17.6643 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-08   TTMI    8 117.5000     122.11  0.0392 0.0009  36.0591 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-08    WDC    2 393.3100     397.35  0.0103 0.0008   7.4408 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-08   CECO   14  65.5500      66.89  0.0204 0.0010  17.8767 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-09   CDNL   49  21.1200      21.12  0.0000 0.0010  -1.0162 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-09   AXTI   14  68.4600      66.34 -0.0310 0.0008 -30.4804 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-09   BRUN   76  13.1800      12.83 -0.0266 0.0009 -27.5264 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-09   CIEN    2 449.7700     443.00 -0.0151 0.0009 -14.3281 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-09    TXG   12  80.6500      79.18 -0.0182 0.0009 -18.4834 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-09    HUT   11  84.2700      84.00 -0.0032 0.0008  -3.7478 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-09   AAOI    9 109.6400     106.03 -0.0329 0.0008 -33.3130 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-09     BE    3 280.5000     275.99 -0.0161 0.0008 -14.2081 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-09   HELE   37  26.5100      25.93 -0.0219 0.0010 -22.4339 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-09   SATL  194   5.1500       5.07 -0.0155 0.0010 -16.4733 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-12   ARQQ   57  16.6550      16.47 -0.0111 0.0012 -11.7213 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-12   CHPT  134   7.2200       7.19 -0.0042 0.0010  -4.9440 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-12    WDC    2 386.9400     359.67 -0.0705 0.0008 -55.1677 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-12   SECZ   81  11.8600      11.12 -0.0624 0.0009 -60.8058 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-12   AXTI   15  61.9800      60.74 -0.0200 0.0008 -19.3693 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-12   AEVA   78  12.2100      11.85 -0.0295 0.0009 -28.9339 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-12   TNXP  144   6.6400       6.61 -0.0045 0.0009  -5.2239 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-12    MOD    5 172.5000     166.58 -0.0343 0.0009 -30.3752 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-12   CTNM  110   8.5650       8.57  0.0006 0.0010  -0.3695 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-12   FSLY   36  26.4300      26.19 -0.0091 0.0009  -9.4558 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-13    MXL   10  88.6400      84.44 -0.0474 0.0009 -42.7781 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-13   AAOI    9  97.7800      95.00 -0.0284 0.0008 -25.7484 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-13   SITM    1 579.6600     560.90 -0.0324 0.0010 -19.3417 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-13   COHR    3 289.9800     281.13 -0.0305 0.0008 -27.2680 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-13     BE    3 263.4500     256.06 -0.0281 0.0008 -22.8063 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-13   CIEN    2 400.4000     393.88 -0.0163 0.0009 -13.7373 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-13   TTMI    8 116.1000     113.41 -0.0232 0.0009 -22.3342 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-13   ONTO    3 263.5500     256.11 -0.0282 0.0009 -23.0506 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-13    HPE   13  68.8100      65.06 -0.0545 0.0008 -49.4579 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-13    CUE   46  19.5700      20.01  0.0225 0.0013  19.0472 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-14   AAOI   10  86.2200      80.94 -0.0612 0.0008 -53.5065 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-14   LITE    1 896.3300     845.00 -0.0573 0.0008 -52.0702 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-14   ASTS   21  42.1400      41.13 -0.0240 0.0008 -21.9225 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-14   TSEM    4 209.1600     202.62 -0.0313 0.0009 -26.8936 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-14   AXTI   14  61.5900      57.62 -0.0645 0.0008 -56.2931 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-14   PURR   94   9.4700       9.00 -0.0496 0.0009 -44.9505 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-14    HPE   14  63.1100      59.82 -0.0521 0.0008 -46.7585 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-14   TTMI    8 103.3100      97.58 -0.0555 0.0009 -46.5583 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-14   CIEN    2 359.6000     344.08 -0.0432 0.0009 -31.6607 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-14   COHR    3 263.3200     249.13 -0.0539 0.0008 -43.2184 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-15   CIEN    2 356.5200     350.95 -0.0156 0.0009 -11.7604 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-15   MRVL    3 241.2400     234.97 -0.0260 0.0008 -19.3811 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-15   FORM    7 113.3400     110.72 -0.0231 0.0009 -19.0544 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-15    HPE   14  58.6300      57.72 -0.0155 0.0008 -13.3895 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-15   DELL    1 473.3900     473.38 -0.0000 0.0008  -0.3944 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-15   COHR    3 250.6000     246.01 -0.0183 0.0008 -14.3895 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-15   VICR    3 219.9200     215.00 -0.0224 0.0010 -15.3897 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-15   MTSI    3 271.3900     265.08 -0.0233 0.0009 -19.6575 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-15   ONTO    3 231.9500     229.84 -0.0091 0.0009  -6.9768 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-16   AXTI   16  51.4700      55.50  0.0783 0.0008  63.8035 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-16   PENG   14  57.1000      60.50  0.0595 0.0009  46.8795 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-16   LITE    1 824.1300     869.54  0.0551 0.0008  44.7297 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-16   SMTC    6 136.7300     144.62  0.0577 0.0008  46.6470 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-16   VICR    4 191.5000     201.01  0.0497 0.0010  37.3113 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-16   AEHR   13  60.6000      64.92  0.0713 0.0009  55.4831 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-16   DELL    1 451.7100     467.44  0.0348 0.0008  15.3630 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-16   NBIS    5 165.4700     175.99  0.0636 0.0008  51.9423 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-16     BE    3 221.3100     232.00  0.0483 0.0008  31.5381 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-16    HUT   12  67.7500      70.06  0.0341 0.0008  27.0457 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-19   SVRN   32  26.5000      27.01  0.0192 0.0016  14.9932 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-19     NN   89   9.5700       9.45 -0.0125 0.0009 -11.4163 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-19   HOOD    8  96.5200      95.08 -0.0149 0.0008 -12.1275 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-19    DJT  133   6.4300       6.31 -0.0187 0.0009 -16.7429 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-19   FRVO   94   9.1000       8.96 -0.0154 0.0009 -13.9041 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-19   HNRG   74  11.6600      11.66  0.0000 0.0010  -0.8561 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-19   ARCT   82  10.4200      10.42  0.0000 0.0010  -0.8832 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-19    HPP   92   9.0200       9.00 -0.0022 0.0009  -2.6283 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-19   PUMP  110   7.8000       7.77 -0.0038 0.0009  -4.0621 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-19    BSP   18  45.6500      45.55 -0.0022 0.0010  -2.5859 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-20   PENG   14  56.3200      57.76  0.0256 0.0009  19.4720 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-20   COHR    3 231.9700     240.17  0.0353 0.0008  24.0276 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-20   SMTC    6 136.2000     139.44  0.0238 0.0009  18.7447 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-20   AAOI   10  76.7400      80.92  0.0545 0.0008  41.1738 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-20     BE    3 222.6500     235.00  0.0555 0.0008  36.5137 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-20   AEHR   13  61.9900      65.14  0.0508 0.0009  40.2508 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-20   LITE    1 822.5100     865.10  0.0518 0.0008  41.9065 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-20   DELL    1 462.0100     496.69  0.0751 0.0008  34.3035 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-20   TTMI    8  95.5100      99.64  0.0432 0.0009  32.3738 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-20    HPE   14  56.0700      59.00  0.0523 0.0008  40.3962 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-21   TSEM    4 189.5500     180.00 -0.0504 0.0009 -38.8621 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-21   VICR    4 213.4200     200.61 -0.0600 0.0009 -52.0450 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-21   FRVO   96   9.0100       8.80 -0.0233 0.0009 -20.9134 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-21   PENG   14  58.3800      55.08 -0.0565 0.0009 -46.9140 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-21   SPCX    5 159.3100     153.65 -0.0355 0.0008 -28.9167 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-21   ONTO    3 222.1400     205.38 -0.0754 0.0009 -50.8883 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-21   SMCI   24  35.5700      34.50 -0.0301 0.0008 -26.3528 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-21   RAPP   34  25.0600      26.17  0.0443 0.0010  36.8742 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-21   BRUN  103   8.4000       8.14 -0.0310 0.0009 -27.5475 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-22   TSEM    5 167.7100     164.74 -0.0177 0.0009 -15.5763 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-22   AEHR   15  55.6500      55.06 -0.0106 0.0009  -9.5716 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-22   FORM    8  95.0300      94.25 -0.0082 0.0009  -6.9178 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-22   CSQR   59  14.9000      14.50 -0.0268 0.0009 -24.3796 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-22    VPG   16  52.6900      52.24 -0.0085 0.0010  -8.0646 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-22   CECO   18  51.5100      51.24 -0.0052 0.0009  -5.7177 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-22   WULF   75  11.3200      11.29 -0.0027 0.0008  -2.9702 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-22   BLZE   99   8.6100       8.57 -0.0046 0.0009  -4.7681 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-22   MTSI    3 229.7300     228.57 -0.0050 0.0009  -4.0915 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-22    FCX   13  64.5900      64.57 -0.0003 0.0008  -0.9234 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-23   SCTX   54  15.4050      15.30 -0.0068 0.0012  -6.6282 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-23   BRUN  116   7.2250       7.13 -0.0131 0.0009 -11.7730 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-23   CIFR  105   7.9400       7.71 -0.0290 0.0009 -24.8886 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-23   FWDI  123   6.8000       6.69 -0.0162 0.0009 -14.2887 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-23   CORT    9  85.8600      85.86  0.0000 0.0009  -0.6983 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-23   PENG   15  53.4100      53.44  0.0006 0.0009  -0.2495 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-23   TSEM    5 167.5600     170.99  0.0205 0.0009  16.4212 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-23    FTH   47  17.0800      16.93 -0.0088 0.0011  -7.9367 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-23   COHU   17  47.9600      48.28  0.0067 0.0009   4.6822 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-23   ONTO    4 198.6800     200.29  0.0081 0.0009   5.7177 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-26   CLYM   92   8.8100       8.90  0.0102 0.0009   7.5100 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-26   RAPP   32  25.3300      25.11 -0.0087 0.0011  -7.9357 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-26    STC   19  42.9600      43.88  0.0214 0.0011  16.6060 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-26   RYAM  126   6.4800       6.54  0.0093 0.0009   6.8039 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-26   FIGR   37  21.9100      22.35  0.0201 0.0008  15.6083 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-26   PCVX   13  59.9700      59.92 -0.0008 0.0009  -1.3564 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-26    SVV   91   8.9000       9.08  0.0202 0.0009  15.6534 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-26    TPL    2 333.4600     332.53 -0.0028 0.0010  -2.5199 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-26     AU    9  85.0700      85.13  0.0007 0.0008  -0.1077 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-26   XNCR   27  29.1800      29.74  0.0192 0.0009  14.3996 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-27   TRTX  133   6.3000       6.31  0.0016 0.0009   0.5602 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-27    UHS    4 177.3200     175.00 -0.0131 0.0009  -9.9094 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-27   CSQR   55  15.2800      15.24 -0.0026 0.0009  -2.9581 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-27   AESI   93   9.0800       9.26  0.0198 0.0009  16.0052 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-27    RSI   54  15.4100      15.29 -0.0078 0.0008  -7.1838 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-27   INOD   19  44.7400      44.67 -0.0016 0.0009  -2.1192 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-27   RYAM  127   6.6400       6.69  0.0075 0.0009   5.5658 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-27   EDRY   18  45.5300      45.79  0.0057 0.0015   3.4634 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-27   GRND   64  12.9400      12.92 -0.0015 0.0009  -2.0156 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-27   SMPL   84   9.7500       9.45 -0.0308 0.0009 -25.9071 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-28   RAPP   35  22.5000      22.58  0.0036 0.0011   1.9311 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-28    OSS  130   6.2500       6.07 -0.0288 0.0010 -24.2007 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-28   FFIV    2 365.5300     360.01 -0.0151 0.0009 -11.6936 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-28    NEO   45  17.9900      17.25 -0.0411 0.0009 -34.0224 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-28    DJT  135   5.9700       5.88 -0.0151 0.0009 -12.8975 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-28   INBX   11  73.2900      73.75  0.0063 0.0011   4.1786 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-28   CHKP    5 155.2200     148.24 -0.0450 0.0009 -35.5924 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-28    LXU   78  10.2900      11.00  0.0690 0.0009  54.6289 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-28   STRL    2 388.8700     357.09 -0.0817 0.0010 -64.3063 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-28    ROG    5 140.7900     138.16 -0.0187 0.0011 -13.9069 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-29   MRVL    3 218.3400     205.93 -0.0568 0.0008 -37.7490 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-29     BE    3 222.3000     203.89 -0.0828 0.0008 -55.7679 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-29   DOCN    8  99.9700      92.15 -0.0782 0.0009 -63.2738 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-29   CIEN    2 349.3700     325.15 -0.0693 0.0009 -49.0503 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-29   TSEM    4 187.9200     173.37 -0.0774 0.0009 -58.8585 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-29   FORM    8  97.4600      89.42 -0.0825 0.0009 -65.0349 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-29   ABTC  107   7.5000       7.09 -0.0547 0.0010 -44.6982 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-29   FLEX    8  93.0700      87.85 -0.0561 0.0008 -42.3913 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-29    TER    2 296.2300     277.66 -0.0627 0.0008 -37.6412 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-29   CRWD    3 261.1500     261.00 -0.0006 0.0008  -1.0849 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-30   DELL    1 424.1600     423.01 -0.0027 0.0008  -1.4974 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-30   SMTC    5 127.3800     128.66  0.0100 0.0009   5.8498 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-30   ONTO    3 201.5700     204.98  0.0169 0.0009   9.6803 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-30   MTSI    3 234.3900     236.39  0.0085 0.0009   5.3668 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-30   SGML  109   7.0000       7.16  0.0229 0.0009  16.7511 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-30   SITM    1 447.0600     458.43  0.0254 0.0010  10.9209 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-30    VSH   28  26.7400      27.30  0.0209 0.0009  15.0407 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-30   CIEN    2 320.7800     321.67  0.0028 0.0009   1.2226 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-10-30    WCC    2 343.1100     348.96  0.0170 0.0009  11.0602 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-02   MRVL    4 171.4100     173.07  0.0097 0.0008   6.0964 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-02   LITE    1 684.4000     682.92 -0.0022 0.0008  -2.0463 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-02   CIEN    2 284.2200     293.20  0.0316 0.0009  17.4684 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-02   FSLY   35  20.6000      21.08  0.0233 0.0009  16.1839 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-02    TXG   12  61.6300      63.21  0.0256 0.0009  18.3208 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-02   TSEM    4 155.3200     157.48  0.0139 0.0009   8.0994 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-02   ORCL    6 119.1000     121.86  0.0232 0.0008  15.9961 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-02     NN   76   9.6200       9.55 -0.0073 0.0009  -5.9676 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-02   DDOG    3 216.1000     213.34 -0.0128 0.0009  -8.8333 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-02   AAOI   11  62.5000      64.00  0.0240 0.0008  15.9403 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-03   MRVL    4 171.9700     165.49 -0.0377 0.0008 -26.4659 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-03   ALAB    3 233.6200     217.15 -0.0705 0.0008 -50.0004 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-03   OKTA    4 189.6800     189.71  0.0002 0.0009  -0.5340 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-03   LITE    1 680.1600     640.00 -0.0590 0.0008 -40.7276 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-03   AUGO   11  64.1100      69.18  0.0791 0.0010  55.0867 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-03   DDOG    3 220.5200     196.65 -0.1082 0.0009 -72.1767 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-03   DELL    1 408.3100     387.00 -0.0522 0.0008 -21.6458 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-03   AAOI   11  63.9700      62.00 -0.0308 0.0008 -22.2433 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-03   SGML  134   5.5350       5.65  0.0208 0.0009  14.7123 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-03     DT   15  47.0300      46.72 -0.0066 0.0008  -5.2150 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-04   DELL    1 371.4100     350.36 -0.0567 0.0008 -21.3548 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-04   CIEN    2 271.0000     256.60 -0.0531 0.0009 -29.2663 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-04    MXL   12  56.8500      52.55 -0.0756 0.0009 -52.1917 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-04   SMTC    6 110.9600     104.30 -0.0600 0.0009 -40.5376 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-04   MRVL    4 159.8000     151.38 -0.0527 0.0008 -34.1866 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-04    HUT   14  48.9400      47.65 -0.0264 0.0008 -18.6396 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-04   NBIS    5 141.5200     134.43 -0.0501 0.0008 -36.0145 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-04   IESC    4 169.0700     162.00 -0.0418 0.0010 -28.9258 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-04   COHR    3 195.1800     181.63 -0.0694 0.0008 -41.1321 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-04   BRUN  109   6.6450       6.35 -0.0444 0.0009 -32.8145 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-05   AXTI   18  36.7200      40.01  0.0896 0.0008  58.6786                  ensemble5_night_2026Q4.txt
+2026-11-05   LITE    1 509.7000     550.01  0.0791 0.0008  39.8899                  ensemble5_night_2026Q4.txt
+2026-11-05    FPS   38  18.2100      19.57  0.0747 0.0008  51.1042                  ensemble5_night_2026Q4.txt
+2026-11-05    APA   15  43.4800      43.32 -0.0037 0.0008  -2.9350                  ensemble5_night_2026Q4.txt
+2026-11-05   AAOI   14  46.8900      48.93  0.0435 0.0008  28.0298                  ensemble5_night_2026Q4.txt
+2026-11-05   DELL    2 316.6600     344.51  0.0879 0.0008  55.1824                  ensemble5_night_2026Q4.txt
+2026-11-05    MXL   15  44.3100      49.29  0.1124 0.0009  74.1311                  ensemble5_night_2026Q4.txt
+2026-11-05   CDNL   54  12.5850      13.17  0.0465 0.0010  30.9168                  ensemble5_night_2026Q4.txt
+2026-11-05   ONTO    4 155.9900     174.95  0.1215 0.0009  75.2718                  ensemble5_night_2026Q4.txt
+2026-11-05    MEI   66  10.1600      10.56  0.0394 0.0010  25.7216                  ensemble5_night_2026Q4.txt
+2026-11-06   LCLN   27  25.9600      26.61  0.0250 0.0011  16.8077 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-06    CHT   14  49.8500      48.95 -0.0181 0.0010 -13.2888 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-06    NUV   84   8.4700       8.54  0.0083 0.0009   5.2553 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-06   STAG   19  36.6000      37.04  0.0120 0.0008   7.7756 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-06   TXNM   12  58.2200      58.20 -0.0003 0.0008  -0.8108 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-06    AES   47  14.8700      14.90  0.0020 0.0008   0.8318 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-06   BPRE   58  12.2200      12.39  0.0139 0.0009   9.2427 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-06    FRT    6 112.5800     113.45  0.0077 0.0009   4.6405 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-06   TRLV   62  11.5600      11.57  0.0009 0.0009  -0.0477 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-06    AWR    7  89.9800      89.77 -0.0023 0.0010  -2.0874 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-09   PURR   79   8.9100       8.55 -0.0404 0.0009 -29.0540 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-09   BMNR   37  18.6100      17.92 -0.0371 0.0008 -26.0903 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-09    SLS   82   8.5800       8.32 -0.0303 0.0009 -21.9367 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-09    HPE   14  47.5400      47.00 -0.0114 0.0008  -8.0936 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-09   FSLY   44  15.9800      15.73 -0.0156 0.0009 -11.6019 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-09   MSTR    5 125.5900     122.12 -0.0276 0.0008 -17.8521 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-09   DELL    2 346.3100     336.12 -0.0294 0.0008 -20.9516 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-09   AAOI   13  52.1000      49.25 -0.0547 0.0008 -37.6028 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-09   BAND   17  41.8600      41.10 -0.0182 0.0011 -13.6678 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-09   FTNT    5 122.4700     122.07 -0.0033 0.0008  -2.5142 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-10   DELL    2 334.3800     360.00  0.0766 0.0008  50.6878 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-10   AAOI   14  48.3200      51.69  0.0697 0.0008  46.6285 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-10   LITE    1 585.5700     641.22  0.0950 0.0008  55.1595 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-10     BE    3 185.4200     199.99  0.0786 0.0008  43.2590 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-10   MRVL    4 154.3900     166.80  0.0804 0.0008  49.1480 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-10   SECZ   81   8.5300       8.78  0.0293 0.0009  19.5985 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-10   INTC   11  58.1300      61.78  0.0628 0.0008  39.6528 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-10      P    6 101.9800     107.85  0.0576 0.0009  34.6837 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-10   HIMS   36  19.1300      19.27  0.0073 0.0008   4.4802 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-11   BRCB   81   8.7600       8.61 -0.0171 0.0011 -12.9093 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-11      P    6 106.4300     103.43 -0.0282 0.0009 -18.5614 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-11   ELMT   34  21.0050      20.23 -0.0369 0.0012 -27.1926 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-11   PAYS   74   9.4800       9.41 -0.0074 0.0010  -5.8712 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-11     PS   16  44.5200      43.12 -0.0314 0.0012 -23.2387 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-11   NAVI  117   5.9200       5.90 -0.0034 0.0009  -2.9834 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-11   FRNM   63  11.5600      11.33 -0.0199 0.0010 -15.2363 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-11    BOT   34  20.8400      19.99 -0.0408 0.0011 -29.7082 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-11   CLMT   20  35.8900      36.05  0.0045 0.0009   2.5679 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-12   GRRR   96   7.2000       7.36  0.0222 0.0011  14.6291 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-12   QDEL   65  10.6200      10.57 -0.0047 0.0009  -3.8830 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-12   IREN   36  19.4800      19.02 -0.0236 0.0008 -17.1290 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-12   POET  133   5.2100       5.17 -0.0077 0.0010  -5.9796 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-12   RGTI   66  10.3300      10.26 -0.0068 0.0009  -5.2042 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-12    ODD   41  16.7300      16.61 -0.0072 0.0010  -5.5991 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-12    DNA   68  10.2300      10.00 -0.0225 0.0010 -16.3027 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-12   REAX   65  10.6900      10.84  0.0140 0.0010   9.0283 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-12   STRL    2 301.6000     306.39  0.0159 0.0010   8.9834 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-12   AESI  125   5.5000       5.58  0.0145 0.0009   9.3525 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-13   RMIX  128   5.0800       5.10  0.0039 0.0010   1.8958 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-13    VIR   69   9.9600       9.85 -0.0110 0.0009  -8.2269 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-13   AESI  124   5.5700       5.29 -0.0503 0.0009 -35.3689 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-13   ZVRA   73   9.0800       9.07 -0.0011 0.0010  -1.3806 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-13    AYA   29  22.8800      22.35 -0.0232 0.0010 -16.0393 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-13   BLZE   88   7.7400       7.54 -0.0258 0.0009 -18.2314 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-13   EZPW   24  27.5500      27.08 -0.0171 0.0010 -11.9234 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-13   NMAX   71   9.5800       9.19 -0.0407 0.0010 -28.3792 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-13   HTFL   14  48.4600      47.37 -0.0225 0.0009 -15.8686 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-13   LYTS   44  15.4600      15.20 -0.0168 0.0011 -12.1849 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-16   ASTS   22  28.5800      28.50 -0.0028 0.0008  -2.2701 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-16   AOSL   25  25.5300      26.13  0.0235 0.0012  14.2368 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-16    VRT    3 188.6700     193.74  0.0269 0.0008  14.7355 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-16   DELL    2 320.5900     328.77  0.0255 0.0008  15.8297 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-16   USAR   90   7.1300       7.14  0.0014 0.0009   0.3223 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-16   AMAT    1 350.2500     354.29  0.0115 0.0008   3.7519 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-16   SCCO    4 153.8700     154.42  0.0036 0.0009   1.6519 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-16   AADX   95   6.8100       6.89  0.0117 0.0009   7.0033 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-16  BELFA    3 162.5200     164.34  0.0112 0.0015   4.7340 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-17   ASST   35  18.0900      17.99 -0.0055 0.0008  -4.0344 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-17   SMMT   61  10.6700      10.24 -0.0403 0.0009 -26.7908 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-17   ENPH   28  23.0600      23.08  0.0009 0.0008   0.0197 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-17   IMXI  117   5.6000       5.53 -0.0125 0.0010  -8.8523 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-17    ABX   97   6.6500       6.55 -0.0150 0.0009 -10.2945 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-17   CSIQ   82   7.8050       7.91  0.0135 0.0009   8.0338 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-17    BRC    8  76.9000      76.35 -0.0072 0.0010  -5.0065 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-17   UUUU  110   5.9300       5.93  0.0000 0.0009  -0.6057 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-17   EXPE    2 243.1600     241.78 -0.0057 0.0009  -3.1968 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-17   IDYA   23  27.4000      27.02 -0.0139 0.0009  -9.3102 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-18   INBX    9  69.0600      70.19  0.0164 0.0013   9.3856 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-18   ALIT   64   9.9700       9.91 -0.0060 0.0012  -4.5845 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-18    AYA   31  20.2800      20.27 -0.0005 0.0010  -0.9369 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-18   ARIS   48  13.2800      13.28  0.0000 0.0009  -0.5801 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-18   SSRM   26  24.1900      24.15 -0.0017 0.0009  -1.5851 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-18   APPS   98   6.5700       6.70  0.0198 0.0009  12.1412 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-18     HL   54  11.6700      11.65 -0.0017 0.0008  -1.6129 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-18    MUX   61  10.4000      10.31 -0.0087 0.0010  -6.1003 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-18    UEC  107   5.9200       6.04  0.0203 0.0009  12.2516 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-18    FCX   12  51.4500      52.22  0.0150 0.0008   8.7459 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-19    NNN   16  40.2100      40.51  0.0075 0.0008   4.2803 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-19    AEP    5 124.9700     125.38  0.0033 0.0008   1.5523 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-19    FTS   11  58.8000      58.83  0.0005 0.0008  -0.2096 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-19    XEL    8  79.4600      79.94  0.0060 0.0008   3.3402 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-19     FE   13  47.1300      47.44  0.0066 0.0008   3.5456 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-19    SWX    7  89.1200      89.74  0.0070 0.0009   3.8045 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-19    AEE    5 111.5400     112.55  0.0091 0.0008   4.5927 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-19     FR   11  53.8800      53.89  0.0002 0.0008  -0.3791 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-19   EVRG    7  86.4700      86.30 -0.0020 0.0008  -1.6780 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-19   CTRE   17  37.0200      37.18  0.0043 0.0008   2.2026 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-20     FE   13  47.0300      47.00 -0.0006 0.0008  -0.8741 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-20    CWT   13  49.1500      48.66 -0.0100 0.0009  -6.9587 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-20    AMH   20  31.9800      31.98  0.0000 0.0008  -0.5234 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-20    AEP    5 125.1400     126.00  0.0069 0.0008   3.8014 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-20    SWX    7  87.8900      88.37  0.0055 0.0009   2.8292 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-20    FTS   10  59.0900      58.41 -0.0115 0.0008  -7.2931 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-20    AEE    5 111.9300     111.85 -0.0007 0.0008  -0.8587 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-20    NWN   12  51.1800      50.94 -0.0047 0.0009  -3.4391 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-20    WPC    9  65.1100      65.25  0.0022 0.0008   0.7785 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-20    XEL    8  79.3000      79.43  0.0016 0.0008   0.5405 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-23    VCX   45  13.9900      13.50 -0.0350 0.0011 -22.7334 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-23   CRWD    3 208.9700     211.99  0.0145 0.0008   8.5540 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-23   EROC  102   6.2600       6.05 -0.0335 0.0009 -22.0150 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-23    BSP   13  47.2700      44.36 -0.0616 0.0009 -38.3646 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-23   GRPN   67   9.4400       9.23 -0.0222 0.0010 -14.6802 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-23    AGL    8  81.7300      81.58 -0.0018 0.0013  -2.0289 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-23   SSMR   64   9.7400       9.38 -0.0370 0.0010 -23.6636 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-23    FRO   13  46.4500      47.24  0.0170 0.0008   9.7583 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-23     PS   19  32.6300      32.00 -0.0193 0.0011 -12.6257 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-23    VLO    1 329.4000     327.38 -0.0061 0.0008  -2.2961 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-24   ICHR   23  26.3900      24.50 -0.0716 0.0010 -44.0777 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-24   AXTI   19  31.5800      29.15 -0.0769 0.0008 -46.6696 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-24   LITE    1 487.1200     447.65 -0.0810 0.0009 -39.8846 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-24   FCEL   90   7.1000       6.61 -0.0690 0.0009 -44.6756 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-24   PURR   82   7.7400       7.32 -0.0543 0.0009 -35.0044 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-24   AEHR   14  41.8900      38.36 -0.0843 0.0009 -49.9641 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-24   UCTT   17  36.0800      33.66 -0.0671 0.0010 -41.7360 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-24    RDW  106   5.9000       5.58 -0.0542 0.0009 -34.5013 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-24    MEI   63   9.9000       9.22 -0.0687 0.0011 -43.5254 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-24    HPE   15  40.1800      37.71 -0.0615 0.0008 -37.5378 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-25    AMD    1 406.0300     420.00  0.0344 0.0008  13.6500 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-25   NTAP    3 165.0000     169.23  0.0256 0.0009  12.2513 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-25   AMBQ   15  37.1300      39.36  0.0601 0.0012  32.8001 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-25   UMAC   63   9.0700       9.51  0.0485 0.0009  27.1984 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-25   ICHR   22  25.6400      27.05  0.0550 0.0010  30.4539 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-25    RDW   97   5.8900       6.26  0.0628 0.0009  35.3588 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-25   MTRN    3 186.0100     194.38  0.0450 0.0013  24.3963 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-25    HPE   14  40.8300      42.32  0.0365 0.0008  20.3951 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-25   TSAT   13  41.0100      42.94  0.0471 0.0013  24.4081 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-25     XE   69   8.2200       8.69  0.0572 0.0009  31.9299 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-30   KFRC   11  53.6300      54.00  0.0069 0.0011   3.4138 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-30    ASH    8  71.3500      71.21 -0.0020 0.0009  -1.6270 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-30     BJ    6  98.6700      98.21 -0.0047 0.0008  -3.2576 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-30    KHC   23  25.3400      25.23 -0.0043 0.0008  -2.9959 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-30     PM    3 182.9600     183.31  0.0019 0.0008   0.6116 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-30     KR    9  67.0600      67.06  0.0000 0.0008  -0.4860 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-30    OBK   11  51.3900      51.79  0.0078 0.0011   3.7571 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-30   GOOD   65   9.2600       9.26  0.0000 0.0009  -0.5479 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-11-30   PARR    9  61.8500      63.85  0.0323 0.0009  17.4773 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-01   VICR    4 146.5500     142.00 -0.0310 0.0011 -18.8309 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-01   ICHR   21  28.6900      27.72 -0.0338 0.0010 -20.9790 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-01   AAOI   13  43.8000      41.24 -0.0584 0.0008 -33.7527 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-01   DELL    1 352.8600     342.72 -0.0287 0.0008 -10.4350 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-01   RBRK    5 100.8500      99.52 -0.0132 0.0009  -7.0871 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-01    CAI   33  17.9700      17.81 -0.0089 0.0009  -5.7932 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-01   PURR   72   8.3000       8.04 -0.0313 0.0009 -19.2462 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-01    TXG   10  56.7200      56.20 -0.0092 0.0009  -5.7032 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-01    CAL   55  10.7200      10.73  0.0009 0.0011  -0.0801 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-02    MDB    2 270.8800     268.01 -0.0106 0.0009  -6.2259 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-02   AAOI   13  43.0000      42.94 -0.0014 0.0008  -1.2446 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-02   LITE    1 587.3200     597.04  0.0165 0.0009   9.2097 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-02    AMD    1 457.7500     465.88  0.0178 0.0008   7.7687 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-02   LRCX    2 199.1100     201.45  0.0118 0.0008   4.3541 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-02   ASST   39  14.6400      12.75 -0.1291 0.0008 -74.1918 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-02   NTAP    3 167.5500     168.99  0.0086 0.0009   3.8738 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-02     BE    2 225.7900     232.16  0.0282 0.0008  12.3657 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-02   GLXY   47  12.4400      11.08 -0.1093 0.0008 -64.4119 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-03   ASST   49  11.7300      11.43 -0.0256 0.0008 -15.1858 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-03   MSTR    8  70.9600      70.50 -0.0065 0.0008  -4.1295 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-03   BLSH   33  17.3800      17.06 -0.0184 0.0009 -11.0909 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-03     AI   80   7.1900       7.00 -0.0264 0.0009 -15.7172 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-03   COIN    6  97.3800      95.33 -0.0211 0.0008 -12.7734 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-03   GLXY   49  11.7800      11.29 -0.0416 0.0008 -24.4977 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-03   CHPT   69   8.4400      10.97  0.2998 0.0010 173.9855 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-03   VSXY    8  69.2600      72.77  0.0507 0.0009  27.5975 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-03   CBRL    7  72.2600      73.46  0.0166 0.0010   7.9194 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-03   CTRN   16  36.6300      36.90  0.0074 0.0012   3.6262 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-04   MARA  118   5.0750       5.01 -0.0128 0.0010  -8.2431 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-04   IONQ   19  30.9900      31.51  0.0168 0.0008   9.3986 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-04   METC   96   6.3800       6.24 -0.0219 0.0009 -14.0180 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-04   OKLO   30  19.7600      19.26 -0.0253 0.0008 -15.4970 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-04    ALM   82   7.3500       7.06 -0.0395 0.0009 -24.3201 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-04   QBTS   63   9.5100       9.61  0.0105 0.0009   5.7817 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-04   WULF   55  11.0300      10.40 -0.0571 0.0009 -35.1661 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-04   GLXY   58  10.3600      10.30 -0.0058 0.0009  -3.9947 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-04   UMAC   51  11.5700      11.50 -0.0061 0.0009  -4.1210 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-07   CHPT   78   7.4650       7.51  0.0060 0.0010   2.9273 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-07    MXL   13  42.6000      43.26  0.0155 0.0009   8.0640 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-07   AAOI   16  35.4500      35.61  0.0045 0.0008   2.0923 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-07   AXTI   17  33.7200      34.28  0.0166 0.0008   9.0356 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-07    NNE   75   7.8250       7.78 -0.0058 0.0009  -3.9110 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-07   APLD   44  13.1800      13.14 -0.0030 0.0008  -2.2447 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-07   FCEL   64   9.1450       9.24  0.0104 0.0009   5.5569 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-07   BKSY   39  15.0300      15.51  0.0319 0.0010  18.1556 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-07     XE   80   7.4100       7.46  0.0067 0.0009   3.4695 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-07   AMPX   89   6.6400       6.87  0.0346 0.0009  19.9319 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-08    AMD    1 418.9600     415.35 -0.0086 0.0008  -3.9398 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-08    MXL   14  41.7700      41.35 -0.0101 0.0009  -6.4222 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-08   AEHR   13  43.2900      41.81 -0.0342 0.0009 -19.7674 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-08     BE    3 188.7400     187.81 -0.0049 0.0008  -3.2548 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-08   ENTG    3 147.3100     144.56 -0.0187 0.0009  -8.6396 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-08   OUST   20  28.9400      28.73 -0.0073 0.0009  -4.7346 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-08   DELL    1 342.0400     343.20  0.0034 0.0008   0.8746 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-08    STX    1 513.7900     510.03 -0.0073 0.0009  -4.1991 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-08    MBX   11  48.9900      68.51  0.3984 0.0010 214.1842 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-09   SECZ  101   5.8800       5.80 -0.0136 0.0009  -8.6336 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-09   ALMR   21  27.5100      27.30 -0.0076 0.0010  -5.0095 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-09   ADRX   42  14.2200      14.32  0.0070 0.0011   3.5522 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-09    BKV   53  11.5100      11.49 -0.0017 0.0010  -1.6636 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-09   FROG    5 108.8000     108.65 -0.0014 0.0009  -1.2311 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-09   PLAB   31  19.5000      19.23 -0.0138 0.0010  -8.9493 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-09   SRZN   18  31.6600      31.28 -0.0120 0.0012  -7.5078 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-09   ASST   57  10.5200      10.11 -0.0390 0.0009 -23.8827 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-09   ICHR   23  26.3100      25.59 -0.0274 0.0010 -17.1650 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-09   TWLO    3 180.9300     180.18 -0.0041 0.0009  -2.7193 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-10   PECO   14  39.6600      39.87  0.0053 0.0009   2.4672 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-10    OGE   11  50.9800      51.10  0.0024 0.0008   0.8676 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-10    FTS    9  59.1300      59.62  0.0083 0.0008   3.9658 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-10    KRG   23  24.5700      24.63  0.0024 0.0008   0.9186 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-10    KIM   23  25.0000      24.98 -0.0008 0.0008  -0.9200 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-10   STBA   12  47.0000      46.67 -0.0070 0.0009  -4.4744 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-10     NI   13  43.8800      43.96  0.0018 0.0008   0.5895 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-10   WASH   17  34.1400      34.03 -0.0032 0.0010  -2.4513 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-10   BWIN   18  32.1400      32.13 -0.0003 0.0008  -0.6544 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-10    NWN   11  51.3200      51.77  0.0088 0.0009   4.4403 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-11    MUR   21  27.4400      27.58  0.0051 0.0009   2.4388 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-11    NOG   30  19.5300      19.51 -0.0010 0.0009  -1.1059 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-11   CYPH   59  10.0300      10.02 -0.0010 0.0010  -1.1770 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-11     PR   30  19.3200      19.48  0.0083 0.0008   4.3295 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-11     FE   13  44.6400      44.98  0.0076 0.0008   3.9602 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-11    AVA   15  37.2200      37.38  0.0043 0.0009   1.9130 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-11   CUBE   13  43.8000      44.20  0.0091 0.0008   4.7341 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-11    EIX    9  60.6200      61.60  0.0162 0.0008   8.3782 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-11    NWN   11  49.9300      50.04  0.0022 0.0009   0.7142 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-11   GLPI   15  36.9300      37.37  0.0119 0.0008   6.1517 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-14   IMNM   41  13.9900      14.02  0.0021 0.0009   0.6864 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-14   USAR  107   5.4100       5.27 -0.0259 0.0009 -15.5269 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-14   ASST   70   8.3400       8.27 -0.0084 0.0009  -5.4137 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-14   CRWV   14  39.5500      40.31  0.0192 0.0008  10.2036 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-14     RH   10  58.0700      58.85  0.0134 0.0009   7.2552 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-14    BOT   34  17.2800      17.39  0.0064 0.0012   3.0280 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-14    CRH    6  88.2200      88.50  0.0032 0.0008   1.2454 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-14    APH    8  72.7500      73.19  0.0060 0.0008   3.0516 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-14   CRGY   64   9.0700       8.91 -0.0176 0.0009 -10.7452 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-14   IMMX   88   6.6000       6.68  0.0121 0.0009   6.5043 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-15   VOYG   32  18.7400      19.00  0.0139 0.0009   7.7593 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-15   IMMX   92   6.4300       6.46  0.0047 0.0009   2.2121 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-15    WWW   28  21.3500      21.28 -0.0033 0.0009  -2.4979 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-15      M   34  17.5100      17.39 -0.0069 0.0008  -4.5708 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-15    LZB   25  23.2900      23.10 -0.0082 0.0009  -5.2826 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-15   GTES   27  21.8200      22.11  0.0133 0.0009   7.3241 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-15    BST   14  39.7500      40.40  0.0164 0.0013   8.3893 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-15   CHRW    4 136.3300     136.71  0.0028 0.0008   1.0640 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-15   CGEM   65   9.2000       9.31  0.0120 0.0010   6.5638 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-15    BOT   34  17.2400      17.75  0.0296 0.0012  16.6256 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-16   TMUS    3 154.0700     152.75 -0.0086 0.0008  -4.3295 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-16    APA   15  38.0500      38.80  0.0197 0.0008  10.7844 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-16    RRC   13  44.5600      44.91  0.0079 0.0008   4.0753 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-16   CTGO   66   8.9600       9.13  0.0190 0.0010  10.6141 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-16    NFG    8  66.6700      66.79  0.0018 0.0009   0.5048 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-16    PBR   39  15.1400      15.44  0.0198 0.0008  11.2123 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-16     GL    4 140.7700     138.38 -0.0170 0.0009 -10.0593 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-16   STAA   24  24.0000      24.18  0.0075 0.0010   3.7611 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-16   EQNR   16  35.5900      36.32  0.0205 0.0008  11.2162 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-16   DINO    7  81.6900      82.75  0.0130 0.0008   6.9366 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-17   VSAT    9  62.5000      62.27 -0.0037 0.0009  -2.5703 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-17   GPRK   78   7.5200       7.59  0.0093 0.0009   4.9126 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-17   FNKO   88   7.0000       7.00  0.0000 0.0010  -0.6118 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-17   REPX   17  35.0100      34.90 -0.0031 0.0011  -2.5112 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-17     DK   11  53.9600      54.52  0.0104 0.0009   5.6424 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-17    DCO    3 153.1300     153.38  0.0016 0.0011   0.2272 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-17   BLBD   16  36.7900      36.49 -0.0082 0.0010  -5.3959 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-17    CRK   59  10.0800      10.24  0.0159 0.0009   8.9238 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-17     VG   56  10.6600      10.79  0.0122 0.0009   6.7703 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-17    TDC   19  31.1500      31.18  0.0010 0.0009   0.0547 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-18   QMCO   31  19.1000      19.00 -0.0052 0.0010  -3.7132 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-18   EROC   71   8.5100       8.42 -0.0106 0.0009  -6.9587 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-18    DFH   93   6.2300       6.27  0.0064 0.0010   3.1575 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-18   SNDK    6  92.3000      92.00 -0.0033 0.0008  -2.2367 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-18     BB   46  12.7200      13.00  0.0220 0.0008  12.3893 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-18   GLXY   54  10.8800      10.86 -0.0018 0.0009  -1.5805 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-18   INFQ   57  10.4400      10.66  0.0211 0.0009  12.0284 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-18   UMAC   51  11.5700      12.50  0.0804 0.0010  46.8616 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-18    PWP   73   7.9000       7.63 -0.0342 0.0009 -20.2231 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-21   VKTX   21  28.0300      27.95 -0.0029 0.0009  -2.1862 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-21     LW   11  50.0700      50.51  0.0088 0.0008   4.3742 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-21   BBWI   42  13.9200      14.02  0.0072 0.0008   3.7137 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-21   IMMX   96   6.0600       6.02 -0.0066 0.0009  -4.3781 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-21      M   32  17.9500      17.90 -0.0028 0.0008  -2.0736 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-21    CAG   45  12.8200      13.00  0.0140 0.0008   7.6166 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-21    GME   29  20.3200      20.40  0.0039 0.0008   1.8355 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-21    SBH   35  16.6400      16.79  0.0090 0.0009   4.7371 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-21    ZGN   59   9.9100       9.88 -0.0030 0.0009  -2.2746 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-21    NSP   13  42.4200      43.27  0.0200 0.0010  10.4864 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-22   BBWI   43  13.7400      13.79  0.0036 0.0008   1.6580 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-22   ARWR   13  43.6800      43.80  0.0027 0.0009   1.0670 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-22   PENN   34  17.3500      17.50  0.0086 0.0008   4.6029 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-22   CBRL    9  62.2700      63.00  0.0117 0.0009   6.0644 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-22   XNCR   16  36.0400      36.04  0.0000 0.0009  -0.5270 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-22    WSM    3 175.5200     177.19  0.0095 0.0008   4.5661 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-22    SPB    8  68.3200      69.02  0.0102 0.0010   5.0632 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-22   COCO   10  54.6700      54.67  0.0000 0.0009  -0.5072 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-22   FIVE    3 175.4500     176.73  0.0073 0.0009   3.3758 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-22    ODC    8  67.6800      67.73  0.0007 0.0013  -0.2874 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-23    VOR   29  19.9000      19.91  0.0005 0.0009  -0.2417 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-23    AGL    6  88.5200      90.54  0.0228 0.0012  11.5092 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-23    ODC    8  65.3900      65.96  0.0087 0.0013   3.8993 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-23     GO   54  10.8500      10.93  0.0074 0.0009   3.8065 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-23    SMG   11  51.2200      51.43  0.0041 0.0009   1.8095 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-23    KOD    5 114.1700     114.17  0.0000 0.0009  -0.5415 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-23   FIVE    3 176.1600     178.09  0.0110 0.0009   5.3266 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-23    MTN    4 123.3300     123.29 -0.0003 0.0009  -0.5873 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-23    YOU   11  52.9500      53.48  0.0100 0.0009   5.3201 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-23    SPB    8  68.5200      68.72  0.0029 0.0010   1.0619 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-28   SECZ  102   5.6900       5.65 -0.0070 0.0009  -4.6271 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-28   KARD   45  13.0300      13.00 -0.0023 0.0011  -1.9950 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-28   EROC   70   8.4100       8.34 -0.0083 0.0009  -5.4410 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-28   SNDX   75   7.8200       7.80 -0.0026 0.0009  -2.0207 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-28   DFTX   17  34.2400      34.01 -0.0067 0.0009  -4.4380 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-28    SVV   59   9.9400       9.91 -0.0030 0.0009  -2.2987 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-28   ETSY    8  73.6800      73.64 -0.0005 0.0008  -0.8171 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-28    DCO    3 149.1300     148.74 -0.0026 0.0011  -1.6420 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-28   DSGN   70   8.3300       8.28 -0.0060 0.0010  -4.0712 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-28    FLO  115   5.0800       5.03 -0.0098 0.0010  -6.3090 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-29   AXTI   17  32.8200      32.54 -0.0085 0.0008  -5.2309 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-29   FORM    8  71.8100      71.92  0.0015 0.0010   0.3305 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-29   NUAI  111   5.2100       5.20 -0.0019 0.0010  -1.6605 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-29   ALAB    2 197.6216     198.52  0.0045 0.0009   1.4586 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-29   COHU   14  38.2500      38.60  0.0092 0.0010   4.3764 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-29    TER    2 220.3100     221.73  0.0064 0.0009   2.4597 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-29     BE    2 208.5100     209.48  0.0047 0.0008   1.5990 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-29    HUN   70   8.2100       8.19 -0.0024 0.0009  -1.9069 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-29   GNRC    2 239.0600     239.00 -0.0003 0.0009  -0.5692 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-29    WDC    1 350.8800     352.00  0.0032 0.0008   0.8269 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-30    IAG   35  16.3000      16.92  0.0380 0.0008  21.2308 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-30    HUN   75   7.5900       7.70  0.0145 0.0009   7.7424 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-30     SA   26  21.5900      22.12  0.0245 0.0010  13.2133 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-30    HBM   31  18.0800      19.95  0.1034 0.0008  57.5039 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-30   NEXA   58   9.8900      10.16  0.0273 0.0010  15.0734 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-30    DNA   86   6.7300       6.69 -0.0059 0.0010  -3.9910 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-30    KEP   57   9.9700       9.93 -0.0040 0.0009  -2.8089 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-30   GOOS   87   6.6000       6.55 -0.0076 0.0009  -4.8841 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-30   YETI   18  31.4600      31.17 -0.0092 0.0009  -5.7057 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+2026-12-30    LZB   26  21.6200      21.47 -0.0069 0.0009  -4.4085 blend_ensemble5_night_2026Q4.txt_jump2026Q4
+            names   gross    cost       pnl     net      equity
+day                                                            
+2026-09-29     10  0.0074  0.0009   64.5456  0.0065  10064.5456
+2026-10-01     10  0.0158  0.0009  146.4949  0.0148  10211.0405
+2026-10-02     10 -0.0030  0.0010  -37.9264 -0.0039  10173.1141
+2026-10-05     10  0.0126  0.0009  115.6674  0.0117  10288.7814
+2026-10-06     10 -0.0237  0.0009 -226.8168 -0.0246  10061.9647
+2026-10-07     10 -0.0185  0.0010 -161.7085 -0.0195   9900.2562
+2026-10-08     10  0.0255  0.0009  228.4922  0.0246  10128.7484
+2026-10-09     10 -0.0180  0.0009 -182.0107 -0.0189   9946.7377
+2026-10-12     10 -0.0245  0.0009 -226.3664 -0.0254   9720.3713
+2026-10-13     10 -0.0266  0.0009 -227.4752 -0.0276   9492.8961
+2026-10-14     10 -0.0492  0.0008 -423.8322 -0.0501   9069.0639
+2026-10-15      9 -0.0170  0.0009 -120.3932 -0.0179   8948.6707
+2026-10-16     10  0.0552  0.0008  420.7432  0.0544   9369.4139
+2026-10-19     10 -0.0051  0.0010  -50.2132 -0.0060   9319.2007
+2026-10-20     10  0.0468  0.0008  329.1627  0.0459   9648.3634
+2026-10-21      9 -0.0353  0.0009 -255.5656 -0.0362   9392.7979
+2026-10-22     10 -0.0090  0.0009  -82.9809 -0.0099   9309.8170
+2026-10-23     10 -0.0038  0.0009  -39.6418 -0.0048   9270.1752
+2026-10-26     10  0.0089  0.0009   64.6616  0.0079   9334.8368
+2026-10-27     10 -0.0023  0.0010  -24.4986 -0.0032   9310.3382
+2026-10-28     10 -0.0167  0.0010 -135.8812 -0.0176   9174.4570
+2026-10-29     10 -0.0621  0.0009 -455.5501 -0.0630   8718.9070
+2026-10-30      9  0.0135  0.0009   74.3951  0.0126   8793.3021
+2026-11-02     10  0.0129  0.0008   81.2582  0.0121   8874.5603
+2026-11-03     10 -0.0265  0.0009 -169.2097 -0.0274   8705.3506
+2026-11-04     10 -0.0530  0.0009 -335.0634 -0.0539   8370.2872
+2026-11-05     10  0.0691  0.0009  435.9912  0.0682   8806.2784
+2026-11-06     10  0.0049  0.0009   28.3189  0.0040   8834.5973
+2026-11-09     10 -0.0268  0.0009 -189.3650 -0.0277   8645.2324
+2026-11-10      9  0.0619  0.0008  343.2980  0.0611   8988.5303
+2026-11-11      9 -0.0201  0.0010 -133.1332 -0.0211   8855.3971
+2026-11-12     10 -0.0006  0.0010  -12.1042 -0.0015   8843.2929
+2026-11-13     10 -0.0205  0.0010 -145.7076 -0.0214   8697.5853
+2026-11-16      9  0.0125  0.0010   59.9954  0.0115   8757.5807
+2026-11-17     10 -0.0086  0.0009  -60.0376 -0.0095   8697.5431
+2026-11-18     10  0.0053  0.0010   27.1245  0.0043   8724.6676
+2026-11-19     10  0.0042  0.0008   21.0515  0.0034   8745.7191
+2026-11-20     10 -0.0011  0.0008  -11.9976 -0.0020   8733.7215
+2026-11-23     10 -0.0185  0.0010 -120.0953 -0.0195   8613.6262
+2026-11-24     10 -0.0689  0.0009 -417.5765 -0.0698   8196.0497
+2026-11-25     10  0.0472  0.0010  252.8418  0.0462   8448.8915
+2026-11-30      9  0.0042  0.0009   16.3454  0.0033   8465.2369
+2026-12-01      9 -0.0237  0.0009 -121.9074 -0.0247   8343.3294
+2026-12-02      9 -0.0186  0.0008 -108.5023 -0.0195   8234.8271
+2026-12-03     10  0.0235  0.0009  129.7341  0.0226   8364.5612
+2026-12-04      9 -0.0157  0.0009  -90.1796 -0.0166   8274.3816
+2026-12-07     10  0.0118  0.0009   63.0774  0.0109   8337.4590
+2026-12-08      9  0.0345  0.0009  164.1014  0.0336   8501.5604
+2026-12-09     10 -0.0114  0.0010  -73.2100 -0.0123   8428.3504
+2026-12-10     10  0.0018  0.0009    4.7488  0.0009   8433.0993
+2026-12-11     10  0.0063  0.0009   30.3367  0.0054   8463.4360
+2026-12-14     10  0.0011  0.0009    0.2887  0.0001   8463.7246
+2026-12-15     10  0.0074  0.0010   37.5867  0.0065   8501.3114
+2026-12-16     10  0.0084  0.0009   44.7160  0.0075   8546.0274
+2026-12-17     10  0.0035  0.0010   15.4419  0.0026   8561.4693
+2026-12-18      9  0.0083  0.0009   39.7245  0.0074   8601.1938
+2026-12-21     10  0.0048  0.0009   21.8509  0.0039   8623.0447
+2026-12-22     10  0.0055  0.0009   25.0760  0.0045   8648.1207
+2026-12-23     10  0.0067  0.0010   31.3625  0.0057   8679.4831
+2026-12-28     10 -0.0049  0.0009  -33.6598 -0.0058   8645.8233
+2026-12-29     10  0.0016  0.0009    1.6834  0.0007   8647.5067
+2026-12-30     10  0.0174  0.0009   92.9657  0.0165   8740.4724
+   etf       entry        exit     ret   open
+0  SPY  2026-10-14  2026-10-20 -0.0009  False
+1  SPY  2026-11-02  2026-11-04  0.0194  False
+2  SPY  2026-11-16  2026-11-23 -0.0241  False
+3  SPY  2026-12-30  2026-12-31 -0.0089   True
+4  QQQ  2026-10-14  2026-10-21 -0.0053  False
+5  QQQ  2026-11-02  2026-11-09 -0.0028  False
+6  QQQ  2026-11-16  2026-11-23 -0.0164  False
+7  QQQ  2026-12-30  2026-12-31 -0.0110   True
+strategy    adr_loser  day_short  smallcap_nonews
+day                                              
+2026-12-15     0.0103    -0.0049          -0.0188
+2026-12-16     0.0112    -0.0151           0.0012
+2026-12-17    -0.0012    -0.0340           0.0103
+2026-12-18     0.0076    -0.0054           0.0049
+2026-12-21    -0.0164     0.0006          -0.0165
+2026-12-22     0.0045     0.0011          -0.0086
+2026-12-23     0.0136    -0.0067          -0.0007
+2026-12-28     0.0001     0.0069          -0.0013
+2026-12-29     0.0127     0.0161           0.0040
+2026-12-30     0.0006    -0.0043          -0.0154
+mean net per night (bp): {'adr_loser': 34.7, 'day_short': 37.9, 'smallcap_nonews': 9.6} nights: {'adr_loser': 62, 'day_short': 59, 'smallcap_nonews': 62}
+/usr/local/lib/python3.13/site-packages/pandas/core/internals/blocks.py:347: RuntimeWarning: divide by zero encountered in log
+  result = func(self.values, **kwargs)
+panel ready 2026-12-30
+entry at 15:46:19 ET, submit flag: '--submit'
+/usr/local/lib/python3.13/site-packages/pandas/core/internals/blocks.py:347: RuntimeWarning: divide by zero encountered in log
+  result = func(self.values, **kwargs)
+/usr/local/lib/python3.13/site-packages/pandas/core/internals/blocks.py:347: RuntimeWarning: divide by zero encountered in log
+  result = func(self.values, **kwargs)
+{
+ "day": "2026-12-31",
+ "strategy": "blend",
+ "model": "blend_ensemble5_night_2026Q4.txt_jump2026Q4",
+ "ml_top": {
+  "IMMR": 0.99649,
+  "CGAU": 0.9946,
+  "MU": 0.99298,
+  "AAUC": 0.9919,
+  "FSM": 0.98745,
+  "VCTR": 0.98583,
+  "LXU": 0.98111,
+  "MGTX": 0.98084,
+  "DCO": 0.97908,
+  "SCCO": 0.97787
+ },
+ "uncapped_top": {
+  "IMMR": 0.99649,
+  "CGAU": 0.9946,
+  "MU": 0.99298,
+  "AAUC": 0.9919,
+  "FSM": 0.98745,
+  "VCTR": 0.98583,
+  "LXU": 0.98111,
+  "MGTX": 0.98084,
+  "DCO": 0.97908,
+  "SCCO": 0.97787
+ },
+ "equity": 5833.88,
+ "orders": [
+  {
+   "symbol": "IMMR",
+   "qty": 66,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "CGAU",
+   "qty": 30,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "AAUC",
+   "qty": 28,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "FSM",
+   "qty": 73,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "VCTR",
+   "qty": 5,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "LXU",
+   "qty": 59,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "MGTX",
+   "qty": 78,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "DCO",
+   "qty": 4,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "SCCO",
+   "qty": 3,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  }
+ ],
+ "submitted": true,
+ "notional": 4983.6
+}
+cover DNA 200 {"id":"fbf75414-c9fc-436a-869b-a36297890db1","client_order_id":"74d51ddc-04db-4948-aaf8-781ff6ae6a28","created_at":"2026
+cover GOOS 200 {"id":"94b28b93-d232-456a-bbcf-bc01670f14b0","client_order_id":"8060d3f3-5039-40ac-9d10-09fdcfcca211","created_at":"2026
+cover HBM 200 {"id":"560ccb3d-e7fc-492f-baf5-8838b46267b9","client_order_id":"814b92c3-5829-4636-8b14-f4af29f95e12","created_at":"2026
+cover HUN 200 {"id":"c47561c5-13fd-4e93-b20c-60aaec577371","client_order_id":"d0a5b84b-9a2a-45b3-a3bf-c501d2c66e66","created_at":"2026
+cover IAG 200 {"id":"c7861213-fe77-4d2f-93e1-1f8bcc7c475a","client_order_id":"827449ee-5f3e-43d1-a2a1-5d67c91dcb10","created_at":"2026
+cover KEP 200 {"id":"5ffe545b-3f56-4aec-96fd-3c073189ba43","client_order_id":"2c980036-37d8-4dce-9c36-30adc54be161","created_at":"2026
+cover LZB 200 {"id":"585400c0-956f-46d4-a579-66865b4faeef","client_order_id":"1e6586ee-84f4-4c5d-93d2-6dd478e39afe","created_at":"2026
+cover NEXA 200 {"id":"bbb8cbd1-06d3-4180-ad5b-2c385c834096","client_order_id":"d9e2c0a0-3f23-46dd-9e6a-0075c6b9795d","created_at":"2026
+cover SA 200 {"id":"4a0b8a2a-b4a4-4c39-a7d6-772459b2b0da","client_order_id":"9d945cdd-577c-4a9f-9f1d-b4a60994192e","created_at":"2026
+cover YETI 200 {"id":"8a92eb5e-293e-498c-80c1-c381e6362d9b","client_order_id":"7b7f6e38-1eb8-45b8-afb4-337469240cc8","created_at":"2026
+covered 10 day shorts
+IMMR 200 {"id":"9fb1c284-a462-4c83-b2b9-ad5822086e97","client_order_id":"0381f264-a65e-4da5-a42e-90801ef52e24","created_at":"2026-12-31T20:55:34.501733576Z","updated_at":"2026-12-31T20:55:34.502708007Z","submi
+CGAU 200 {"id":"809f68d9-a77c-46d0-8f01-a564a5f3e548","client_order_id":"275d8579-bb6b-4e20-9bf4-86ceae53978a","created_at":"2026-12-31T20:55:34.87563623Z","updated_at":"2026-12-31T20:55:34.876916079Z","submit
+AAUC 200 {"id":"7011bb7d-8888-4919-b7f6-c4305b7e9326","client_order_id":"f3ffc0b1-28ef-493d-a4e9-1bd7b1e6b68a","created_at":"2026-12-31T20:55:35.179778273Z","updated_at":"2026-12-31T20:55:35.18118331Z","submit
+FSM 200 {"id":"9be9510a-adfc-4082-888b-c477e1f173b8","client_order_id":"6be2bd59-57eb-4ac4-93b9-20abe20a6fca","created_at":"2026-12-31T20:55:35.481379835Z","updated_at":"2026-12-31T20:55:35.483042178Z","submi
+VCTR 200 {"id":"b58e9661-1409-448d-999b-21cf98b89885","client_order_id":"c2d8753f-2b63-41f0-91ec-2077b04e081e","created_at":"2026-12-31T20:55:35.813550661Z","updated_at":"2026-12-31T20:55:35.814948628Z","submi
+LXU 200 {"id":"9fd3fe59-ca13-47c2-9584-771712b3efae","client_order_id":"4a4fd791-99d7-4fbc-9020-e5b3944e649b","created_at":"2026-12-31T20:55:36.111039754Z","updated_at":"2026-12-31T20:55:36.13665675Z","submit
+MGTX 200 {"id":"5f474e31-a7a1-48c7-90be-013ba414012d","client_order_id":"625ee11e-a4b3-40d4-a33a-9526dec65c39","created_at":"2026-12-31T20:55:36.450339454Z","updated_at":"2026-12-31T20:55:36.452156519Z","submi
+DCO 200 {"id":"a21360db-ca14-45de-84ff-48bc0187261f","client_order_id":"aa253fd9-8ba8-493f-9a55-ab44b9972f29","created_at":"2026-12-31T20:55:36.846208918Z","updated_at":"2026-12-31T20:55:36.847462579Z","submi
+SCCO 200 {"id":"a3362136-3a07-4b90-8504-39f1d284a8ab","client_order_id":"701cf1fa-afa4-439f-aa04-ffa7ad056d0b","created_at":"2026-12-31T20:55:37.185710009Z","updated_at":"2026-12-31T20:55:37.187341096Z","submi
+entry finished at 15:55:37 ET
+/usr/local/lib/python3.13/site-packages/pandas/core/internals/blocks.py:347: RuntimeWarning: divide by zero encountered in log
+  result = func(self.values, **kwargs)
+{
+ "day": "2026-12-31",
+ "recorded_at": "2026-12-31 15:56:10.403849-05:00",
+ "news_window": [
+  "2026-12-30 20:45:00+00:00",
+  "2026-12-31 20:45:00+00:00"
+ ],
+ "n_news_symbols": 626,
+ "smallcap_nonews": {
+  "SWRD": {
+   "loss": 0.2365,
+   "px": 1.84
+  },
+  "CSAI": {
+   "loss": 0.1726,
+   "px": 1.87
+  },
+  "NCT": {
+   "loss": 0.1464,
+   "px": 8.220000267028809
+  },
+  "EAF": {
+   "loss": 0.1175,
+   "px": 8.71
+  },
+  "SPRY": {
+   "loss": 0.1116,
+   "px": 3.225
+  },
+  "NWCL": {
+   "loss": 0.1114,
+   "px": 3.83
+  },
+  "TOYO": {
+   "loss": 0.0989,
+   "px": 3.37
+  },
+  "FTH": {
+   "loss": 0.0954,
+   "px": 5.925
+  },
+  "MOVE": {
+   "loss": 0.0942,
+   "px": 2.885
+  },
+  "HWBK": {
+   "loss": 0.0934,
+   "px": 34.695
+  }
+ },
+ "adr_loser": {
+  "KC": {
+   "loss": 0.0276,
+   "px": 6.69
+  },
+  "CMPS": {
+   "loss": 0.0229,
+   "px": 10.865
+  },
+  "BSBR": {
+   "loss": 0.0218,
+   "px": 4.715
+  },
+  "GFI": {
+   "loss": 0.0216,
+   "px": 35.71
+  },
+  "EMBJ": {
+   "loss": 0.0216,
+   "px": 19.46
+  }
+ },
+ "spy_meanrev": {
+  "SPY": {
+   "action": "hold",
+   "px": 722.62,
+   "down3": true,
+   "above5": false
+  },
+  "QQQ": {
+   "action": "hold",
+   "px": 662.2,
+   "down3": true,
+   "above5": false
+  }
+ },
+ "day_short": {
+  "IMMR": {
+   "etb": true,
+   "shortable": true
+  },
+  "CGAU": {
+   "etb": true,
+   "shortable": true
+  },
+  "AAUC": {
+   "etb": true,
+   "shortable": true
+  },
+  "FSM": {
+   "etb": true,
+   "shortable": true
+  },
+  "VCTR": {
+   "etb": true,
+   "shortable": true
+  },
+  "LXU": {
+   "etb": true,
+   "shortable": true
+  },
+  "MGTX": {
+   "etb": true,
+   "shortable": true
+  },
+  "DCO": {
+   "etb": true,
+   "shortable": true
+  },
+  "SCCO": {
+   "etb": true,
+   "shortable": true
+  }
+ },
+ "universe": {
+  "smallcap": 735,
+  "smallcap_priced": 730,
+  "adr": 166
+ }
+}

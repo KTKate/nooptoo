@@ -1,0 +1,97 @@
+{
+ "day": "2026-12-31",
+ "strategy": "blend",
+ "model": "blend_ensemble5_night_2026Q4.txt_jump2026Q4",
+ "ml_top": {
+  "IMMR": 0.99649,
+  "CGAU": 0.9946,
+  "MU": 0.99298,
+  "AAUC": 0.9919,
+  "FSM": 0.98745,
+  "VCTR": 0.98583,
+  "LXU": 0.98111,
+  "MGTX": 0.98084,
+  "DCO": 0.97908,
+  "SCCO": 0.97787
+ },
+ "uncapped_top": {
+  "IMMR": 0.99649,
+  "CGAU": 0.9946,
+  "MU": 0.99298,
+  "AAUC": 0.9919,
+  "FSM": 0.98745,
+  "VCTR": 0.98583,
+  "LXU": 0.98111,
+  "MGTX": 0.98084,
+  "DCO": 0.97908,
+  "SCCO": 0.97787
+ },
+ "equity": 5833.88,
+ "orders": [
+  {
+   "symbol": "IMMR",
+   "qty": 66,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "CGAU",
+   "qty": 30,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "AAUC",
+   "qty": 28,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "FSM",
+   "qty": 73,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "VCTR",
+   "qty": 5,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "LXU",
+   "qty": 59,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "MGTX",
+   "qty": 78,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "DCO",
+   "qty": 4,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  },
+  {
+   "symbol": "SCCO",
+   "qty": 3,
+   "side": "buy",
+   "type": "market",
+   "time_in_force": "cls"
+  }
+ ],
+ "submitted": true,
+ "notional": 4983.6
+}
