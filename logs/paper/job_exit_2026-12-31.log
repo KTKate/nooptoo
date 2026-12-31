@@ -177,3 +177,5 @@ KEP 200 {"id":"63d88087-3b49-4d01-9094-e3c51a43edfb","client_order_id":"acd2678d
 GOOS 200 {"id":"1f340238-7536-4e39-890f-a78b48837879","client_order_id":"d45b1538-443f-4d8e-b897-9bcc2005a6e5","created_at":"2026-12-31T14:35:02.046919015Z","updated_at":"2026-12-31T14:35:02.048764854Z","submi
 YETI 200 {"id":"48349e6e-c3f0-49d4-ad39-17b5ba2041c3","client_order_id":"576403bf-8990-4730-857b-f655c91a0210","created_at":"2026-12-31T14:35:02.469694358Z","updated_at":"2026-12-31T14:35:02.474423122Z","submi
 LZB 200 {"id":"97cf559f-e2c0-456c-8470-8f44d93ded50","client_order_id":"531958df-a000-40b3-b421-fdd6f06980f9","created_at":"2026-12-31T14:35:02.753349812Z","updated_at":"2026-12-31T14:35:02.883231074Z","submi
+remote: This repository moved. Please use the new location:        
+remote:   https://github.com/KTKate/nooptoo.git        
