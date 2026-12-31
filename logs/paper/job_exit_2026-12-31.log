@@ -1,0 +1,179 @@
+== paper job exit 2026-12-31 08:49:28 ET
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+session: ('09:30', '16:00')
+{
+ "day": "2026-12-31",
+ "orders": [
+  {
+   "symbol": "DNA",
+   "qty": 86,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GOOS",
+   "qty": 87,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "HBM",
+   "qty": 31,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "HUN",
+   "qty": 75,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "IAG",
+   "qty": 35,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "KEP",
+   "qty": 57,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "LZB",
+   "qty": 26,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "NEXA",
+   "qty": 58,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SA",
+   "qty": 26,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "YETI",
+   "qty": 18,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "submitted": true
+}
+DNA 200 {"id":"af572f6d-ff90-47c3-916a-a28a80409356","client_order_id":"7df84ef1-5403-499e-96f2-2dc67f4dbe87","created_at":"2026-12-31T13:49:32.194856482Z","updated_at":"2026-12-31T13:49:32.195279577Z","submi
+GOOS 200 {"id":"e3244e2e-8e6e-4f3a-8612-98bfc0dd3e7e","client_order_id":"d000a6b8-fde4-434e-a141-f625db0307a7","created_at":"2026-12-31T13:49:32.632316934Z","updated_at":"2026-12-31T13:49:32.632727059Z","submi
+HBM 200 {"id":"d62ae9d5-9e24-478a-b026-7d2437a0dac8","client_order_id":"878192ed-487f-4c04-8535-7ea45da97aea","created_at":"2026-12-31T13:49:32.963610234Z","updated_at":"2026-12-31T13:49:32.964115322Z","submi
+HUN 200 {"id":"e61f0449-82ac-4277-8899-04bdc78ba11e","client_order_id":"d0f10dc8-3b6c-4ccc-8679-ab82bc4680c7","created_at":"2026-12-31T13:49:33.316814081Z","updated_at":"2026-12-31T13:49:33.317284456Z","submi
+IAG 200 {"id":"66dcb73a-276b-454a-b4bc-08eecd1eed74","client_order_id":"e7225880-2bea-4318-aecb-67e162c52fd9","created_at":"2026-12-31T13:49:33.607803856Z","updated_at":"2026-12-31T13:49:33.608165128Z","submi
+KEP 200 {"id":"dc49ca5f-a1f1-4983-ba48-232a8d51981d","client_order_id":"5b30c85a-7a79-4b98-9e12-84a153f39627","created_at":"2026-12-31T13:49:34.026300351Z","updated_at":"2026-12-31T13:49:34.026687572Z","submi
+LZB 200 {"id":"d1533aed-ee57-4beb-8963-7d0b959875fb","client_order_id":"b4a36a78-7b36-41b7-aa0b-3602d21ff6eb","created_at":"2026-12-31T13:49:34.396140201Z","updated_at":"2026-12-31T13:49:34.396554613Z","submi
+NEXA 200 {"id":"a16b5d09-160a-4460-a03c-589a70833822","client_order_id":"ff4b7cd4-a919-4161-8352-746c1e5d6afa","created_at":"2026-12-31T13:49:34.772346241Z","updated_at":"2026-12-31T13:49:34.772825109Z","submi
+SA 200 {"id":"4d14c0dc-173a-4f91-8e55-0eae9810095b","client_order_id":"1024f7cd-37c1-42f9-a89e-4eda67c75a4f","created_at":"2026-12-31T13:49:35.163265941Z","updated_at":"2026-12-31T13:49:35.163694734Z","submi
+YETI 200 {"id":"81f03da7-7e42-4ad6-8cf9-23b18aeb71e0","client_order_id":"64cef92f-e02b-4131-a3a1-d5ed6fec97ba","created_at":"2026-12-31T13:49:35.475963818Z","updated_at":"2026-12-31T13:49:35.476355055Z","submi
+{
+ "day": "2026-12-31",
+ "from_entry": "entry_2026-12-30.json",
+ "equity": 5830.37,
+ "orders": [
+  {
+   "symbol": "IAG",
+   "qty": 8,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "HUN",
+   "qty": 18,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "SA",
+   "qty": 6,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "HBM",
+   "qty": 7,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "NEXA",
+   "qty": 14,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "DNA",
+   "qty": 21,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "KEP",
+   "qty": 14,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "GOOS",
+   "qty": 21,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "YETI",
+   "qty": 4,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  },
+  {
+   "symbol": "LZB",
+   "qty": 6,
+   "side": "sell",
+   "type": "market",
+   "time_in_force": "day"
+  }
+ ],
+ "skipped": {},
+ "submitted": true,
+ "at": "2026-12-31 09:34:59.317022-05:00"
+}
+IAG 200 {"id":"d0808d7b-c04c-4b25-97e6-30046f64ed9f","client_order_id":"0a7d8888-cd9d-4bde-961d-68d2e48c9d45","created_at":"2026-12-31T14:34:59.620895357Z","updated_at":"2026-12-31T14:34:59.621970079Z","submi
+HUN 200 {"id":"9d0e976a-e3bf-4c2e-bf23-b6c3780690c8","client_order_id":"061a41aa-c26a-46e4-a4cf-e2758e9af643","created_at":"2026-12-31T14:34:59.966661426Z","updated_at":"2026-12-31T14:34:59.968032623Z","submi
+SA 200 {"id":"fe0c8227-36a6-4e18-a6e6-f662acadc8e6","client_order_id":"6b268542-6959-4f91-848a-b0d0eccc41ea","created_at":"2026-12-31T14:35:00.282530951Z","updated_at":"2026-12-31T14:35:00.285849329Z","submi
+HBM 200 {"id":"bd3a518a-775f-434b-9c4e-2c6ed74fe470","client_order_id":"2edb0c0b-b2ae-4605-95b0-1b44dd5bec53","created_at":"2026-12-31T14:35:00.678965623Z","updated_at":"2026-12-31T14:35:00.695924832Z","submi
+NEXA 200 {"id":"23bd1555-0b62-47df-9b0c-7fc829c44417","client_order_id":"bbf3a1fc-eba0-400d-9a26-63f4dc4a5f5b","created_at":"2026-12-31T14:35:01.040238713Z","updated_at":"2026-12-31T14:35:01.042602679Z","submi
+DNA 200 {"id":"92401f49-8109-4e21-ac53-f8864582c1eb","client_order_id":"92e145ff-2427-45a1-b2ac-b85323b3eb01","created_at":"2026-12-31T14:35:01.348885624Z","updated_at":"2026-12-31T14:35:01.351038634Z","submi
+KEP 200 {"id":"63d88087-3b49-4d01-9094-e3c51a43edfb","client_order_id":"acd2678d-affa-46c9-aaec-55c511d83f30","created_at":"2026-12-31T14:35:01.656273076Z","updated_at":"2026-12-31T14:35:01.658121779Z","submi
+GOOS 200 {"id":"1f340238-7536-4e39-890f-a78b48837879","client_order_id":"d45b1538-443f-4d8e-b897-9bcc2005a6e5","created_at":"2026-12-31T14:35:02.046919015Z","updated_at":"2026-12-31T14:35:02.048764854Z","submi
+YETI 200 {"id":"48349e6e-c3f0-49d4-ad39-17b5ba2041c3","client_order_id":"576403bf-8990-4730-857b-f655c91a0210","created_at":"2026-12-31T14:35:02.469694358Z","updated_at":"2026-12-31T14:35:02.474423122Z","submi
+LZB 200 {"id":"97cf559f-e2c0-456c-8470-8f44d93ded50","client_order_id":"531958df-a000-40b3-b421-fdd6f06980f9","created_at":"2026-12-31T14:35:02.753349812Z","updated_at":"2026-12-31T14:35:02.883231074Z","submi
