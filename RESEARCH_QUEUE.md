@@ -22,9 +22,7 @@ results/idea_log.csv.
 
 ## Running (idea round 3, started 2027-01-02; all ideas and scores in results/idea_log.csv)
 - 224 (running): regular-hours limit bids 2-3% below the prior close in exchange-listed preferreds and baby bonds
-- 225 (running): closed-end funds deleted from the YYY index each January and July: buy the close before the
-  effective date, hold 5-20 days
-- 226 (queued): sibling closed-end fund rotation on relative discount
+- 226 (running): sibling closed-end fund rotation on relative discount
 
 ## Cost model note (2027-01-02, from study 222)
 New studies with marketable orders in regular hours report two nets: the existing model (quoted half-spread + 2.3 bp a
@@ -67,6 +65,9 @@ extended-hours costs are unmeasured. Tape-modeled fills of resting limit orders 
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 225 Reject: closed-end funds removed from the YYY index: +1.72% net in 2017-21 (three-day January transitions) but
+  +0.11% in 2022-26 (t 0.20, one-day changes twice a year); additions rise 1.47% before inclusion, 0.90% of it on
+  the first day after the announcement
 - 222 Caveat (measurement): Alpaca market orders of $250-5,000 paid 0.39-0.49 of the quoted half-spread (Rule 605
   files, 2026-08..11); liquid stocks 1.3 bp a side vs 4.4-11.7 bp in the cost model. No rejection reversed; 13 of
   18 re-scored studies have a period that changes. Resting limit orders fill 27% and are adversely selected

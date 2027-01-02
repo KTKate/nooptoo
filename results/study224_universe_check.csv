@@ -1,0 +1,100 @@
+group,symbol,name,exchange,source,kind,has_bars
+selected (random 30),AMH.PRH,American Homes 4 Rent Series H cumulative redeemable perpetual Preferred Shares of Beneficial Interest,NYSE,"asset list, active",preferred,True
+selected (random 30),DCP.PRC,,,dividend record only,preferred,True
+selected (random 30),PRE.PRH,"PartnerRe Ltd. 7.25% Series H Cumulative Redeemable Preferred Shares, $1.00 par value",NYSE,"asset list, inactive",preferred,True
+selected (random 30),GMRE.PRB,,,dividend record only,preferred,True
+selected (random 30),ATCO.PRE,Atlas Corp. 8.25% Series E Cumulative Redeemable Perpetual Preferred Shares,NYSE,"asset list, inactive",preferred,True
+selected (random 30),UMH.PRC,"UMH Properties, Inc. 6.75% Series C Cumulative Redeemable Preferred Stock, Liquidation Preference $2",NYSE,"asset list, inactive",preferred,True
+selected (random 30),SCE.PRH,,,dividend record only,preferred,True
+selected (random 30),ADAML,"Adamas Trust, Inc. 6.875% Series F Fixed-to-Floating Rate Cumulative Redeemable Preferred Stock, $0.01 par value per share",NASDAQ,"asset list, active",preferred,True
+selected (random 30),SCHW.PRC,The Charles Schwab Corporation,NYSE,"asset list, inactive",preferred,True
+selected (random 30),OXSQL,,,"dividend record only, Nasdaq suffix",preferred,True
+selected (random 30),ALL.PRF,,,dividend record only,preferred,True
+selected (random 30),ARE.PRD,,,dividend record only,preferred,True
+selected (random 30),GLADD,Gladstone Capital Corporation 6.125% Notes due 2023,NASDAQ,"asset list, inactive",note,True
+selected (random 30),NHPAP,,,"dividend record only, Nasdaq suffix",preferred,True
+selected (random 30),WBS.PRG,,,dividend record only,preferred,True
+selected (random 30),XELLL,"Xcel Energy Inc. 6.25% Junior Subordinated Notes, Series due 2085",NASDAQ,"asset list, active",note,True
+selected (random 30),RWTQ,"Redwood Trust, Inc. 9.500% Senior Notes Due 2030",NYSE,"asset list, active",note,True
+selected (random 30),SFB,Stifel Financial Corp.5.20 percent Senior Notes due 2047,NYSE,"asset list, active",note,True
+selected (random 30),PMTU,PennyMac Mortgage Investment Trust 8.50% Senior Notes due 2028,NYSE,"asset list, active",note,True
+selected (random 30),GGN.PRB,,,dividend record only,preferred,True
+selected (random 30),AEFC,Aegon Funding Company LLC 5.10% Subordinated Notes due 2049,NYSE,"asset list, active",note,True
+selected (random 30),DCP.PRB,,,dividend record only,preferred,True
+selected (random 30),BNY.PRK,"The Bank of New York Mellon Corporation Depositary Shares, each representing a 1/4,000th interest in a share of Series K Noncumulative Perpetual Preferred Stock",NYSE,"asset list, active",preferred,True
+selected (random 30),PCG.PRC,,,dividend record only,preferred,True
+selected (random 30),LANDP,Gladstone Land Corporation 6.00% Series C Cumulative Redeemable Preferred Stock,NASDAQ,"asset list, active",preferred,True
+selected (random 30),RNR.PRF,"RenaissanceRe Holdings Ltd. Depositary Shares, each Representing a 1/1,000th Interest in a 5.750% Series F Preference Share",NYSE,"asset list, active",preferred,True
+selected (random 30),EFSCP,"Enterprise Financial Services Corporation Depositary Shares Each Representing a 1/40th Interest in a Share of 5% Fixed Rate Non-Cumulative Perpetual Preferred Stock, Series A",NASDAQ,"asset list, active",preferred,True
+selected (random 30),ATLCL,Atlanticus Holdings Corporation 6.125% Senior Notes due 2026,NASDAQ,"asset list, active",note,True
+selected (random 30),PNFP.PRB,"Pinnacle Financial Partners, Inc. Fixed-Rate Reset Non-Cumulative Perpetual Preferred Stock, Series B",NYSE,"asset list, active",preferred,True
+selected (random 30),JSCVL,,,"dividend record only, Nasdaq suffix",preferred,False
+rejected (random 30),BLZRU,Trailblazer Acquisition Corp. Unit,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),PQOC,PGIM Rock ETF Trust PGIM Nasdaq-100 Buffer 12 ETF - October,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),IPLDP,Interstate Power & Light Company Perp Prd Ser D,NASDAQ,"asset list, inactive",preferred,False
+rejected (random 30),EGBN,"Eagle Bancorp, Inc. Common Stock",NASDAQ,"asset list, active",preferred,False
+rejected (random 30),PKW,Invesco Exchange-Traded Fund Trust Invesco BuyBack Achievers ETF,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),BDL,Flanigan's Enterprises Inc,AMEX,"asset list, active",preferred,False
+rejected (random 30),CFO,VictoryShares US 500 Enhanced Volatility Wtd ETF,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),SANA,"Sana Biotechnology, Inc. Common Stock",NASDAQ,"asset list, active",preferred,False
+rejected (random 30),NAN,Nuveen New York Quality Municipal Income Fund,NYSE,"asset list, active",preferred,False
+rejected (random 30),ORMP,Oramed Pharmaceuticals Inc. Common Stock,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),PLTU,Direxion Shares ETF Trust Direxion Daily PLTR Bull 2X ETF,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),ORCS,Direxion Shares ETF Trust Direxion Daily ORCL Bear 1X ETF,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),TIGOR,Millicom International Cellular S.A. Rights,NASDAQ,"asset list, inactive",preferred,False
+rejected (random 30),CTAAU,ClearThink 1 Acquisition Corp. Units,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),810CVR019,CVR SCPHARMACEUTICALS INC,NASDAQ,"asset list, inactive",preferred,False
+rejected (random 30),FGL,Founder Group Limited Class A Ordinary Shares,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),INUV,"Inuvo, Inc.",AMEX,"asset list, active",preferred,False
+rejected (random 30),BGIO,BlackRock 2022 Global Income Opportunity Trust,NYSE,"asset list, inactive",preferred,False
+rejected (random 30),BGDE,"Big Digital Energy, Inc. Common Stock",NASDAQ,"asset list, active",preferred,False
+rejected (random 30),UPXI,"Upexi, Inc. Common Stock",NASDAQ,"asset list, active",preferred,False
+rejected (random 30),ARIS,Aris Mining Corporation,NYSE,"asset list, active",preferred,False
+rejected (random 30),LAFAU,LaFayette Acquisition Corp. Unit,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),FUSEW,Fusemachines Inc. Warrants,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),FMBI,"First Midwest Bancorp, Inc. Common Stock",NASDAQ,"asset list, inactive",preferred,False
+rejected (random 30),PLMK,Plum Acquisition Corp. IV Class A Ordinary Shares,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),HUBB,Hubbell Incorporated,NYSE,"asset list, active",preferred,False
+rejected (random 30),MDIV,First Trust Exchange-Traded Fund VI Multi-Asset Diversified Income Index Fund,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),EHLS,Tidal Trust II Even Herd Long Short ETF,NASDAQ,"asset list, active",preferred,False
+rejected (random 30),GYRE,"Gyre Therapeutics, Inc. Common Stock",NASDAQ,"asset list, active",preferred,False
+rejected (random 30),192CVR017,CVR CONTRA CUSIP COGENT BIOSCIENC,NASDAQ,"asset list, inactive",preferred,False
+"rejected, name has a preferred or note word (random 30)",RLJ.PRA,RLJ Lodging Trust $1.95 Series A Cumulative Convertible Preferred Shares,NYSE,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",AIZP,"Assurant, Inc. 6.50% Series D Mandatory Convertible Preferred Stock, $1.00 par value",NYSE,"asset list, inactive",preferred,False
+"rejected, name has a preferred or note word (random 30)",WHLRL,"Wheeler Real Estate Investment Trust, Inc. 7.00% Senior Subordinated Convertible Notes Due 2031",NASDAQ,"asset list, active",note,False
+"rejected, name has a preferred or note word (random 30)",CCI.PRA,"Crown Castle International Corp. 6.875% Mandatory Convertible Preferred Stock, Series A",NYSE,"asset list, inactive",preferred,False
+"rejected, name has a preferred or note word (random 30)",ARES.PRB,Ares Management Corporation 6.75% Series B Mandatory Convertible Preferred Stock,NYSE,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",LXP.PRC,LXP Industrial Trust 6.5% Series C Cumulative Convertible Preferred Stock,NYSE,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",SPE.PRB,"Special Opportunities Fund, Inc. 3.50% Convertible Preferred Stock, Series B",NYSE,"asset list, inactive",preferred,False
+"rejected, name has a preferred or note word (random 30)",EPR.PRC,EPR Properties 5.75% Series C Cumulative Convertible Preferred Shares,NYSE,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",HPF,John Hancock Preferred Income Fund II,NYSE,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",FOUR.PRA,"Shift4 Payments, Inc. 6.00% Series A Mandatory Convertible Preferred Stock",NYSE,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",ORCL.PRD,"Oracle Corporation Depositary Shares, each representing a 1/2,000th interest in a share of 6.50% Series D Mandatory Convertible Preferred Stock",NYSE,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",CHSCN,CHS Inc Preferred Class B Series 2 Reset Rate,NASDAQ,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",HL.PRB,Hecla Mining Company Series B Cumulative Convertible Preferred,NYSE,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",NPFD,Nuveen Variable Rate Preferred & Income Fund,NYSE,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",TCBIP,"Texas Capital Bancshares, Inc. Non Cumulative Preferred Perpetual Stock Series A",NASDAQ,"asset list, inactive",preferred,False
+"rejected, name has a preferred or note word (random 30)",PIY,ML Depositor PreferredPlus 8.375% Citizens Commun Cert. CZN-1,NYSE,"asset list, inactive",preferred,False
+"rejected, name has a preferred or note word (random 30)",BBD,Banco Bradesco S.A. American Depositary Shares (Each representing one Preferred Shares),NYSE,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",BA.PRA,"The Boeing Company Depositary Shares, each representing a 1/20th interest in a share of 6.00% Series A Mandatory Convertible Preferred Stock, par value $1.00",NYSE,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",92556PCAL,Via Renewables Inc 8.75% Preferred Series A Partial Call Contra (underlying symbol VIASP; DTC CA ID 149846045),NASDAQ,"asset list, inactive",preferred,False
+"rejected, name has a preferred or note word (random 30)",RNR.PRCCL,RenaissanceRe Holdings Ltd. 6.08% Series C Preference Shares Called for Redemption,NYSE,"asset list, inactive",preferred,False
+"rejected, name has a preferred or note word (random 30)",GRX.PRACL,The Gabelli Healthcare & wellness Trust 5.76% Series A Cumulative Preferred Shares Called,NYSE,"asset list, inactive",preferred,False
+"rejected, name has a preferred or note word (random 30)",MCHPP,Microchip Technology Incorporated Depositary Shares Each Representing a 1/20th Interest in a Share of 7.50% Series A Mandatory Convertible Preferred Stock,NASDAQ,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",RNP,"Cohen & Steers REIT and Preferred and Income Fund, Inc.",NYSE,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",PFD,Flaherty & Crumrine Preferred and Income Fund Incorporated,NYSE,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",PFF,iShares Trust iShares Preferred and Income Securities ETF,NASDAQ,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",09175M705,"Hyperscale Data, Inc. 10% Series E Cumulative Redeemable Perpetual Preferred Stock (underlying symbol GPUS; DTC CA ID 147082078)",NYSE,"asset list, inactive",preferred,False
+"rejected, name has a preferred or note word (random 30)",QTS.PRB,"QTS Realty Trust, Inc. 6.50% Series B Cumulative Convertible Perpetual Preferred Stock",NYSE,"asset list, inactive",preferred,False
+"rejected, name has a preferred or note word (random 30)",NFEGP,New Fortress Energy Inc. Series A Mandatorily Convertible Preferred Stock,NASDAQ,"asset list, active",preferred,False
+"rejected, name has a preferred or note word (random 30)",09175M887,PFD HYPERSCALE DATA INC,AMEX,"asset list, inactive",preferred,False
+"rejected, name has a preferred or note word (random 30)",LDP,COHEN & STEERS LIMITED DURATION PREFERRED AND INCOME FUND INC,NYSE,"asset list, active",preferred,False
+count,2018,issues with a bar in the year: 653; eligible issues a day (mean): 452,,,,
+count,2019,issues with a bar in the year: 747; eligible issues a day (mean): 556,,,,
+count,2020,issues with a bar in the year: 784; eligible issues a day (mean): 608,,,,
+count,2021,issues with a bar in the year: 857; eligible issues a day (mean): 601,,,,
+count,2022,issues with a bar in the year: 725; eligible issues a day (mean): 583,,,,
+count,2023,issues with a bar in the year: 700; eligible issues a day (mean): 575,,,,
+count,2024,issues with a bar in the year: 683; eligible issues a day (mean): 567,,,,
+count,2025,issues with a bar in the year: 692; eligible issues a day (mean): 563,,,,
+count,2026,issues with a bar in the year: 676; eligible issues a day (mean): 565,,,,

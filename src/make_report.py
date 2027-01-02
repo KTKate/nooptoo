@@ -360,6 +360,16 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("225", "Closed-end funds removed from the index behind the YYY ETF (January and July reconstitutions; 64 removals "
+     "2017-21, 138 in 2022-26): buy those with above-median selling pressure at the close two days before the last "
+     "index day, hold 10 days, vs the funds that stay in the index (27 settings on 2017-21; frozen, then scored once)",
+     "Reject",
+     "Choice period +1.72% net per trade (t 5.3, 6 of 6 dates). Confirmation +0.11% (t 0.20, 5 of 10 dates, $12 a year "
+     "after the benchmark); no cell of the 45-cell grid meets the three tests. The structure changed: until 2021-01 "
+     "the index sold over three closes once a year in early January; since 2021-07 it changes in one day twice a "
+     "year. In 2022-26 removed funds fall 1.35% by the last index close and recover 0.8% in 10 days. Added funds "
+     "gain 1.47% between the announcement and inclusion, but 0.90% of it on the first day; buying after that earns "
+     "+0.31% (t 2.1, 8 of 10 dates), $71 a year, then the gain reverses within a month."),
     ("222", "Measurement: real execution cost at Alpaca from its SEC Rule 605 files (2026-08..2026-11, 8.8 million "
      "whole-share market orders of $250-5,000) against the project's cost model; 18 cost-based rejections re-scored",
      "Caveat",

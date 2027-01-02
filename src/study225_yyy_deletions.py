@@ -86,7 +86,28 @@ Results, choice period (64 removed funds, 79 added funds, 6 dates):
   the period has 6 reconstitutions in 5.5 years). k = 0, H = 10, press_hi: +1.32%, t 4.73, 6 of 6.
   Added funds: close of A-5 to close of A-1 +0.87% net of the kept funds and costs, t 3.03, 5 of 6 dates; the
   largest single day is A-5 itself (+0.68%), before the entry.
-Results, confirmation: see the end of this docstring (CONFIRMATION_PLACEHOLDER).
+Results, confirmation (scored once, 2027-01-02, after commit a7c78c1 froze k = 2, H = 10, press_hi): REJECT.
+  Frozen rule, 10 reconstitutions 2022-01..2026-07, 66 trades: gross +1.33%, kept funds +1.12%, costs 0.10%, mean
+  net excess +0.11%, t 0.20 clustered by date (needed above 2), positive on 5 of 10 dates (needed 8), book $249 a
+  year net of costs but $12 a year after the kept funds' return (needed $200 on both). All three tests fail.
+  Per date (net excess, %): 2022-01 +2.38, 2022-07 +1.07, 2023-01 -0.10, 2023-07 +0.23, 2024-01 -0.27, 2024-07
+  -0.80, 2025-01 -0.94, 2025-07 -3.29, 2026-01 +2.92, 2026-07 +0.76.
+  Secondary (k = 0, same hold and rule; not the verdict): +0.47%, t 1.34, 4 of 10 dates, $348 / $78 a year.
+  Description only, all 138 removed funds bought at the close of L: +0.31% (t 1.36, 6 of 10) after 5 days, +0.47%
+  (t 2.24, 5 of 10) after 10, +0.77% (t 1.50, 8 of 10) after 20; no cell of the 45-cell confirmation grid meets
+  the three tests together.
+  Path 2022-2026: removed funds -0.45% on the first day after the announcement (day -5, volume 1.8x), -1.35% by
+  the close of L (volume 6.2x on L only: one selling day), +0.45% over the next three days, +0.8% by day +10,
+  then no further recovery (-0.5% to -0.75% to day +30). In 2017-2021 the fall before the first sale was -2.4%.
+  Added funds: +0.90% on day -5 (before the entry), +1.47% by the close of A-1, then -0.9% over the next five days
+  and back to zero by day +22. Entry at the close of A-5, exit at the close of A-1: gross +0.14%, +0.31% net of
+  the kept funds and costs (t 2.14, 8 of 10 dates), book $71 a year net of costs: the rise happens on the day
+  after the announcement, before an order at the close of A-5 can be filled. Entry at A-3: +0.01%.
+  Prices: the closing-cross price was found for 126 of 138 confirmation trades and equals the bar close in all of
+  them. Quoted half-spread of removed funds on L: median 7.2 bp (2022-2026), cost per side about 4.5 bp.
+  January 2027: third Friday 2027-01-15, Monday 2027-01-18 is a holiday, so E = 2027-01-19, L = 2027-01-15, and the
+  list is due after the close of 2027-01-08. It is not published yet; nothing is scored. Under the frozen rule the
+  buys would be the removed funds with a pressure ratio above the median of that list, at the close of 2027-01-13.
     python src/study225_yyy_deletions.py members | holdings | fetch | events | spread choice | choice | freeze |
                                          confirm
 Output: results/study225_events.csv (every addition and removal: dates, weight, trade size, pressure ratio),
