@@ -21,7 +21,6 @@ data-access check, then pre-registered tests. At most one idea round a week. Eve
 results/idea_log.csv.
 
 ## Running (idea round 3, started 2027-01-02; all ideas and scores in results/idea_log.csv)
-- 224 (running): regular-hours limit bids 2-3% below the prior close in exchange-listed preferreds and baby bonds
 - 226 (running): sibling closed-end fund rotation on relative discount
 
 ## Cost model note (2027-01-02, from study 222)
@@ -65,6 +64,8 @@ extended-hours costs are unmeasured. Tape-modeled fills of resting limit orders 
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 224 Reject: resting bids 2% below the prior close in preferred shares and baby bonds: no setting positive on
+  2019-22; frozen book +0.17% a fill in 2023-26 (t 0.65); the most certain fills lose 0.27%; low prints last hours
 - 225 Reject: closed-end funds removed from the YYY index: +1.72% net in 2017-21 (three-day January transitions) but
   +0.11% in 2022-26 (t 0.20, one-day changes twice a year); additions rise 1.47% before inclusion, 0.90% of it on
   the first day after the announcement

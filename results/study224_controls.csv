@@ -1,0 +1,127 @@
+period,item,n,value,pct,t
+choice 2019-01..2022-12,eligible issue-days,591764,587.0675,,
+choice 2019-01..2022-12,share of eligible issue-days with a trade,591764,0.9964,,
+choice 2019-01..2022-12,X=0.02: share of eligible issue-days with the low below the limit (fill rate),591764,0.0800,,
+choice 2019-01..2022-12,"X=0.02: of those, share with the open already below the limit",47365,0.2426,,
+choice 2019-01..2022-12,"all eligible issue-days: prior close to day-5 close with dividends, gross",587831,,0.1633,1.5794
+choice 2019-01..2022-12,"X=0.02: every eligible fill, exit lim5: gross from the limit",47365,,-1.2926,-2.4247
+choice 2019-01..2022-12,"X=0.02: every eligible fill, exit lim5: net",47365,,-1.5686,-2.8605
+choice 2019-01..2022-12,"X=0.02: every eligible fill, exit close0: gross from the limit",47365,,-0.3570,-1.0249
+choice 2019-01..2022-12,"X=0.02: every eligible fill, exit close0: net",47365,,-1.0752,-3.0925
+choice 2019-01..2022-12,"X=0.02: every eligible fill, exit close1: gross from the limit",47365,,-0.5156,-1.3813
+choice 2019-01..2022-12,"X=0.02: every eligible fill, exit close1: net",47365,,-1.2688,-3.3976
+choice 2019-01..2022-12,"X=0.02: every eligible fill, exit close5: gross from the limit",47365,,-0.1325,-0.1654
+choice 2019-01..2022-12,"X=0.02: every eligible fill, exit close5: net",47365,,-0.9147,-1.1435
+choice 2019-01..2022-12,"X=0.02: every eligible fill, exit lim5: gross from the limit",47365,,-1.2926,-2.4247
+choice 2019-01..2022-12,"X=0.02: every eligible fill, exit lim5: net",47365,,-1.5686,-2.8605
+choice 2019-01..2022-12,"filled issue-days: day close to day-5 close, gross",47294,,0.4148,0.5068
+choice 2019-01..2022-12,"unfilled issue-days (traded): day close to day-5 close, gross",540525,,0.1186,2.2574
+choice 2019-01..2022-12,filled minus the same day's unfilled mean: day close to day-5 close,47294,,0.2187,0.4338
+choice 2019-01..2022-12,"filled issue-days: day close to next close, gross",47340,,-0.0574,-0.1591
+choice 2019-01..2022-12,"unfilled issue-days (traded): day close to next close, gross",541922,,0.0349,1.6245
+choice 2019-01..2022-12,"filled issue-days: limit to the fill-day close, gross",47365,,-0.3570,-1.0249
+choice 2019-01..2022-12,book primary r100 X=0.02 rand lim5: bids a day,3383,3.3562,,
+choice 2019-01..2022-12,book primary r100 X=0.02 rand lim5: share of bids filled,3383,0.0647,,
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5: filled bids, prior close to day-5 close, gross",219,,-1.7846,-2.5718
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5: unfilled bids, prior close to day-5 close, gross",3144,,0.3191,4.1815
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5: filled bids, day close to day-5 close, gross",219,,0.3635,0.4501
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5: unfilled bids (traded), day close to day-5 close, gross",3144,,0.1466,2.1618
+choice 2019-01..2022-12,book variant o20 X=0.02 dipfreq_ex lim5: bids a day,14292,14.1786,,
+choice 2019-01..2022-12,book variant o20 X=0.02 dipfreq_ex lim5: share of bids filled,14292,0.1376,,
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5: filled bids, prior close to day-5 close, gross",1965,,-1.5741,-8.0774
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5: unfilled bids, prior close to day-5 close, gross",12249,,0.7603,11.6324
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5: filled bids, day close to day-5 close, gross",1965,,0.1540,0.8253
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5: unfilled bids (traded), day close to day-5 close, gross",12249,,0.3869,6.5975
+choice 2019-01..2022-12,"every eligible fill, PFF fell more than 1% that day: net",12955,,-4.9835,-2.7855
+choice 2019-01..2022-12,"every eligible fill, other days: net",34410,,-0.2829,-1.4217
+choice 2019-01..2022-12,"every eligible fill, issuer stock fell more than 5% that day: net",7793,,-7.0033,-3.4612
+choice 2019-01..2022-12,"every eligible fill, issuer stock did not: net",32683,,-0.3242,-1.5777
+choice 2019-01..2022-12,"every eligible fill, issuer stock unknown: net",6889,,-1.3249,-3.2249
+choice 2019-01..2022-12,"every eligible fill, open below the limit: net",11490,,-3.6753,-2.8998
+choice 2019-01..2022-12,"every eligible fill, open at or above the limit: net",35875,,-0.8939,-2.3153
+choice 2019-01..2022-12,"every eligible fill, exit at the sell limit: net",29677,,2.0915,726.3304
+choice 2019-01..2022-12,"every eligible fill, exit at a close: net",17688,,-7.7097,-6.5719
+choice 2019-01..2022-12,"every eligible fill, ex-dividend day fills: net",806,,-2.7367,-1.7397
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5 fills, PFF fell more than 1% that day: net",50,,-2.4752,-1.5103
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5 fills, other days: net",169,,0.1472,0.4182
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5 fills, issuer stock fell more than 5% that day: net",26,,-6.2050,-2.0014
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5 fills, issuer stock did not: net",156,,0.4193,1.2607
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5 fills, issuer stock unknown: net",37,,-0.0802,-0.1235
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5 fills, open below the limit: net",47,,-1.7190,-1.6113
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5 fills, open at or above the limit: net",172,,-0.1052,-0.2078
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5 fills, exit at the sell limit: net",142,,2.1242,84.3496
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5 fills, exit at a close: net",77,,-5.2017,-4.6553
+choice 2019-01..2022-12,"book primary r100 X=0.02 rand lim5 fills, ex-dividend day fills: net",2,,2.0746,
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, PFF fell more than 1% that day: net",252,,-1.9246,-3.1140
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, other days: net",1715,,0.1656,1.3505
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, issuer stock fell more than 5% that day: net",228,,-2.2883,-3.6087
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, issuer stock did not: net",1381,,0.2204,1.8051
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, issuer stock unknown: net",358,,0.0456,0.1743
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, open below the limit: net",411,,-0.4871,-1.7484
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, open at or above the limit: net",1556,,-0.0005,-0.0037
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, exit at the sell limit: net",1286,,2.0939,300.7582
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, exit at a close: net",681,,-4.2494,-15.1215
+choice 2019-01..2022-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, ex-dividend day fills: net",44,,-1.0112,-1.1466
+confirmation 2023-01..2026-12,eligible issue-days,566207,567.9107,,
+confirmation 2023-01..2026-12,share of eligible issue-days with a trade,566207,0.9976,,
+confirmation 2023-01..2026-12,X=0.02: share of eligible issue-days with the low below the limit (fill rate),566207,0.0714,,
+confirmation 2023-01..2026-12,"X=0.02: of those, share with the open already below the limit",40440,0.1743,,
+confirmation 2023-01..2026-12,"all eligible issue-days: prior close to day-5 close with dividends, gross",563653,,0.1405,3.4925
+confirmation 2023-01..2026-12,"X=0.02: every eligible fill, exit lim5: gross from the limit",40440,,0.1321,1.3598
+confirmation 2023-01..2026-12,"X=0.02: every eligible fill, exit lim5: net",40440,,-0.0942,-0.9308
+confirmation 2023-01..2026-12,"X=0.02: every eligible fill, exit close0: gross from the limit",40440,,0.1860,3.0087
+confirmation 2023-01..2026-12,"X=0.02: every eligible fill, exit close0: net",40440,,-0.4359,-7.5162
+confirmation 2023-01..2026-12,"X=0.02: every eligible fill, exit close1: gross from the limit",40440,,0.1566,1.6496
+confirmation 2023-01..2026-12,"X=0.02: every eligible fill, exit close1: net",40440,,-0.4956,-5.3766
+confirmation 2023-01..2026-12,"X=0.02: every eligible fill, exit close5: gross from the limit",40440,,0.2224,1.5897
+confirmation 2023-01..2026-12,"X=0.02: every eligible fill, exit close5: net",40440,,-0.4396,-3.1630
+confirmation 2023-01..2026-12,"X=0.02: every eligible fill, exit lim5: gross from the limit",40440,,0.1321,1.3598
+confirmation 2023-01..2026-12,"X=0.02: every eligible fill, exit lim5: net",40440,,-0.0942,-0.9308
+confirmation 2023-01..2026-12,"filled issue-days: day close to day-5 close, gross",40372,,0.1295,1.0743
+confirmation 2023-01..2026-12,"unfilled issue-days (traded): day close to day-5 close, gross",523269,,0.1131,3.3865
+confirmation 2023-01..2026-12,filled minus the same day's unfilled mean: day close to day-5 close,40372,,0.0284,0.3677
+confirmation 2023-01..2026-12,"filled issue-days: day close to next close, gross",40426,,-0.0074,-0.0848
+confirmation 2023-01..2026-12,"unfilled issue-days (traded): day close to next close, gross",524169,,0.0284,2.2913
+confirmation 2023-01..2026-12,"filled issue-days: limit to the fill-day close, gross",40440,,0.1860,3.0087
+confirmation 2023-01..2026-12,book primary r100 X=0.02 rand lim5: bids a day,3364,3.3741,,
+confirmation 2023-01..2026-12,book primary r100 X=0.02 rand lim5: share of bids filled,3364,0.0657,,
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5: filled bids, prior close to day-5 close, gross",221,,-1.5777,-4.8116
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5: unfilled bids, prior close to day-5 close, gross",3130,,0.3609,7.3555
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5: filled bids, day close to day-5 close, gross",221,,0.3833,1.1903
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5: unfilled bids (traded), day close to day-5 close, gross",3130,,0.2008,4.6264
+confirmation 2023-01..2026-12,book variant o20 X=0.02 dipfreq_ex lim5: bids a day,13957,13.9990,,
+confirmation 2023-01..2026-12,book variant o20 X=0.02 dipfreq_ex lim5: share of bids filled,13957,0.1470,,
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5: filled bids, prior close to day-5 close, gross",2049,,-1.5154,-10.8605
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5: unfilled bids, prior close to day-5 close, gross",11769,,0.6489,10.9098
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5: filled bids, day close to day-5 close, gross",2049,,0.1918,1.4051
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5: unfilled bids (traded), day close to day-5 close, gross",11769,,0.2671,4.9863
+confirmation 2023-01..2026-12,"every eligible fill, PFF fell more than 1% that day: net",8625,,-0.9082,-2.4319
+confirmation 2023-01..2026-12,"every eligible fill, other days: net",31815,,0.1265,1.8306
+confirmation 2023-01..2026-12,"every eligible fill, issuer stock fell more than 5% that day: net",3831,,-2.9202,-6.4630
+confirmation 2023-01..2026-12,"every eligible fill, issuer stock did not: net",31283,,0.2251,2.9627
+confirmation 2023-01..2026-12,"every eligible fill, issuer stock unknown: net",5326,,0.0630,0.6797
+confirmation 2023-01..2026-12,"every eligible fill, open below the limit: net",7048,,-0.9544,-4.8494
+confirmation 2023-01..2026-12,"every eligible fill, open at or above the limit: net",33392,,0.0874,0.8685
+confirmation 2023-01..2026-12,"every eligible fill, exit at the sell limit: net",25719,,2.1009,571.0299
+confirmation 2023-01..2026-12,"every eligible fill, exit at a close: net",14721,,-3.9293,-20.1458
+confirmation 2023-01..2026-12,"every eligible fill, ex-dividend day fills: net",641,,0.0826,0.4282
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5 fills, PFF fell more than 1% that day: net",43,,-1.0474,-1.5862
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5 fills, other days: net",178,,0.4605,1.7031
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5 fills, issuer stock fell more than 5% that day: net",20,,-2.1817,-1.8740
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5 fills, issuer stock did not: net",167,,0.3637,1.2498
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5 fills, issuer stock unknown: net",34,,0.5831,1.1564
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5 fills, open below the limit: net",30,,0.1325,0.2030
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5 fills, open at or above the limit: net",191,,0.1726,0.6220
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5 fills, exit at the sell limit: net",148,,2.0878,144.4586
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5 fills, exit at a close: net",73,,-3.7268,-6.6723
+confirmation 2023-01..2026-12,"book primary r100 X=0.02 rand lim5 fills, ex-dividend day fills: net",4,,-1.1235,
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, PFF fell more than 1% that day: net",210,,-0.8132,-1.9339
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, other days: net",1841,,0.1468,1.2186
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, issuer stock fell more than 5% that day: net",156,,-1.8378,-2.8088
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, issuer stock did not: net",1559,,0.2591,2.0500
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, issuer stock unknown: net",336,,-0.0524,-0.2417
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, open below the limit: net",372,,-0.2619,-0.9059
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, open at or above the limit: net",1679,,0.1173,0.9122
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, exit at the sell limit: net",1314,,2.0871,406.5630
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, exit at a close: net",737,,-3.5859,-13.9308
+confirmation 2023-01..2026-12,"book variant o20 X=0.02 dipfreq_ex lim5 fills, ex-dividend day fills: net",58,,0.1679,0.2679

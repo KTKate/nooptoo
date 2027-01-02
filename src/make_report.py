@@ -360,6 +360,15 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("224", "Resting day limit bids 2% below the prior close (less the dividend on ex-days) in exchange-listed preferred "
+     "shares and baby bonds (1,317 issues incl. delisted; 100 shares, at most 4 positions), sold by a limit at the "
+     "prior close within 5 days, else at the day-5 close (160 settings on 2019-22; frozen, then scored once)", "Reject",
+     "No setting was positive on 2019-22 (-0.10% to -4.75% a fill). Frozen book 2023-26: 221 fills, +0.17% net a fill "
+     "(t 0.65), 74% winners; the 67% that exit at the sell limit gain 2.09%, the 33% sold on day 5 lose 3.73%. The "
+     "most certain fills (at least 500 shares printed below the limit in protected prints) lose 0.27%. Low prints "
+     "last a median 2.4 hours, so most are not brief; fills on days the issuer's stock falls 5%+ lose 2.9%. Seen "
+     "afterwards: fills whose low prints span under 60 seconds gain 1.62% (t 6.7), but that is known only after the "
+     "fact. Odd-lot bids have no trade-through protection; SEC is reported to have rescinded Rule 611 from 2027-06."),
     ("225", "Closed-end funds removed from the index behind the YYY ETF (January and July reconstitutions; 64 removals "
      "2017-21, 138 in 2022-26): buy those with above-median selling pressure at the close two days before the last "
      "index day, hold 10 days, vs the funds that stay in the index (27 settings on 2017-21; frozen, then scored once)",

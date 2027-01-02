@@ -1,0 +1,15 @@
+{
+ "verdict": "Reject",
+ "primary": {
+  "t1": false,
+  "t2": true,
+  "t3": true,
+  "t4": true
+ },
+ "variant": {
+  "t1": false,
+  "t2": true,
+  "t3": false,
+  "t4": false
+ }
+}

@@ -115,7 +115,65 @@ Results
     Frozen by the fallback: primary r100, X = 2%, random bids, exit lim5 (219 fills, 1.1 a week, net -0.45%, t
     -0.98, -$128 a year, positive in 2 of 4 years); variant o20, X = 2%, dipfreq_ex, exit lim5 (1,967 fills, net
     -0.10%, t -0.74, -$141 a year).
-  CONFIRMATION_RESULTS_PLACEHOLDER
+  Confirmation 2023-01..2026-12, scored once after the commit (results/study224_confirm.csv, study224_fills.csv):
+    Primary r100, X = 2%, random bids, exit lim5: 221 fills in 165 issues, 1.1 a week, 3.4 bids a day of which 6.6%
+    fill. Gross +0.38%, cost 21 bp, net +0.17% per fill, t 0.65, median +2.05%, win rate 74%, +$250 a year,
+    worst fill -17.1%. By year: 2023 +0.26% (90 fills), 2024 +0.56% (41), 2025 +0.87% (40), 2026 -0.87% (50).
+    67% of fills exit at the sell limit (+2.09% net); the 33% sold at the day-5 close lose 3.73% on average.
+    Tests: (1) t > 2: fails (0.65). (2) positive in 3 of 4 years: holds. (3) $200 a year: holds ($250).
+    (4) fills with at least 100 shares in protected prints below the limit (214 of 221): +0.17%: holds.
+    Second columns: Rule 605 cost for marketable sales +0.27% (t 1.11, $347 a year); fill at the open when the
+    open is below the limit +0.35% (t 1.35, $425); measured 15:55 quotes of the exit day +0.14% (t 0.51, $200;
+    quoted half-spread of the 73 closing sales: mean 88 bp, median 50 bp, model 76 and 62 bp; a closing cross of
+    at least 100 shares on 40% of them).
+    Variant o20, X = 2%, dipfreq_ex, exit lim5: 2,051 fills, 10.3 a week, net +0.05% (t 0.41), +$143 a year,
+    positive in 3 of 4 years; measured quotes -0.05%; Rule 605 cost +0.17% (t 1.45); fills at the open +0.32%
+    (t 2.69). Two fills without an exit: CLVT.PRA (a mandatory convertible preferred that converted; counted as a
+    total loss by the rule; at the fill-day close the book's net is +0.10%, t 0.89) and NSA.PRB (valued at its
+    last close). Tests (1) and (3) fail.
+    Verdict: Reject. The primary book fails test 1 and the variant fails tests 1 and 3.
+  Trade records of the primary book's 221 fills (results/study224_trade_check.csv): every fill has prints below
+    the limit in the trade records. Volume below the limit: 51% regular prints of 100 shares or more (59% of that
+    off exchange, venue D), 19% intermarket sweeps, 11% odd lots, 19% opening or closing auction prints, under
+    0.1% exempt conditions. 97% of fills have at least 100 shares in protected prints below the limit, 99% with
+    sweeps, 69% at least 100 shares in protected prints on an exchange, 69% at least 500 shares in protected
+    prints, 78% at least 500 shares in prints of any class. The first print below the limit is off exchange (D)
+    in 112 fills, on NYSE in 45, Nasdaq 19; it is an odd lot in 106, a regular round lot in 89, a sweep in 19, an
+    auction print in 7; median size 100 shares; before 09:35 in 13%, after 15:50 in 5%. Median time from the
+    first to the last print below the limit 2.4 hours (31 fills within 60 seconds). A regular print above the
+    sell limit later on the fill day: 27% of fills.
+    Net by how much volume printed below the limit: at least 500 shares in protected prints (153 fills) -0.27%
+    (t -0.77, Rule 605 cost -0.15%); at least 500 shares in any class (173) -0.12% (t -0.38, Rule 605 -0.01%);
+    at least 100 shares in protected prints on an exchange (152) -0.22% (t -0.67). The fills that are most
+    certain to be real lose; the gain of the whole book comes from fills with little volume below the limit.
+    Not pre-registered, seen after the result: the 31 fills whose prints below the limit span at most 60 seconds
+    earn +1.62% (t 6.7) and the 180 fills with prints below the limit for more than 10 minutes -0.15% (variant:
+    342 fills +1.44%, 1,580 fills -0.33%). Short low prints do recover, as the mechanism says, but whether a print
+    stays short is known only afterwards, and those are the prints a resting order is least likely to receive.
+  Controls 2023-2026 (results/study224_controls.csv; 2019-2022 in the same file): every eligible issue-day, prior
+    close to day-5 close +0.14% gross. Low below the 2% limit on 7.1% of eligible issue-days (17% of them with
+    the open already below). Every eligible fill (40,440): limit to the same close +0.19% gross, -0.44% net; exit
+    lim5 +0.13% gross, -0.09% net (t -0.9). Day close to day-5 close: filled +0.13%, unfilled +0.11% (difference
+    +0.03%, t 0.4). Primary book: filled bids -1.58% from the prior close to the day-5 close, unfilled +0.36%.
+    PFF down more than 1% that day: every eligible fill -0.91% net (t -2.4), other days +0.13% (t 1.8); primary
+    book -1.05% (43 fills) and +0.46% (178, t 1.7). Issuer stock down more than 5% that day: every eligible fill
+    -2.92% (t -6.5), not down +0.23% (t 3.0), unknown +0.06%; primary book -2.18% (20), +0.36% (167), +0.58% (34).
+    Open below the limit: every eligible fill -0.95%, otherwise +0.09%; primary book +0.13% (30) and +0.17% (191).
+  Every setting on 2023-2026 (context, results/study224_confirm_all_settings.csv): 27 of 160 executable settings
+    above zero, 2 with t > 2 (o20, random bids, lim5, X = 3% and 4%: +0.48% and +0.76%, $226 and $185 a year);
+    the reference "all" with exit lim5 reaches t 2.2-3.1. None of these was chosen in 2019-2022, where all lose.
+  Limits: (1) Study 222 (Alpaca Rule 605 files 2026-08..11): of executable non-marketable limit orders of
+    $250-5,000 only 27% of the shares were executed although the market traded at a fillable price for 93% of
+    them; filled resting orders were 3.7 bp ahead of the midpoint after 50 ms and 0.3 bp behind after 5 minutes.
+    A print below the limit is therefore weak evidence of a fill, and the fills most likely to be received are
+    the ones with much volume below the limit, which lose here. (2) Fill price is the limit; no order was placed.
+    (3) The universe misses delisted Nasdaq-style and NYSE notes without a dividend record and a few preferreds
+    whose name has none of the rule's words (CHSCN, TCBIP, IPLDP in the check list); issues known only from
+    dividend records have no name, so convertible preferreds among them could not be removed (CLVT.PRA,
+    RYAM.PRA). (4) No call or redemption announcements: the corporate-action types for them are empty. (5) The
+    closing cross and half-spread model set the cost of a sale at a close; measured exit-day quotes are 11 bp
+    wider on average than the model for the primary book. (6) The issuer stock is unknown for 12% of eligible
+    issue-days. (7) Rule 611 ends about 2027-06-21; test 4 has no forward meaning after that date.
 """
 import json
 import os
