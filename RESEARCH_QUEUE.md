@@ -20,8 +20,9 @@ When no runnable study is listed, follow docs/IDEA_PIPELINE.md: four independent
 data-access check, then pre-registered tests. At most one idea round a week. Every idea, run or not, is logged in
 results/idea_log.csv.
 
-## Running (idea round 2, started 2026-12-26; all ideas and scores in results/idea_log.csv)
-- none (idea round 2 is finished; the next round may start on or after 2027-01-02)
+## Running (idea round 3, started 2027-01-02; all ideas and scores in results/idea_log.csv)
+- idea searches in progress: verified public trade records of small accounts; practitioner strategies with live
+  evidence since 2022
 
 ## Shadows (no orders; scored from prices after the fact)
 - 218L: forward record from 2027-01-04 of the limit-on-close book "20 names with the most late falls in 60 sessions,
