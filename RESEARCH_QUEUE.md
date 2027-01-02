@@ -21,14 +21,21 @@ data-access check, then pre-registered tests. At most one idea round a week. Eve
 results/idea_log.csv.
 
 ## Running (idea round 3, started 2027-01-02; all ideas and scores in results/idea_log.csv)
-- 222 (running): measured execution cost at Alpaca from its SEC Rule 605 files (2026-08 to 2026-11) against the
-  project's cost model; which cost-based rejections would change
 - 224 (running): regular-hours limit bids 2-3% below the prior close in exchange-listed preferreds and baby bonds
 - 225 (queued): closed-end funds deleted from the YYY index each January and July: buy the close before the
   effective date, hold 5-20 days
 - 226 (queued): sibling closed-end fund rotation on relative discount
 
+## Cost model note (2027-01-02, from study 222)
+New studies with marketable orders in regular hours report two nets: the existing model (quoted half-spread + 2.3 bp a
+side) and the measured cost (0.43 x quoted half-spread + 0.1 bp a side; quoted half-spread at the open is 17-35%
+below the model). The pass rule uses the existing model unless the frozen file says otherwise. Auction and
+extended-hours costs are unmeasured. Tape-modeled fills of resting limit orders overstate real fills (27% executed).
+
 ## Shadows (no orders; scored from prices after the fact)
+- IWM held overnight only (buy the closing auction, sell the opening auction, every night), rule fixed 2027-01-02
+  after study 222's re-score (+6.5 bp a night, t 2.5, 2020-26; about zero in 2020-23): record from 2027-01-04
+  against IWM buy-and-hold and T-bills at 0.5 bp a round trip; report with the quarterly 218L score
 - 223: failed drug developers below net cash, frozen rule (results/study223_frozen.json), entries from 2027-01;
   rerun src/study223_biotech_net_cash.py each half year (first: 2027-07); also report the price-at-least-$1 subset
 - 218L: forward record from 2027-01-04 of the limit-on-close book "20 names with the most late falls in 60 sessions,
@@ -60,6 +67,9 @@ results/idea_log.csv.
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 222 Caveat (measurement): Alpaca market orders of $250-5,000 paid 0.39-0.49 of the quoted half-spread (Rule 605
+  files, 2026-08..11); liquid stocks 1.3 bp a side vs 4.4-11.7 bp in the cost model. No rejection reversed; 13 of
+  18 re-scored studies have a period that changes. Resting limit orders fill 27% and are adversely selected
 - 223 Reject: failed drug developers below net cash: +20.6% net over XBI per trade but t 1.27, median +0.2%, one
   trade is 74% of the dollars; 2016-21 entries lose 4.5%. Events not below net cash lose 8.1%. Forward record kept
 - 220 Reject: federal awards of 5%+ of a small company's revenue: no rise after the action date that can be bought

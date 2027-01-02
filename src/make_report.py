@@ -360,6 +360,17 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("222", "Measurement: real execution cost at Alpaca from its SEC Rule 605 files (2026-08..2026-11, 8.8 million "
+     "whole-share market orders of $250-5,000) against the project's cost model; 18 cost-based rejections re-scored",
+     "Caveat",
+     "Market orders paid 0.39-0.49 of the quoted half-spread in every spread band (94-96% of shares filled inside the "
+     "quote). For the 500 most traded stocks: 1.28 bp a side measured against 4.4 bp (15:45), 5.1 bp (12:00) and 11.7 "
+     "bp (09:35) charged by the model; the 2.0 bp slippage term has no counterpart in the files, and the model's "
+     "quoted spread is 17-35% too wide before 10:30. No rejection is reversed; in 13 of 18 studies one period changes "
+     "sign or crosses t 2 (201 goes from -6 bp to about zero; IWM held overnight only: +6.5 bp a night, t 2.5, "
+     "2020-26). Resting limit orders: 27% of shares executed although the market traded at a fillable price for "
+     "93%, and the midpoint then moves against the fill by about the spread earned. Limits: 4 months, all customers, "
+     "all times of day; auction and extended-hours orders are not covered; a systematic account may get less."),
     ("223", "Failed drug developers below net cash: after an 8-K announcing a strategic-alternatives review, buy the next "
      "close if market value is below cash minus all liabilities (net cash at least $10M), hold 90 days or until a "
      "merger, tender or liquidation is announced, vs XBI (215 events 2016-26, 56 met the condition; rule fixed before "
