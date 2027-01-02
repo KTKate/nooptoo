@@ -21,8 +21,9 @@ data-access check, then pre-registered tests. At most one idea round a week. Eve
 results/idea_log.csv.
 
 ## Running (idea round 3, started 2027-01-02; all ideas and scores in results/idea_log.csv)
-- idea searches in progress: verified public trade records of small accounts; practitioner strategies with live
-  evidence since 2022
+- 222 (running): measured execution cost at Alpaca from its SEC Rule 605 files (2026-08 to 2026-11) against the
+  project's cost model; which cost-based rejections would change
+- idea search in progress: practitioner strategies with live evidence since 2022
 
 ## Shadows (no orders; scored from prices after the fact)
 - 218L: forward record from 2027-01-04 of the limit-on-close book "20 names with the most late falls in 60 sessions,
