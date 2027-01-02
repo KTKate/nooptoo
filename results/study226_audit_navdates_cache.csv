@@ -1,0 +1,24 @@
+test,offset,n,value
+N-CSR NAV printed,-3,104,0.07692307692307693
+N-CSR NAV printed,-2,106,0.03773584905660377
+N-CSR NAV printed,-1,93,0.053763440860215055
+N-CSR NAV printed,0,119,0.8487394957983193
+N-CSR NAV printed,1,101,0.07920792079207921
+N-CSR NAV printed,2,113,0.09734513274336283
+N-CSR NAV printed,3,111,0.10810810810810811
+ex-date: slope of NAV return on distribution/NAV,-2,15003,0.006108855460836896
+ex-date: slope of price return on distribution/NAV,-2,15003,0.10211831155403116
+ex-date: slope of NAV return on distribution/NAV,-1,15003,-0.029656073804410037
+ex-date: slope of price return on distribution/NAV,-1,15003,0.04453781536057812
+ex-date: slope of NAV return on distribution/NAV,0,15003,-0.9015943313361862
+ex-date: slope of price return on distribution/NAV,0,15003,-1.0061780456592855
+ex-date: slope of NAV return on distribution/NAV,1,15003,0.01586419420440932
+ex-date: slope of price return on distribution/NAV,1,15003,-0.1883775223864478
+ex-date: slope of NAV return on distribution/NAV,2,15003,0.11526007275471023
+ex-date: slope of price return on distribution/NAV,2,15003,0.014084627517698081
+median correlation of NAV return with SPY,-1,84,0.05308730498082547
+median correlation of NAV return with SPY,0,84,0.5671346568154843
+median correlation of NAV return with SPY,1,84,-0.056960806314329204
+median correlation of NAV return with MUB,-1,35,0.4874547639287608
+median correlation of NAV return with MUB,0,35,0.6734529994219074
+median correlation of NAV return with MUB,1,35,0.152387949704247
