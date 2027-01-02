@@ -21,8 +21,7 @@ data-access check, then pre-registered tests. At most one idea round a week. Eve
 results/idea_log.csv.
 
 ## Running (idea round 3, started 2027-01-02; all ideas and scores in results/idea_log.csv)
-- 226B (running): price the 558 confirmation trades of study 226 at the quotes 10 minutes before the close (buy at
-  the ask, sell at the bid; and at the measured Rule 605 cost), because the closing auctions are too small
+- none (idea round 3 is finished; the next round may start on or after 2027-01-09)
 
 ## Cost model note (2027-01-02, from study 222)
 New studies with marketable orders in regular hours report two nets: the existing model (quoted half-spread + 2.3 bp a
@@ -37,6 +36,8 @@ extended-hours costs are unmeasured. Tape-modeled fills of resting limit orders 
   their history), results/study226_forward_trades.csv, _summary.csv and _signals.csv (the orders the rule would
   place at that day's close; no order is placed). The pass test is read once, at the first 30 June or 31 December
   with at least 150 closed trades (expected 2028-06-30)
+  The record prices trades at the close; buying at the ask and selling at the bid 10 minutes earlier cost 0.10
+  points a trade more in 2022-26 (study 226B), so read the forward result with that deducted as the cautious case
 - IWM held overnight only (buy the closing auction, sell the opening auction, every night), rule fixed 2027-01-02
   after study 222's re-score (+6.5 bp a night, t 2.5, 2020-26; about zero in 2020-23): record from 2027-01-04
   against IWM buy-and-hold and T-bills at 0.5 bp a round trip; report with the quarterly 218L score
@@ -71,6 +72,9 @@ extended-hours costs are unmeasured. Tape-modeled fills of resting limit orders 
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 226B: study 226 trades re-priced at quotes 10 minutes before the close: buy at the ask and sell at the bid gives
+  +1.07% over siblings a trade (t 8.5) and 7.4% a year for a long-only account in 2022-26 (T-bills 3.9%); at the
+  measured cost +1.20% and 8.5%. Execution by market order near 15:50 is workable; displayed size covers 79%
 - 226A audit: no error found; independent code reproduces 558 of 558 trades. Long-only account 5.7-8.2% a year in
   2022-26 vs T-bills 3.9%, 60/40 6.1%, SPY 10.3%; beats closed-end funds at equal exposure (t 2.1-2.9). Closing
   auctions are too small for a $2,000 order on 92% of days, so execution must be tested another way (226B)

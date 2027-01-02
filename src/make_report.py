@@ -376,7 +376,10 @@ studies = [
      "60/40 6.1%, SPY 10.3%, and 1.1-2.9% for closed-end funds at the same exposure (excess over those: t 2.1-2.9); "
      "it lost 9-17% in 2022. A $2,000 order exceeds 5% of the closing auction on 92% of trade days (median cross "
      "$7,254, none on 11%), so the auction cost assumption is unsupported; 22 bp more cost a side removes the margin "
-     "over T-bills. No-order forward record from 2027-01-04."),
+     "over T-bills. Re-priced at real quotes 10 minutes before the close (226B, all 1,116 trade days had a quote, "
+     "median spread 17 bp): buy at the ask and sell at the bid gives +1.07% over siblings (t 8.5, 5 of 5 years) and "
+     "7.4% a year for the account; at the measured Rule 605 cost +1.20% (t 9.6) and 8.5% a year. The displayed size "
+     "covers a $2,000 order on both days in 79% of trades. No-order forward record from 2027-01-04."),
     ("224", "Resting day limit bids 2% below the prior close (less the dividend on ex-days) in exchange-listed preferred "
      "shares and baby bonds (1,317 issues incl. delisted; 100 shares, at most 4 positions), sold by a limit at the "
      "prior close within 5 days, else at the day-5 close (160 settings on 2019-22; frozen, then scored once)", "Reject",
