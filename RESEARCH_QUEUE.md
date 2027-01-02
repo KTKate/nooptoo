@@ -21,8 +21,8 @@ data-access check, then pre-registered tests. At most one idea round a week. Eve
 results/idea_log.csv.
 
 ## Running (idea round 3, started 2027-01-02; all ideas and scores in results/idea_log.csv)
-- 226A (running): independent audit of study 226 (look-ahead check, fresh re-implementation on a sample of groups,
-  book-level return against T-bills, SPY and a closed-end fund average)
+- 226B (running): price the 558 confirmation trades of study 226 at the quotes 10 minutes before the close (buy at
+  the ask, sell at the bid; and at the measured Rule 605 cost), because the closing auctions are too small
 
 ## Cost model note (2027-01-02, from study 222)
 New studies with marketable orders in regular hours report two nets: the existing model (quoted half-spread + 2.3 bp a
@@ -71,6 +71,9 @@ extended-hours costs are unmeasured. Tape-modeled fills of resting limit orders 
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 226A audit: no error found; independent code reproduces 558 of 558 trades. Long-only account 5.7-8.2% a year in
+  2022-26 vs T-bills 3.9%, 60/40 6.1%, SPY 10.3%; beats closed-end funds at equal exposure (t 2.1-2.9). Closing
+  auctions are too small for a $2,000 order on 92% of days, so execution must be tested another way (226B)
 - 226 Candidate: sibling closed-end fund discount gaps: frozen rule passed on 2022-26 (+1.17% net over siblings a
   trade, t 9.4, 5 of 5 years, 80% winners). Long-only book $890 a year after costs, $611 over the fund-type
   average; NAV data covers surviving funds only; audit and forward record under way

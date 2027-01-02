@@ -5,16 +5,29 @@ the text of its docstring and from results/study226_frozen.json (groups, term ha
 Inputs fetched here: Yahoo chart API (NAV, symbol X<ticker>X as listed in results/study226_groups.csv), Alpaca daily
 bars (raw and adjustment="all"), Alpaca cash dividends, Alpaca SIP trades around the close. All Alpaca requests go
 through src/alpaca_data.py (its session and its shared rate limiter). Inputs reused from the study's cache after a
-sample check against fresh requests (see `check_cache`): data/local/sib226/bars_*.parquet for funds that no longer
+sample check against fresh requests (see `cachecheck`): data/local/sib226/bars_*.parquet for funds that no longer
 trade (basket (d) of part 3), ca_filings.parquet (SEC filing index), spread.parquet (quoted half-spreads).
 
-    python src/study226_audit.py nav        # Yahoo NAV of every fund with a NAV symbol, one request a second
-    python src/study226_audit.py bars       # Alpaca bars of the same funds and of the comparison ETFs
-    python src/study226_audit.py divs       # Alpaca cash dividends
-    python src/study226_audit.py rule       # the frozen rule, all groups -> results/study226_audit_trades.csv
-    python src/study226_audit.py compare    # trade-by-trade comparison with results/study226_trades.csv
-    python src/study226_audit.py account    # part 3: daily $10,000 account against the comparison portfolios
-    python src/study226_audit.py auction    # part 3: closing-auction size on the book's entry and exit days
+    python src/study226_audit.py nav          # Yahoo NAV of every fund with a NAV symbol (audit groups first)
+    python src/study226_audit.py bars         # Alpaca bars of the same funds and of the comparison ETFs
+    python src/study226_audit.py divs         # Alpaca cash dividends
+    python src/study226_audit.py cachecheck   # the study's cached downloads against the fresh ones
+    python src/study226_audit.py rule fresh   # the frozen rule from the fresh downloads -> study226_audit_trades_fresh.csv
+    python src/study226_audit.py rule cache   # the same code on the study's cached Yahoo files (all groups)
+    python src/study226_audit.py compare fresh | cache     # trade by trade against results/study226_trades.csv
+    python src/study226_audit.py variants     # part 1: one detail of the rule changed at a time
+    python src/study226_audit.py lookahead    # part 1: inputs cut off at a date give the same signals before it
+    python src/study226_audit.py navdates     # part 1: date of Yahoo's NAV (N-CSR, ex-dates, index correlation)
+    python src/study226_audit.py exgap        # part 1: ex-dates, reverse splits, total returns, cost column
+    python src/study226_audit.py bookcheck    # part 1: the $10,000 book recomputed
+    python src/study226_audit.py cluster      # part 1: t-statistics with other clusters, calendar-time version
+    python src/study226_audit.py proxy        # the price-only survivorship check redone
+    python src/study226_audit.py account      # part 3: daily $10,000 account against the comparison portfolios
+    python src/study226_audit.py costs        # part 3: the account with higher trading costs
+    python src/study226_audit.py auction      # part 3: closing-auction size on the book's entry and exit days
+Differences from the study's code found when reconciling (see compare_trades): the study's NAV spike filter needs
+the two moves to sum to less than 4% (spike_filter="two-sided-4pct" here); the study drops JFR's prices before 2022
+(study 212's date guard: JFR first appears in the SEC lists in 2023), this script does not.
 Caches: data/local/sib226_audit/ (not committed). Output: results/study226_audit_*.csv
 """
 import json
@@ -434,11 +447,26 @@ def cmd_compare(src="fresh"):
     print("=== the audit groups:", AUDIT_GROUPS)
     a = compare_trades(T, AUDIT_GROUPS)
     print(a.T.to_string())
-    print("=== all groups")
-    b = compare_trades(T, None, verbose=src == "cache")
+    g = groups_csv()
+    g = g[g.has_nav]
+    navdir = ap("nav", "") if src == "fresh" else os.path.join(OLD, "nav")
+    have = g.nav_symbol.map(lambda s_: os.path.exists(os.path.join(navdir, s_ + ".json")))
+    full = sorted(set(g.group) - set(g.group[~have]))
+    print("=== every group whose NAV files are all in", navdir, ":", len(full), "groups,", int(have.sum()), "of", len(g), "NAV files")
+    b = compare_trades(T, full)
     print(b.T.to_string())
-    pd.concat([a.assign(groups="audit groups"), b.assign(groups="all groups")]).assign(nav_source=src).to_csv(
-        os.path.join(RES, f"study226_audit_compare_{src}.csv"), index=False)
+    pd.concat([a.assign(groups="the 9 audit groups"), b.assign(groups=f"all {len(full)} groups with every NAV file")]).assign(
+        nav_source=src, nav_files=int(have.sum())).to_csv(os.path.join(RES, f"study226_audit_compare_{src}.csv"), index=False)
+    o = study_trades()
+    for lab, grp_ in [("the 9 audit groups", AUDIT_GROUPS), (f"{len(full)} groups", full)]:
+        for per in ["choice", "confirmation"]:
+            m = T[(T.period == per) & T.group.isin(grp_)]
+            print("mine, %s, %s: n %d, gross %.3f%%, siblings %.3f%%, net excess %.3f%% (median %.3f%%), win %.1f%%, t plain %.2f, "
+                  "t by entry month %.2f, by entry quarter %.2f, by group %.2f; stress costs %.3f%%; raw after costs %.3f%%"
+                  % (lab, per, len(m), 100 * m.gross.mean(), 100 * m.bench.mean(), 100 * m.net.mean(), 100 * m.net.median(),
+                     100 * (m.net > 0).mean(), m.net.mean() / (m.net.std(ddof=1) / np.sqrt(len(m))), tstat(m.net, m.entry.str[:7]),
+                     tstat(m.net, pd.to_datetime(m.entry).dt.to_period("Q").astype(str)), tstat(m.net, m.group),
+                     100 * m.net_stress.mean(), 100 * m.nraw.mean()))
 
 
 def cmd_variants(src="cache"):

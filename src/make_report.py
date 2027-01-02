@@ -370,7 +370,13 @@ studies = [
      "still alive (56% of funds in 2017; a price-only proxy gives the same result for dead funds). About half the "
      "excess is the siblings falling, which a long-only account does not earn: against the fund-type average it is "
      "+0.58% a trade (t 5.2), and the $10,000 book made $890 a year after costs in 2022-26 with losses in 2022 and "
-     "2026. The excess per trade halved in 2024-26. Independent audit and a no-order forward record started."),
+     "2026. The excess per trade halved in 2024-26. Independent audit (226A): separately written code on fresh "
+     "downloads reproduces all 558 trades; no look-ahead that matters (t 6.5 to 10.7 under other clusterings). A "
+     "long-only $10,000 account with cash in T-bills returned 5.7-8.2% a year in 2022-26 against T-bills 3.9%, "
+     "60/40 6.1%, SPY 10.3%, and 1.1-2.9% for closed-end funds at the same exposure (excess over those: t 2.1-2.9); "
+     "it lost 9-17% in 2022. A $2,000 order exceeds 5% of the closing auction on 92% of trade days (median cross "
+     "$7,254, none on 11%), so the auction cost assumption is unsupported; 22 bp more cost a side removes the margin "
+     "over T-bills. No-order forward record from 2027-01-04."),
     ("224", "Resting day limit bids 2% below the prior close (less the dividend on ex-days) in exchange-listed preferred "
      "shares and baby bonds (1,317 issues incl. delisted; 100 shares, at most 4 positions), sold by a limit at the "
      "prior close within 5 days, else at the day-5 close (160 settings on 2019-22; frozen, then scored once)", "Reject",
