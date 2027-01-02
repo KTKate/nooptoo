@@ -23,7 +23,12 @@ results/idea_log.csv.
 ## Running (idea round 3, started 2027-01-02; all ideas and scores in results/idea_log.csv)
 - 222 (running): measured execution cost at Alpaca from its SEC Rule 605 files (2026-08 to 2026-11) against the
   project's cost model; which cost-based rejections would change
-- idea search in progress: practitioner strategies with live evidence since 2022
+- 223 (running): failed drug developers below net cash after a strategic-alternatives 8-K: buy the next close, hold
+  up to 90 days, vs XBI
+- 224 (queued): regular-hours limit bids 2-3% below the prior close in exchange-listed preferreds and baby bonds
+- 225 (queued): closed-end funds deleted from the YYY index each January and July: buy the close before the
+  effective date, hold 5-20 days
+- 226 (queued): sibling closed-end fund rotation on relative discount
 
 ## Shadows (no orders; scored from prices after the fact)
 - 218L: forward record from 2027-01-04 of the limit-on-close book "20 names with the most late falls in 60 sessions,
