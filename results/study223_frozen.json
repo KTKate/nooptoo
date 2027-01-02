@@ -1,0 +1,176 @@
+{
+ "study": 223,
+ "written": "before any return of any event was computed (prices were read only for the market value on the condition day, the 20-day dollar volume and the split factor)",
+ "event": {
+  "source": "EDGAR full-text search, phrase \"strategic alternatives\", form 8-K (amendments excluded), registrant SIC 2834 / 2835 / 2836 / 8731, filed 2014-07-01 .. 2026-12-31",
+  "text_rule": "a document of the filing (8-K body or an EX-99.* exhibit) must (a) contain 'strategic alternative(s)' with an action word (ACT_RE) in the 200 characters before it or process/review/including wording (AFTER_RE) in the 60 characters after it, and (b) contain a stop word (STOP_RE: discontinu*, workforce reduction, reduction in force, wind down, liquidat*, dissolution, reverse merger, did not / failed to meet or achieve, halt/cease/suspend/terminate/pause/stop ... development/trial/study/program/enrollment/operations). The regular expressions in src/study223_biotech_net_cash.py are the rule.",
+  "not_counted": "a mention about one product, programme or unit (ASSET_RE in the 80 characters after the phrase) or about a finished review (DONE_RE in the 100 characters before it)",
+  "first_rule": "first qualifying 8-K of the company with no kept event in the 548 calendar days before, and no 8-K document of the company with the phrase more than 10 days before it inside those 548 days (the phrase must be new)",
+  "excluded": "the event filing itself announces a definitive merger, a tender offer or an approved plan of liquidation or dissolution (DEAL_M / DEAL_T / DEAL_L on its harvested documents)",
+  "time": "EDGAR acceptance timestamp (data.sec.gov submissions JSON, UTC, converted to New York time)"
+ },
+ "condition": {
+  "condition_day": "first trading day whose 16:00 close is after the acceptance time",
+  "net_cash": "from the 10-Q / 10-K (10-KT, 10-QT) with the latest report date among those accepted before 16:00 of the condition day (not older than 200 days), facts of that accession at its balance date: cash (first of CASH_TAGS) + short-term investments (largest of ST_TAGS) + long-term marketable securities (largest of LT_TAGS), or MarketableSecurities / CashCashEquivalentsAndShortTermInvestments when larger; minus total liabilities (Liabilities, else liabilities-and-equity minus equity minus temporary equity); minus temporary equity or the preferred liquidation preference (the larger) when tagged",
+  "shares": "dei:EntityCommonStockSharesOutstanding of that filing (share classes summed; else the newest cover fact filed in the 300 days before), multiplied by the split factor between the cover date and the condition day; replaced by the weighted average basic share count of the latest quarter when that is above the cover count and at most 3 times it (pre-funded warrants are counted in the basic share count). Preferred shares in permanent equity and ordinary warrants are not converted; events with preferred shares outstanding are flagged",
+  "market_value": "raw close on the condition day x shares",
+  "rule": "market value / net cash < 1.0 and net cash >= $10M (and the event filing announces no deal)",
+  "note": "when the filing arrives before 09:30 the condition day is the entry day, so the condition uses the entry close itself; a live order would use the price shortly before the close"
+ },
+ "entry": "close of the first trading day whose 09:30 open is at or after the acceptance time (closing-auction order); no entry when the stock has no trade with volume that day",
+ "exit": {
+  "time_limit": "close 90 trading days after the entry day",
+  "trigger": "second close after the acceptance of the first later 8-K of the company (accepted after the event filing, found with the full-text search for merger agreement / tender offer / plan of liquidation or dissolution / definitive agreement in the 300 days after entry) whose 8-K body or EX-99 exhibit matches DEAL_M, DEAL_T or DEAL_L without a conditional word in the 110 characters before the match, or that carries an EX-2.x exhibit returned by the search; not before the day after the entry day",
+  "stopped_trading": "last close of the price series when it ends before the exit day",
+  "no_trade_on_exit_day": "last close before it"
+ },
+ "book": {
+  "position_usd": 1000.0,
+  "max_open": 10,
+  "order": "entry day, then acceptance time; an event is skipped when 10 positions are open at its entry close",
+  "book_usd": 10000.0
+ },
+ "return": {
+  "stock": "Alpaca daily bars, adjustment=all, following the company through symbol changes where the default symbol mapping does (series check: raw close equals the as-traded close within 0.5% on the condition day and the day before); otherwise the as-traded symbol, ending at its last bar",
+  "benchmark": "XBI, adjustment=all, same entry and exit days",
+  "cost_bp": "entry 1.3 + 0.1 x half-spread + 2.5; exit half-spread + 2.3; half-spread = core.half_spread_model(20-day median dollar volume, raw price, 20-day volatility, time of day 15:45) from the 20 trading days before the order",
+  "net_excess": "(1 + stock return) x (1 - exit cost) / (1 + entry cost) - 1 - XBI return",
+  "distributions": "no tender or election is made; cash distributions count only through the adjusted bars"
+ },
+ "test": {
+  "sample": "events that meet the condition and are taken by the book, entry days from 2016-02-01 to the last entry whose exit day is on or before the last price day",
+  "pass_all_of": [
+   "mean net excess per trade > 0 with t > 2, standard error clustered by entry month",
+   "mean net excess > 0 for entries 2016-2021 and for entries 2022-2026",
+   "mean net excess > 0 in at least 3 of the entry years 2022, 2023, 2024, 2025, 2026 (a year without a trade does not count as positive)",
+   "sum of $1,000 x net excess over all trades / years from 2016-02-01 to the last exit >= $200 a year"
+  ],
+  "caveat": "Caveat, not Pass, when the entries 2022-2026 alone meet the t, 3-of-5-years and $200-a-year conditions (dollars over the years 2022-01-01 to the last exit) but the whole sample does not",
+  "otherwise": "Reject"
+ },
+ "information_only": [
+  "ratio thresholds 0.8 and 1.2",
+  "holds of 40 and 180 trading days",
+  "entry at the open of the entry day",
+  "events that do not meet the condition",
+  "by year, median, share of dollars from the 5 best trades, worst trade, exit reasons",
+  "price >= $1, 20-day dollar volume >= $5M",
+  "raw return, return minus BIL (T-bill ETF)",
+  "without the position limit",
+  "without events with preferred shares outstanding"
+ ],
+ "counts_before_returns": {
+  "events_first_in_18_months": 215,
+  "with_price_series": 203,
+  "with_net_cash": 210,
+  "condition_met": 56,
+  "condition_met_by_year": {
+   "2016": 3,
+   "2017": 3,
+   "2018": 2,
+   "2019": 1,
+   "2020": 1,
+   "2021": 1,
+   "2022": 4,
+   "2023": 12,
+   "2024": 11,
+   "2025": 14,
+   "2026": 4
+  },
+  "events_by_year": {
+   "2016": 10,
+   "2017": 15,
+   "2018": 13,
+   "2019": 9,
+   "2020": 11,
+   "2021": 7,
+   "2022": 16,
+   "2023": 51,
+   "2024": 26,
+   "2025": 35,
+   "2026": 22
+  }
+ },
+ "tags": {
+  "cash": [
+   "CashAndCashEquivalentsAtCarryingValue",
+   "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+   "Cash"
+  ],
+  "short_term": [
+   "ShortTermInvestments",
+   "MarketableSecuritiesCurrent",
+   "AvailableForSaleSecuritiesDebtSecuritiesCurrent",
+   "AvailableForSaleSecuritiesCurrent",
+   "DebtSecuritiesAvailableForSaleExcludingAccruedInterestCurrent",
+   "HeldToMaturitySecuritiesCurrent",
+   "DebtSecuritiesHeldToMaturityAmortizedCostAfterAllowanceForCreditLossCurrent",
+   "OtherShortTermInvestments",
+   "TradingSecuritiesCurrent",
+   "DebtSecuritiesCurrent",
+   "EquitySecuritiesFvNiCurrent",
+   "CertificatesOfDepositAtCarryingValue"
+  ],
+  "long_term": [
+   "MarketableSecuritiesNoncurrent",
+   "AvailableForSaleSecuritiesDebtSecuritiesNoncurrent",
+   "AvailableForSaleSecuritiesNoncurrent",
+   "LongTermInvestments",
+   "DebtSecuritiesAvailableForSaleExcludingAccruedInterestNoncurrent",
+   "HeldToMaturitySecuritiesNoncurrent",
+   "DebtSecuritiesHeldToMaturityAmortizedCostAfterAllowanceForCreditLossNoncurrent",
+   "DebtSecuritiesNoncurrent"
+  ],
+  "total_investments": [
+   "MarketableSecurities"
+  ],
+  "combined": [
+   "CashCashEquivalentsAndShortTermInvestments"
+  ],
+  "liabilities": [
+   "Liabilities",
+   "LiabilitiesAndStockholdersEquity",
+   "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
+   "StockholdersEquity"
+  ],
+  "temporary_equity": [
+   "TemporaryEquityCarryingAmountAttributableToParent",
+   "TemporaryEquityCarryingAmount",
+   "TemporaryEquityCarryingAmountIncludingPortionAttributableToNoncontrollingInterests",
+   "RedeemableNoncontrollingInterestEquityCarryingAmount"
+  ],
+  "preferred_liquidation": [
+   "PreferredStockLiquidationPreferenceValue",
+   "TemporaryEquityLiquidationPreference"
+  ],
+  "preferred_shares": [
+   "PreferredStockSharesOutstanding",
+   "TemporaryEquitySharesOutstanding"
+  ],
+  "warrants": [
+   "ClassOfWarrantOrRightOutstanding"
+  ],
+  "weighted_shares": [
+   "WeightedAverageNumberOfSharesOutstandingBasic",
+   "WeightedAverageNumberOfSharesOutstandingBasicAndDiluted"
+  ],
+  "operating_cash_flow": [
+   "NetCashProvidedByUsedInOperatingActivities",
+   "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"
+  ]
+ },
+ "regex": {
+  "SA_RE": "strategic\\s+alternatives?",
+  "ACT_RE": "\\b(explor\\w+|evaluat\\w+|review\\w*|assess\\w+|pursu\\w+|consider\\w+|identif\\w+|initiat\\w+|commenc\\w+|conduct\\w+|undertak\\w+|seek\\w*|process|engag\\w+|retain\\w+|examin\\w+|range of|full range|potential)\\b",
+  "AFTER_RE": "\\b(process|review|including|such as|which may include|that may include)\\b",
+  "STOP_RE": "\\b(discontinu\\w+|workforce reduction|reduction[- ]in[- ]force|reduction in (its |the |our )?(workforce|headcount)|reduc\\w+ (its |the |our )?(workforce|headcount)|wind[- ]down|winding down|wound down|liquidat\\w+|dissolution|reverse merger|did not meet|failed to meet|did not achieve|failed to achieve|(halt|cease|ceasing|ceased|suspend|suspended|suspending|terminat\\w+|paus\\w+|stop\\w*) [^.]{0,80}(development|trial|study|studies|program|programme|programs|enrollment|operations))\\b",
+  "ASSET_RE": "^\\W{0,3}((for|with respect to|related to|regarding|relating to)\\s+(?!the company\\b|our company|the business\\b|its business\\b|our business\\b|the company's business|maximi|enhanc|increas|creating|stockholders|shareholders|value)|to (support|advance|fund|finance|continue) )",
+  "DONE_RE": "\\b(following|after|conducted|completed|concluded|conclusion of|culminat\\w+|result of|outcome of)\\b[^.]{0,90}$",
+  "EXIT_Q": "\"agreement and plan of merger\" OR \"merger agreement\" OR \"tender offer\" OR \"plan of liquidation\" OR \"plan of dissolution\" OR \"plan of complete liquidation\" OR \"definitive agreement\"",
+  "NEG_RE": "no assurance|not assure|whether|unless|until|\\bif\\b|in the event|\\bmay\\b|might|could|would|intends? to|expects? to|plans? to|seek|potential|possible|prior to|before|alternatives|such as|including|rather than|there can be|not yet|has not|have not|did not|does not|within|upon",
+  "DEAL_M": "(entered into|entry into|has signed|have signed|\\bsigned|executed|signing of|execution of)[^.;]{0,200}?\\b(agreement and plan of merger|definitive merger agreement|merger agreement|definitive agreement[^.;]{0,160}?(merge|merger|acquire|acquired|acquisition|combination|combine)|business combination agreement|arrangement agreement|scheme implementation|(share|stock) (purchase|exchange) agreement[^.;]{0,160}?(all of the (issued and )?outstanding|acquire))",
+  "DEAL_T": "(commenc\\w+|launch\\w+)[^.;]{0,200}?\\btender offer|\\btender offer[^.;]{0,200}?(to (acquire|purchase) (all|up to)|for all (of the )?(issued and )?outstanding)",
+  "DEAL_L": "(approv\\w+|adopt\\w+)[^.;]{0,240}?\\bplan of (complete )?(liquidation|dissolution)|\\bplan of (complete )?(liquidation|dissolution)[^.;]{0,160}?(was|has been|were) (unanimously )?(approved|adopted)"
+ },
+ "frozen_at_utc": "2027-01-02T14:20:06Z"
+}
