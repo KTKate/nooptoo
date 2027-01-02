@@ -1,0 +1,250 @@
+{
+ "study": 224,
+ "frozen_utc": "2027-01-02 15:17",
+ "choice_period": [
+  "2019-01-01",
+  "2022-12-31"
+ ],
+ "confirmation_period": [
+  "2023-01-01",
+  "2026-12-31"
+ ],
+ "grid": {
+  "X": [
+   0.02,
+   0.03,
+   0.04,
+   0.06
+  ],
+  "rules": [
+   "rand",
+   "dipfreq",
+   "spread",
+   "dipfreq_ex",
+   "spread_ex",
+   "all"
+  ],
+  "exits": [
+   "close0",
+   "close1",
+   "close5",
+   "lim5"
+  ],
+  "books": {
+   "r100": {
+    "shares": 100,
+    "cap": 4
+   },
+   "o20": {
+    "shares": 20,
+    "cap": 20
+   }
+  },
+  "settings": 192,
+  "executable_settings": 160,
+  "executable_settings_passing_choice_tests": 0,
+  "choice": "per book: among executable settings that pass the four-year tests, the highest t; if none passes, the highest mean net per fill among executable settings with at least one fill a week"
+ },
+ "primary": {
+  "book": "r100",
+  "shares": 100,
+  "max_positions": 4,
+  "X": 0.02,
+  "rule": "rand",
+  "exit": "lim5",
+  "passes_choice_period_tests": false,
+  "choice_row": {
+   "book": "r100",
+   "X": 0.02,
+   "rule": "rand",
+   "exit": "lim5",
+   "executable": true,
+   "bids_day": 3.3561507936507935,
+   "fills": 219,
+   "fills_wk": 1.086309523809524,
+   "gross_pct": -0.20270779878273476,
+   "cost_bp": 24.882779976474353,
+   "net_pct": -0.4515355985474782,
+   "t": -0.9794505403116261,
+   "median_pct": 2.0539250936329747,
+   "win": 0.7168949771689498,
+   "usd_yr": -127.81783795784594,
+   "worst_pct": -67.68255360699453,
+   "pos_years": "2/4",
+   "n_pos_years": 2,
+   "fill_days": 182,
+   "exit_limit": 0.6484018264840182,
+   "exit_cross": 0.1095890410958904,
+   "no_exit": 0,
+   "gap_fill": 0.2146118721461187,
+   "hold_sessions": 2.9680365296803655,
+   "net605_pct": -0.32993797039986095,
+   "t605": -0.7355062499340156,
+   "usd_yr_605": -16.066738240573216,
+   "net_open_pct": -0.020307325031187685,
+   "t_open": -0.042918650202556134,
+   "usd_yr_open": 290.83538153623874,
+   "n_pos_years_open": 2,
+   "ok": false
+  }
+ },
+ "variant": {
+  "book": "o20",
+  "shares": 20,
+  "max_positions": 20,
+  "X": 0.02,
+  "rule": "dipfreq_ex",
+  "exit": "lim5",
+  "passes_choice_period_tests": false,
+  "choice_row": {
+   "book": "o20",
+   "X": 0.02,
+   "rule": "dipfreq_ex",
+   "exit": "lim5",
+   "executable": true,
+   "bids_day": 14.178571428571429,
+   "fills": 1967,
+   "fills_wk": 9.756944444444445,
+   "gross_pct": 0.15152112610135532,
+   "cost_bp": 25.373198872466418,
+   "net_pct": -0.10221086262330904,
+   "t": -0.7398257839968635,
+   "median_pct": 2.0452820512820438,
+   "win": 0.7132689374682257,
+   "usd_yr": -140.66892772219038,
+   "worst_pct": -50.48206459454617,
+   "pos_years": "2/4",
+   "n_pos_years": 2,
+   "fill_days": 769,
+   "exit_limit": 0.6537874936451449,
+   "exit_cross": 0.08642602948652771,
+   "no_exit": 1,
+   "gap_fill": 0.20894763599389934,
+   "hold_sessions": 2.921708185053381,
+   "net605_pct": 0.02297714782377606,
+   "t605": 0.1709804122492554,
+   "usd_yr_605": 103.75723667668458,
+   "net_open_pct": 0.20035627783751025,
+   "t_open": 1.4453859784170784,
+   "usd_yr_open": 480.02246248691733,
+   "n_pos_years_open": 3,
+   "ok": false
+  },
+  "note": "20-share orders are odd lots: not displayed by rule, not protected; information only"
+ },
+ "universe": {
+  "rule": "see universe() in src/study224_preferred_bids.py",
+  "selected": 1358,
+  "with_bars": 1317,
+  "prior_close": [
+   5.0,
+   60.0
+  ],
+  "adv20_median_min": 20000.0,
+  "per_year": [
+   "issues with a bar in the year: 653; eligible issues a day (mean): 452",
+   "issues with a bar in the year: 747; eligible issues a day (mean): 556",
+   "issues with a bar in the year: 784; eligible issues a day (mean): 608",
+   "issues with a bar in the year: 857; eligible issues a day (mean): 601",
+   "issues with a bar in the year: 725; eligible issues a day (mean): 583",
+   "issues with a bar in the year: 700; eligible issues a day (mean): 575",
+   "issues with a bar in the year: 683; eligible issues a day (mean): 567",
+   "issues with a bar in the year: 692; eligible issues a day (mean): 563",
+   "issues with a bar in the year: 676; eligible issues a day (mean): 565"
+  ]
+ },
+ "order": {
+  "limit": "(last raw close of the 5 sessions before the day, less a cash dividend with ex-date on the day) x (1 - X), rounded down to a cent",
+  "bids": "each morning as many day limit buys as free slots, in the highest-scored eligible issues not held",
+  "fill": "daily SIP bar low strictly below the limit (bar lows exclude odd-lot prints); fill price = the limit",
+  "exit": "see exit_table(); no exit on the fill day for lim5",
+  "no_exit": "issue stops trading: last close if at least 90% of the 60-session median before the fill, else zero"
+ },
+ "cost": {
+  "entry_bp": 0.3,
+  "limit_exit_bp": 0.3,
+  "closing_sale_bp": "1.3 + 0.1 x half-spread + 2.5 when the closing cross of the exit day printed at least the order size, else half-spread + 2.3; plus 0.3",
+  "half_spread": "log-linear model fitted on 15:55 NBBO quotes of random eligible issue-days 2019-2022",
+  "spread_model": {
+   "coef": {
+    "const": 11.686215251575474,
+    "ladv": -0.3567744422672432,
+    "lpx": -0.2571874304488279,
+    "lvol": 0.6980322982023224
+   },
+   "resid_sd": 0.8515883737902278,
+   "n_fit": 800,
+   "choice_2019_2022": {
+    "n": 800,
+    "quoted_mean": 37.99393615644213,
+    "quoted_median": 18.928672262741564,
+    "quoted_mean_capped500": 37.18500008865844,
+    "model_mean": 38.098810204040994,
+    "model_median": 26.49800979451353,
+    "core_model_mean": 41.52968614489078,
+    "core_model_median": 39.83858694134875,
+    "noon_quoted_mean": 42.879421734019424,
+    "noon_quoted_median": 23.210835194988825,
+    "bid_size_median": 2.0
+   },
+   "confirm_2023_2026": {
+    "n": 800,
+    "quoted_mean": 65.34805077317215,
+    "quoted_median": 24.17081793242962,
+    "quoted_mean_capped500": 46.19922809155145,
+    "model_mean": 38.010390350607686,
+    "model_median": 29.92099476060336,
+    "core_model_mean": 40.12433981058952,
+    "core_model_median": 39.301766098811974,
+    "noon_quoted_mean": 45.8600231221121,
+    "noon_quoted_median": 29.275434774845536,
+    "bid_size_median": 3.5
+   }
+  }
+ },
+ "pass_rule": {
+  "period": "order days 2023-01-03..2026-12-22, primary book, scored once",
+  "tests": [
+   "mean net per fill > 0 with t > 2 (standard errors clustered by fill day), model costs",
+   "mean net per fill positive in at least 3 of 2023, 2024, 2025, 2026",
+   "at least $200 a year on the $10,000 book",
+   "mean net per fill > 0 among the fills whose trade records show at least 100 shares printed strictly below the limit between 09:30 and 16:00 ET in prints of at least 100 shares with no exempt or late condition and no intermarket-sweep flag"
+  ],
+  "protected_print_conditions": "allowed: regular (' ', '@'), E, Y, S and on tape C B; excluded: odd lots (I or under 100 shares), F, O 5 6 X Q M 9, 4 7 V 8, W and tape A/B B, C N R, L Z P G T U, H K 1 A D",
+  "verdict": "Pass: all four. Caveat: the first three hold and the fourth fails, or the primary fails and the variant meets the first three. Reject: otherwise."
+ },
+ "reported_beside_the_tests": [
+  "net with marketable closing sales at 0.49 x half-spread + 0.1 bp (study 222, Alpaca Rule 605 files)",
+  "net with the fill at the opening price when the open is below the limit",
+  "net with measured 15:55 quotes of the exit day",
+  "fills with at least 5 times the order size printed below the limit (protected prints; prints of any class)",
+  "fills with at least the order size in protected prints on an exchange (venue not D)",
+  "fills without an exit at a total loss and at the fill-day close"
+ ],
+ "alpaca_asset_flags": {
+  "selected_active": 604,
+  "tradable": 604,
+  "fractionable": 207,
+  "nyse_suffix_symbols": 339,
+  "other_symbols": 265
+ },
+ "facts": {
+  "order_protection": [
+   "17 CFR 242.611(a)(1): trading centers must have policies reasonably designed to prevent trade-throughs of protected quotations in NMS stocks; 242.600(b)(105): a trade-through is a purchase or sale during regular trading hours at a price lower than a protected bid or higher than a protected offer (law.cornell.edu/cfr/text/17/242.611, /242.600).",
+   "242.600(b)(81): a protected bid is an automated quotation that is the best bid of an exchange (top of book only); 242.600(b)(16): a bid is for one or more round lots. SEC staff FAQ on Rules 610/611, question 7.03: the rules do not apply to odd-lot orders or the odd-lot portions of mixed-lot orders (sec.gov/divisions/marketreg/nmsfaq610-11.htm).",
+   "242.600(b)(93) after Release 34-101070 (2024): round lot = 100 shares when the average closing price is $250.00 or less, 40 shares to $1,000, 10 shares to $10,000, 1 share above; applied since November 2025. A $25 issue: 100 shares.",
+   "Exceptions 242.611(b): (3) single-priced opening, reopening and closing transactions; (5)/(6) intermarket sweep orders (the sweep must also be routed to the full displayed size of better-priced protected quotations, top of book only); (7) trades not priced from the quote at execution (average price, derivatively priced); (2) not regular way; (8) a quote displayed within the last second; (9) stopped orders; (1) system failure; (4) crossed market.",
+   "242.604(a): a specialist or OTC market maker must immediately display a customer limit order that improves its quote; 242.604(b)(3) exempts an odd-lot order, (b)(5) an order sent on to an exchange (law.cornell.edu/cfr/text/17/242.604).",
+   "Rule 611 and the protected-quotation definitions were rescinded by the SEC on 2026-12-18 (Release 34-107265), effective about 2027-06-21 (180 days after publication), per sidley.com insights 2026/12; not read in the Federal Register by this study. From that date no trade-through protection applies to any order."
+  ],
+  "alpaca": [
+   "Asset list (saved file), selected active issues: see alpaca_asset_flags (all tradable; about a third are flagged fractionable, so 'not fractionable' does not hold for all). Symbol format ECC.PRD for NYSE-listed series (alpaca.markets/support/what-is-the-difference-between-cqs-and-cms-symbol-format), five letters (AGNCO) on Nasdaq; the data API returns bars, trades and quotes for both. No order was sent in this study.",
+   "docs.alpaca.markets/us/docs/orders-at-alpaca: limit orders with time in force day are accepted; orders are routed to market makers, not necessarily to an exchange; 'Protection implies that you should not see the stock trade better than your limit without you receiving an execution'; open buy orders reduce buying power."
+  ],
+  "uncertain": [
+   "Whether the market maker that receives a resting 100-share bid displays it on an exchange (then it is protected only while it is that exchange's best bid; a sweep may trade through deeper levels in the same instant).",
+   "Odd-lot orders (20 shares): no display duty, no protection; a print below the limit does not imply a fill.",
+   "Prints from opening and closing auctions, late or out-of-sequence reports, derivatively priced, average-price, contingent and intermarket-sweep prints do not prove that a resting bid elsewhere was reachable."
+  ]
+ }
+}

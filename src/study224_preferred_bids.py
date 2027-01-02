@@ -1,7 +1,121 @@
 """Study 224: resting regular-hours limit bids below the prior close in exchange-listed preferred shares and
-exchange-traded debt ("baby bonds").
+exchange-traded debt ("baby bonds"), sold back at the prior close within 5 sessions.
 
-DOCSTRING_PLACEHOLDER
+Question
+  Do resting day limit buy orders placed X% below the prior close in exchange-listed preferred shares and
+  exchange-traded notes get filled by low prints and then recover, at a profit after costs, for a $10,000 Alpaca
+  account? Proposed mechanism: the issues trade thinly, retail market and stop orders hit thin books, and a print
+  well below the previous price follows without news.
+
+Order-protection facts (sources in FACTS below and in results/study224_frozen.json)
+  Rule 611 (17 CFR 242.611) requires trading centers to prevent trades at prices below a protected bid during
+  regular hours. A protected bid is the best displayed automated bid of an exchange, for at least one round lot;
+  since November 2025 a round lot is 100 shares for a stock with an average close of $250 or less (40 shares to
+  $1,000, 10 to $10,000, 1 above), so 100 shares for a $25 issue. Rules 610/611 do not apply to odd-lot orders
+  (SEC staff FAQ 7.03), and Rule 604(b)(3) exempts odd-lot orders from the duty of a market maker to display a
+  customer limit order that improves its quote. Exempt from Rule 611: opening, reopening and closing auction
+  prints, intermarket sweep orders (which must take only the top-of-book size of better-priced protected quotes),
+  trades not priced from the quote (average price, derivatively priced), not-regular-way trades, stopped orders,
+  and a one-second window after a quote change.
+  A 100-share bid: if Alpaca's market maker sends it to an exchange and it is displayed, a later regular print of
+  100 shares or more at a lower price on another venue should not happen without the bid being filled, unless the
+  print falls under an exception or the bid was below the top of its exchange's book during a sweep. A 20-share
+  bid: no display duty and no protection; a print below the limit proves nothing about a fill.
+  Not knowable from the tape: whether Alpaca's market maker displays the order on an exchange or holds it, the
+  handling of odd lots, and whether a late-reported or exempt print was reachable. The SEC rescinded Rule 611 on
+  2026-12-18, effective about 2027-06-21 (read in a law-firm summary, not in the Federal Register): from then on
+  no resting order has trade-through protection.
+  Alpaca: the saved asset list has 604 selected active issues, all flagged tradable, 207 flagged fractionable
+  (so "not fractionable" is wrong for a third of them); symbols are ROOT.PRx for NYSE series and five letters on
+  Nasdaq; the order documentation accepts day limit orders for whole shares and says that orders go to market
+  makers, not necessarily to an exchange. No order was placed in this study.
+
+Data (Alpaca, read-only GET on the data endpoints with the rate limiter of alpaca_data; caches in
+  data/local/pref224/)
+  ca_div_all     every cash dividend record of every symbol, ex-dates 2018-07..2026-12 (320,636 records). Interest
+                 payments of exchange-traded notes are in these records. The corporate-action types redemption,
+                 partial_call and reorganization return nothing, so call announcements are not available.
+  universe       see universe(): 1,358 selected ticker strings: 604 active and 240 inactive entries of the asset
+                 lists, 333 NYSE-suffix symbols and 181 Nasdaq-suffix symbols known only from dividend records
+                 (called or delisted issues). 1,317 have SIP bars. Issues with a bar: 747 in 2019, 784 in 2020,
+                 857 in 2021, 725 in 2022, 700 in 2023, 683 in 2024, 692 in 2025, 676 in 2026; eligible issues a
+                 day 556-608. results/study224_universe_check.csv lists 30 random selected names, 30 random
+                 rejected names and 30 rejected names with a preferred or note word.
+  d1_raw/d1_all  daily SIP bars 2018-06-01..2026-12-31, ticker as traded (asof='-'), raw OHLCV and the close
+                 adjusted for splits and dividends; d1_common: adjusted closes of 493 issuer common stocks, PFF, SPY.
+  close/         every session from 2018-12: all trades 15:59:55-16:10:00 ET of the issues with a bar (one request
+                 a day): the closing cross print (condition 6) and its size. 43% of eligible traded issue-days have
+                 a cross, 33% one of at least 100 shares.
+  spread_sample  last NBBO quote at or before 15:55 and 12:00 ET for 1,600 random eligible issue-days (200 a
+                 year). Quoted half-spread at 15:55: mean 38 bp, median 19 bp in 2019-2022; mean 65 bp (46 bp with
+                 each quote capped at 500), median 24 bp in 2023-2026. core.half_spread_model (fitted on common
+                 stocks) gives 42 and 40 bp: close on average, wrong in shape, so a model fitted on the 2019-2022
+                 sample is used (log-linear in dollar volume, price, volatility; mean 38 bp in both periods).
+  trades/        frozen books only: every trade of the fill day 09:30-16:00:10 ET for each fill.
+  Dividends: 22,997 ex-days have a corporate-action record and 22,914 are implied by the adjustment factor; 22,526
+  agree (ratio 0.98-1.02 between the 10th and 90th percentile); 388 ex-days come from the factor alone and are
+  used. 12 split days; issues are not eligible within 12 sessions of one.
+
+Design (fixed before the confirmation period was scored)
+  Eligible on day D: last raw close of the 5 sessions before D between $5 and $60; median dollar volume of the 20
+    sessions before D at least $20,000 (sessions without a trade count as zero; 20 sessions of history).
+  Order: day limit buy at L = (that close, less a cash dividend with ex-date D) x (1 - X), rounded down to a
+    cent; X in {2, 3, 4, 6}%.
+  Fill: the daily bar low of D is strictly below L (bar lows exclude odd-lot prints). Fill price = L. Second
+    column: the opening price when the open is already below L (a resting order is in the opening auction).
+  Exit: close0, close1, close5 = sale at the close of D, D+1, D+5; lim5 = limit sell at the reference (prior
+    close less the dividend, rounded up to a cent), filled on the first of D+1..D+5 whose high is strictly above
+    it, else the D+5 close. No exit is assumed on the fill day. Dividends with ex-date after D up to the exit are
+    income. An issue that stops trading before the exit is valued at its last close when that is at least 90% of
+    its 60-session median before D (call or merger), else at zero; both alternatives are reported.
+  Costs: entry and limit exit 0.3 bp. Closing sale 1.3 + 0.1 x half-spread + 2.5 + 0.3 bp when the closing cross
+    of the exit day printed at least the order size, else half-spread + 2.3 + 0.3 bp. Second column (study 222,
+    Alpaca Rule 605 files): marketable closing sales at 0.49 x half-spread + 0.1 bp.
+  Books: r100 = 100-share orders, at most 4 positions; o20 = 20-share orders, at most 20 positions. Alpaca
+    reserves buying power for open buy orders, so each morning the book places as many bids as it has free slots,
+    in the highest-scored eligible issues it does not hold. Scores use data before D only:
+      rand        random
+      dipfreq     most days with the low below that day's limit in the past 120 sessions (ties: wider spread)
+      spread      widest modelled quoted half-spread
+      dipfreq_ex, spread_ex   the same without issues whose common stock fell more than 5% on D-1 or that had a
+                  dip in D-5..D-1
+      all         a bid in every eligible issue, fills kept at random up to the free slots: needs buying power
+                  for about 580 bids ($1.4M for 100 shares), so it is a reference and cannot be chosen.
+  Statistics: fills a week, net per fill, t with standard errors clustered by fill day, win rate, dollars a year
+    on the book (shares x fill price x net), worst fill, by year.
+  Controls: every eligible issue-day (base rate), filled against unfilled, days when PFF fell more than 1%, fills
+    with the issuer's common stock down more than 5% that day, open below the limit. Splits, not filters.
+  Protocol: choice period 2019-01..2022-12, 192 settings (2 books x 4 X x 6 rules x 4 exits), daily-bar fill test.
+    Per book: among executable settings that pass the tests, the highest t; if none passes, the highest net per
+    fill among executable settings with at least one fill a week. Frozen in results/study224_frozen.json and
+    committed with this script; then the confirmation period 2023-01..2026-12 is scored once.
+  Pass rule (confirmation, primary book r100): (1) net per fill above zero with t > 2; (2) positive in at least 3
+    of the 4 years; (3) at least $200 a year on the $10,000 book; (4) net per fill above zero among the fills whose
+    trade records show at least 100 shares strictly below the limit between 09:30 and 16:00 ET in prints of 100
+    shares or more without an exempt, late or sweep condition. Pass: all four. Caveat: (1)-(3) hold and (4)
+    fails, or the primary fails and the o20 variant meets (1)-(3). Reject: otherwise.
+
+    python src/study224_preferred_bids.py daily | panels | close | spread | choice | confirm
+Output: results/study224_choice.csv, study224_frozen.json, study224_confirm.csv, study224_fills.csv,
+        study224_by_year.csv, study224_controls.csv, study224_trade_check.csv, study224_universe_check.csv,
+        study224_confirm_all_settings.csv (context), study224_verdict.json
+
+Results
+  Choice period 2019-01..2022-12 (results/study224_choice.csv): no executable setting has a positive net per fill.
+    r100: 80 settings, net -4.75% to -0.45% per fill (t -14.8 to -0.5); o20: 80 settings, -3.43% to -0.10%.
+    Gross return from the limit -3.2% to +0.4%. The median fill earns the distance to the sell limit (lim5: 64%
+    of fills exit at the limit, median +3.7%), the mean is negative because fills that do not recover lose 4-8%.
+    With the Rule 605 cost 2 of 160 settings are above zero (best +0.02%); with fills at the open when the open is
+    below the limit 2 are above zero (best +0.20%, t 1.45). Rules that rank by dip frequency or spread choose
+    distressed issues and lose more than random bids. The reference "all" (not executable) reaches +0.31% (t 3.0)
+    at X = 4%, exit at the same close, fills at the open, and -0.20% at the limit.
+    Every eligible fill at X = 2% (47,365): limit to the fill-day close -0.36% gross; exit lim5 net -1.57%;
+    fills on days when PFF fell more than 1% net -4.98%, other days -0.28%; issuer stock down more than 5% that
+    day -7.00%, not down -0.32%.
+    Frozen by the fallback: primary r100, X = 2%, random bids, exit lim5 (219 fills, 1.1 a week, net -0.45%, t
+    -0.98, -$128 a year, positive in 2 of 4 years); variant o20, X = 2%, dipfreq_ex, exit lim5 (1,967 fills, net
+    -0.10%, t -0.74, -$141 a year).
+  CONFIRMATION_RESULTS_PLACEHOLDER
 """
 import json
 import os
@@ -665,6 +779,10 @@ def fill_frame(W, E, fi, fj, x, sh):
     f["gap_fill"] = f.open < f.L - 1e-9
     f["net"] = f.ret - f.cost
     f["net605"] = f.ret - f.cost605
+    # second fill price: the opening price when the open is already below the limit (a resting day order is in the opening
+    # auction and is filled at the auction price); the pre-registered fill price is the limit
+    f["fill_open"] = np.where(f.gap_fill, f.open, f.L)
+    f["net_open"] = (1.0 + f.ret) * f.L / f.fill_open - 1.0 - f.cost
     f["usd"] = f.shares * f.L * f.net
     f["year"] = pd.to_datetime(f.date).dt.year
     return f
@@ -706,6 +824,9 @@ def stats(f, ndays, col="net"):
     if col == "net":                                                  # second column: marketable exits at the Rule 605 cost
         m2, t2 = cl_t(f.net605.values, f.date.values)
         out.update(net605_pct=m2 * 100, t605=t2, usd_yr_605=(f.shares * f.L * f.net605).sum() / (ndays / 252.0))
+        m3, t3 = cl_t(f.net_open.values, f.date.values)               # filled at the open when the open is below the limit
+        out.update(net_open_pct=m3 * 100, t_open=t3, usd_yr_open=(f.shares * f.fill_open * f.net_open).sum() / (ndays / 252.0),
+                   n_pos_years_open=int((f.groupby("year").net_open.mean() > 0).sum()))
     return out
 
 
@@ -732,12 +853,15 @@ def passes(r, years):
 
 def choose(g, book):
     """Among the executable settings of the book that pass the tests on the choice period, the highest t; if none
-    passes, the highest t among executable settings with at least 50 fills."""
+    passes, the highest mean net per fill among executable settings with at least one fill a week. (The first
+    version of the fallback, the highest t among settings with at least 50 fills, picked the setting with the
+    fewest fills, whose t was the least negative only because it was the noisiest; it was replaced before the
+    freeze, with choice-period results only.)"""
     s = g[(g.book == book) & g.executable].copy()
     s["ok"] = [passes(r, 4) for _, r in s.iterrows()]
     if s.ok.any():
         return s[s.ok].sort_values("t", ascending=False).iloc[0], True
-    return s[s.fills >= 50].sort_values("t", ascending=False).iloc[0], False
+    return s[s.fills_wk >= 1].sort_values("net_pct", ascending=False).iloc[0], False
 
 
 def controls(W, x, ex, a, b, label, books):
@@ -854,9 +978,10 @@ FACTS = dict(
         "Register by this study. From that date no trade-through protection applies to any order.",
     ],
     alpaca=[
-        "Asset list (saved file): 604 selected issues are active, all tradable and marginable; 217 of them are flagged "
-        "fractionable (the claim that preferreds are not fractionable does not hold for all). Symbol format ECC.PRD for "
-        "NYSE-listed series, five letters (AGNCO) on Nasdaq; data API accepts both (bars, trades, quotes returned).",
+        "Asset list (saved file), selected active issues: see alpaca_asset_flags (all tradable; about a third are flagged "
+        "fractionable, so 'not fractionable' does not hold for all). Symbol format ECC.PRD for NYSE-listed series "
+        "(alpaca.markets/support/what-is-the-difference-between-cqs-and-cms-symbol-format), five letters (AGNCO) on Nasdaq; "
+        "the data API returns bars, trades and quotes for both. No order was sent in this study.",
         "docs.alpaca.markets/us/docs/orders-at-alpaca: limit orders with time in force day are accepted; orders are routed "
         "to market makers, not necessarily to an exchange; 'Protection implies that you should not see the stock trade "
         "better than your limit without you receiving an execution'; open buy orders reduce buying power.",
@@ -868,6 +993,14 @@ FACTS = dict(
         "Prints from opening and closing auctions, late or out-of-sequence reports, derivatively priced, average-price, "
         "contingent and intermarket-sweep prints do not prove that a resting bid elsewhere was reachable.",
     ])
+
+
+def asset_flags():
+    u = universe()
+    a = u[u.sel & (u.source == "asset list, active")]
+    return dict(selected_active=int(len(a)), tradable=int(a.tradable.sum()), fractionable=int(a.fractionable.sum()),
+                nyse_suffix_symbols=int(a.symbol.str.contains(".PR", regex=False).sum()),
+                other_symbols=int((~a.symbol.str.contains(".PR", regex=False)).sum()))
 
 
 def run_choice():
@@ -913,7 +1046,7 @@ def run_choice():
         grid=dict(X=XS, rules=RULES, exits=EXITS, books=BOOKS, settings=int(len(g)), executable_settings=int(g.executable.sum()),
                   executable_settings_passing_choice_tests=n_pass,
                   choice="per book: among executable settings that pass the four-year tests, the highest t; if none "
-                         "passes, the highest t among executable settings with at least 50 fills"),
+                         "passes, the highest mean net per fill among executable settings with at least one fill a week"),
         primary=dict(book="r100", shares=100, max_positions=4, X=float(b0.X), rule=b0.rule, exit=b0.exit,
                      passes_choice_period_tests=bool(sel["primary"][1]), choice_row=clean(b0)),
         variant=dict(book="o20", shares=20, max_positions=20, X=float(sel["variant"][0].X), rule=sel["variant"][0].rule,
@@ -946,9 +1079,275 @@ def run_choice():
                                                   "C N R, L Z P G T U, H K 1 A D",
                        verdict="Pass: all four. Caveat: the first three hold and the fourth fails, or the primary fails "
                                "and the variant meets the first three. Reject: otherwise."),
+        reported_beside_the_tests=[
+            "net with marketable closing sales at 0.49 x half-spread + 0.1 bp (study 222, Alpaca Rule 605 files)",
+            "net with the fill at the opening price when the open is below the limit",
+            "net with measured 15:55 quotes of the exit day",
+            "fills with at least 5 times the order size printed below the limit (protected prints; prints of any class)",
+            "fills with at least the order size in protected prints on an exchange (venue not D)",
+            "fills without an exit at a total loss and at the fill-day close"],
+        alpaca_asset_flags=asset_flags(),
         facts=FACTS),
         open(fz, "w"), indent=1)
     print("written", fz)
+
+
+# ------------------------------------------------------------------ trade records of the frozen book's fills
+COND_AUCTION = set("O56XQM9")
+COND_EXEMPT = set("47V8CNRLZPGTUHK1AD")            # benchmark and contingent, not regular way, late, extended hours, other
+COND_OK = set(" @EYSIF")                            # regular; I (odd lot) and F (sweep) are classed separately
+
+
+def _trades(t, d):
+    """Every SIP trade of ticker t (as traded) on day d, 09:30:00-16:00:10 ET; cached."""
+    fn = p("trades", f"{t}_{d}.parquet")
+    if os.path.exists(fn):
+        return pd.read_parquet(fn)
+    prm = dict(symbols=t, start=utc(f"{d} 09:30:00"), end=utc(f"{d} 16:00:10"), limit=10000, feed="sip", asof="-")
+    rows = []
+    while True:
+        j = A.get("trades", prm)
+        rows.extend((x["t"], x["p"], x["s"], x["x"], "".join(x.get("c", [])), x.get("z", "")) for x in (j.get("trades") or {}).get(t, []))
+        if not j.get("next_page_token"):
+            break
+        prm["page_token"] = j["next_page_token"]
+    tr = pd.DataFrame(rows, columns=["t", "p", "s", "x", "c", "z"])
+    tr.to_parquet(fn, index=False)
+    return tr
+
+
+def classify(tr):
+    """Class of each print: auction (opening, reopening, closing, cross, official open/close), exempt (derivatively
+    priced, contingent, average price, cash/next day/seller, late or out of sequence, extended hours, price
+    variation, stopped), odd (odd-lot flag or under 100 shares), iso (intermarket sweep, 100 shares or more),
+    prot (regular print of 100 shares or more: subject to trade-through protection)."""
+    out = []
+    for c, sz, z in zip(tr.c.values, tr.s.values, tr.z.values):
+        cs = set(c)
+        avg = ("W" in cs) or ("B" in cs and z != "C")
+        if cs & COND_AUCTION:
+            out.append("auction")
+        elif (cs & COND_EXEMPT) or avg or not cs <= (COND_OK | {"B"}):
+            out.append("exempt")
+        elif "I" in cs or sz < 100:
+            out.append("odd")
+        elif "F" in cs:
+            out.append("iso")
+        else:
+            out.append("prot")
+    return np.array(out, dtype=object)
+
+
+CLASSES = ("prot", "iso", "odd", "auction", "exempt")
+
+
+def trade_check(f, workers=6):
+    """Adds to each fill: volume and number of prints strictly below the limit by class (09:30-16:00 ET; official
+    open/close and corrected-close records are not trades and are left out), time, size, venue and condition of the
+    first such print, the venues of the protected prints, and whether a regular or sweep print of 100 shares or
+    more above the sell limit came after the first print below the limit on the fill day."""
+    def one(r):
+        d = pd.Timestamp(r.date).strftime("%Y-%m-%d")
+        try:
+            tr = _trades(r.ticker, d)
+        except RuntimeError as e:
+            print("trade err", r.ticker, d, str(e)[:100], flush=True)
+            return dict(tr_ok=False)
+        out = dict(tr_ok=True, tr_n=len(tr))
+        if not len(tr):
+            return out
+        ts = pd.to_datetime(tr.t, utc=True, format="ISO8601").dt.tz_convert("America/New_York")
+        hms = ts.dt.strftime("%H:%M:%S").values
+        rth = (hms >= "09:30:00") & (hms < "16:00:00")
+        cl = classify(tr)
+        cl = np.where(rth | (cl == "auction"), cl, "exempt")         # after 16:00 only the closing prints keep their class
+        below = (tr.p.values < r.L - 1e-9) & (tr.s.values > 0) & ~tr.c.str.contains("[MQ9]").values
+        for k in CLASSES:
+            m = below & (cl == k)
+            out[f"vol_{k}"] = float(tr.s.values[m].sum())
+            out[f"n_{k}"] = int(m.sum())
+        b = np.flatnonzero(below)
+        if len(b):
+            k0 = b[0]
+            out.update(first_time=hms[k0], first_class=cl[k0], first_size=int(tr.s.values[k0]),
+                       first_venue=tr.x.values[k0], first_cond=tr.c.values[k0].strip(), first_px=float(tr.p.values[k0]),
+                       min_px=float(tr.p.values[b].min()))
+            later = (np.arange(len(tr)) > k0) & np.isin(cl, ["prot", "iso"]) & (tr.p.values > r.sell + 1e-9)
+            out["same_day_above_sell"] = bool(later.any())
+            out["secs_below"] = float((ts.iloc[b[-1]] - ts.iloc[k0]).total_seconds())
+        bp = np.flatnonzero(below & (cl == "prot"))
+        out["vol_prot_exch"] = float(tr.s.values[bp][tr.x.values[bp] != "D"].sum())      # on an exchange, not a trade reporting facility
+        if len(bp):
+            out["prot_first_time"] = hms[bp[0]]
+            vc = pd.Series(tr.s.values[bp]).groupby(tr.x.values[bp]).sum().sort_values(ascending=False)
+            out["prot_venues"] = " ".join(f"{k}:{int(v)}" for k, v in vc.items())
+            out["prot_max_print"] = int(tr.s.values[bp].max())
+        return out
+    with ThreadPoolExecutor(workers) as ex:
+        res = list(ex.map(one, [r for r in f.itertuples(index=False)]))
+    t = pd.DataFrame(res, index=f.index)
+    for k in CLASSES:
+        for pre in ("vol_", "n_"):
+            if pre + k not in t:
+                t[pre + k] = 0.0
+            t[pre + k] = t[pre + k].fillna(0.0)
+    for k in ("vol_prot_exch", "first_time", "first_class", "first_venue", "first_cond", "prot_first_time", "prot_venues", "same_day_above_sell",
+              "secs_below", "first_size", "first_px", "min_px", "prot_max_print", "tr_ok", "tr_n"):
+        if k not in t:
+            t[k] = np.nan
+    f = pd.concat([f, t], axis=1)
+    f["vol_all"] = f[[f"vol_{k}" for k in CLASSES]].sum(axis=1)
+    f["protected"] = f.vol_prot >= f.shares                          # the fourth test
+    f["protected_or_iso"] = (f.vol_prot + f.vol_iso) >= f.shares
+    f["vol_prot_exch"] = f.vol_prot_exch.fillna(0.0)
+    f["protected_exch"] = f.vol_prot_exch >= f.shares               # protected prints on an exchange only (venue not D)
+    f["protected_5x"] = f.vol_prot >= 5 * f.shares                   # asked for after study 222: the most defensible subset
+    f["all_5x"] = f.vol_all >= 5 * f.shares
+    f["any_print"] = f.vol_all > 0
+    return f
+
+
+def exit_quotes(f, workers=6):
+    """Measured cost for exits at a close: last NBBO quote at or before 15:55 ET of the exit day. cost_meas uses the
+    measured half-spread in place of the model (same formula); the model value is kept when no quote exists."""
+    fn = p("exit_quotes.parquet")
+    have = pd.read_parquet(fn) if os.path.exists(fn) else pd.DataFrame(columns=["ticker", "exit_date", "hs_meas"])
+    have["exit_date"] = pd.to_datetime(have.exit_date)
+    need = f[~f.exit_limit & ~f.no_exit][["ticker", "exit_date"]].drop_duplicates()
+    need = need.merge(have[["ticker", "exit_date"]], how="left", indicator=True)
+    need = need[need._merge == "left_only"]
+
+    def one(r):
+        d = pd.Timestamp(r.exit_date).strftime("%Y-%m-%d")
+        prm = dict(symbols=r.ticker, start=utc(f"{d} 09:30:00"), end=utc(f"{d} 15:55:00"), limit=5, feed="sip", sort="desc", asof="-")
+        try:
+            q = (A.get("quotes", prm).get("quotes") or {}).get(r.ticker, [])
+        except RuntimeError:
+            q = []
+        q = [x for x in q if x["bp"] > 0 and x["ap"] > x["bp"]]
+        return dict(ticker=r.ticker, exit_date=r.exit_date, hs_meas=(q[0]["ap"] - q[0]["bp"]) / (q[0]["ap"] + q[0]["bp"]) * 1e4 if q else np.nan)
+    if len(need):
+        with ThreadPoolExecutor(workers) as ex:
+            new = pd.DataFrame(list(ex.map(one, [r for r in need.itertuples(index=False)])))
+        have = pd.concat([have, new], ignore_index=True)
+        have.to_parquet(fn, index=False)
+    f = f.merge(have, on=["ticker", "exit_date"], how="left")
+    hs = f.hs_meas.fillna(f.hs_exit)
+    f["cost_meas"] = np.where(f.exit_limit, f.cost, (np.where(f.exit_cross, 3.8 + 0.1 * hs, hs + 2.3) + FEE) / 1e4)
+    f["net_meas"] = f.ret - f.cost_meas
+    return f
+
+
+def frozen():
+    fz = os.path.join(RES, "study224_frozen.json")
+    st = subprocess.run(["git", "-C", A.ROOT, "status", "--porcelain", "--", fz], capture_output=True, text=True).stdout
+    lg = subprocess.run(["git", "-C", A.ROOT, "log", "--oneline", "--", fz], capture_output=True, text=True).stdout
+    if st.strip() or not lg.strip():
+        raise SystemExit("results/study224_frozen.json must be committed before the confirmation is scored")
+    return json.load(open(fz))
+
+
+def run_confirm():
+    Z = frozen()
+    W = wide()
+    pd.set_option("display.width", 260)
+    pd.set_option("display.max_rows", 400)
+    nd = n_days(W, *CONFIRM)
+    rows, by, fills, books = [], [], [], {}
+    for key in ("primary", "variant"):
+        z = Z[key]
+        f, bids = run_book(W, z["X"], z["rule"], z["exit"], z["book"], *CONFIRM)
+        f = exit_quotes(trade_check(f))
+        f.insert(0, "book", key)
+        nm = f"{key} {z['book']} X={z['X']} {z['rule']} {z['exit']}"
+        books[nm] = (f, bids)
+        fills.append(f)
+        rows.append(dict(book=nm, set="all fills, model costs (tests 1-3)", bids_day=len(bids) / nd, **stats(f, nd)))
+        rows.append(dict(book=nm, set="all fills, measured exit-day quotes", **stats(f, nd, "net_meas")))
+        rows.append(dict(book=nm, set="fills with at least the order size in protected prints below the limit (test 4)",
+                         **stats(f[f.protected], nd)))
+        rows.append(dict(book=nm, set="fills with at least the order size in protected or sweep prints below the limit",
+                         **stats(f[f.protected_or_iso], nd)))
+        rows.append(dict(book=nm, set="fills with at least the order size in protected prints on an exchange below the limit",
+                         **stats(f[f.protected_exch], nd)))
+        rows.append(dict(book=nm, set="fills with at least 5 times the order size in protected prints below the limit",
+                         **stats(f[f.protected_5x], nd)))
+        rows.append(dict(book=nm, set="fills with at least 5 times the order size in prints of any class below the limit",
+                         **stats(f[f.all_5x], nd)))
+        rows.append(dict(book=nm, set="fills without the order size in protected prints below the limit", **stats(f[~f.protected], nd)))
+        rows.append(dict(book=nm, set="fills without any print below the limit in the trade records", **stats(f[~f.any_print], nd)))
+        g = f.assign(net0=np.where(f.no_exit, -1.0 - f.cost, f.net))
+        rows.append(dict(book=nm, set="all fills, every fill without an exit as a total loss", **stats(g, nd, "net0")))
+        g = f.assign(net1=np.where(f.no_exit, f.close / f.L - 1.0 - f.cost, f.net))
+        rows.append(dict(book=nm, set="all fills, every fill without an exit valued at the fill-day close", **stats(g, nd, "net1")))
+        g = f.assign(netx=f.ret - (f.cost + np.where(f.exit_cross, 0.9 * f.hs_exit / 1e4, 0.0)))
+        rows.append(dict(book=nm, set="all fills, every closing sale at the full modelled half-spread", **stats(g, nd, "netx")))
+        for y, s_ in f.groupby("year"):
+            ny = n_days(W, f"{y}-01-01", f"{y}-12-31")
+            by.append(dict(period="confirmation", book=nm, year=y, **stats(s_, ny)))
+            by.append(dict(period="confirmation, protected prints only", book=nm, year=y, **stats(s_[s_.protected], ny)))
+    res = pd.DataFrame(rows)
+    fa = pd.concat(fills, ignore_index=True)
+    tc = []
+    for nm, (f, _) in books.items():
+        n = len(f)
+        if not n:
+            continue
+        ft = f.first_time.astype("object")
+        tc.append(dict(book=nm, fills=n, trades_fetched=f.tr_ok.fillna(False).astype(bool).mean(), protected=f.protected.mean(),
+                       protected_or_iso=f.protected_or_iso.mean(), protected_5x=f.protected_5x.mean(), all_5x=f.all_5x.mean(),
+                       protected_exch=f.protected_exch.mean(), share_of_prot_volume_off_exchange=1 - f.vol_prot_exch.sum() / max(f.vol_prot.sum(), 1),
+                       only_sweep=(~f.protected & f.protected_or_iso).mean(),
+                       only_odd_lot=(~f.protected_or_iso & (f.vol_odd > 0) & (f.vol_auction + f.vol_exempt == 0)).mean(),
+                       auction_involved=(~f.protected_or_iso & (f.vol_auction > 0)).mean(),
+                       exempt_only=(~f.protected_or_iso & (f.vol_auction == 0) & (f.vol_odd == 0) & (f.vol_exempt > 0)).mean(),
+                       no_print=(~f.any_print).mean(), median_vol_prot=f.vol_prot.median(), median_vol_all_below=f.vol_all.median(),
+                       share_of_below_volume_prot=f.vol_prot.sum() / max(f.vol_all.sum(), 1), share_iso=f.vol_iso.sum() / max(f.vol_all.sum(), 1),
+                       share_odd=f.vol_odd.sum() / max(f.vol_all.sum(), 1), share_auction=f.vol_auction.sum() / max(f.vol_all.sum(), 1),
+                       share_exempt=f.vol_exempt.sum() / max(f.vol_all.sum(), 1),
+                       first_print_before_0935=(ft.notna() & (ft.fillna("99") < "09:35:00")).mean(),
+                       first_print_after_1550=(ft.notna() & (ft.fillna("00") >= "15:50:00")).mean(),
+                       first_class=json.dumps(f.first_class.value_counts().to_dict()),
+                       first_venue=json.dumps(f.first_venue.value_counts().head(8).to_dict()),
+                       first_cond=json.dumps(f.first_cond.value_counts().head(8).to_dict()),
+                       median_first_size=f.first_size.median(),
+                       same_day_above_sell=f.same_day_above_sell.fillna(False).astype(bool).mean(),
+                       median_secs_between_first_and_last_print_below=f.secs_below.median()))
+    tc = pd.DataFrame(tc)
+    tc.to_csv(os.path.join(RES, "study224_trade_check.csv"), index=False, float_format="%.4f")
+    res.to_csv(os.path.join(RES, "study224_confirm.csv"), index=False, float_format="%.4f")
+    byc = pd.read_csv(p("by_year_choice.csv"))
+    pd.concat([byc, pd.DataFrame(by)], ignore_index=True).to_csv(os.path.join(RES, "study224_by_year.csv"), index=False, float_format="%.4f")
+    fa.drop(columns=["i", "j"]).to_csv(os.path.join(RES, "study224_fills.csv"), index=False, float_format="%.6f")
+    z0 = Z["primary"]
+    c2 = controls(W, z0["X"], z0["exit"], *CONFIRM, "confirmation 2023-01..2026-12", books)
+    pd.concat([pd.read_csv(p("controls_choice.csv")), c2], ignore_index=True).to_csv(
+        os.path.join(RES, "study224_controls.csv"), index=False, float_format="%.4f")
+    g, _ = grid(W, *CONFIRM)                                          # every setting on the confirmation period: context only
+    g.to_csv(os.path.join(RES, "study224_confirm_all_settings.csv"), index=False, float_format="%.4f")
+
+    def tests(nm):
+        r = res[(res.book == nm) & res.set.str.startswith("all fills, model costs")].iloc[0]
+        r4 = res[(res.book == nm) & res.set.str.contains("test 4")].iloc[0]
+        return dict(t1=bool(r.get("net_pct", -1) > 0 and r.get("t", 0) > 2), t2=bool(r.get("n_pos_years", 0) >= 3),
+                    t3=bool(r.get("usd_yr", 0) >= 200), t4=bool(r4.get("fills", 0) > 0 and r4.get("net_pct", -1) > 0))
+    names = list(books)
+    tp, tv = tests(names[0]), tests(names[1])
+    if all(tp.values()):
+        verdict = "Pass"
+    elif (tp["t1"] and tp["t2"] and tp["t3"]) or (tv["t1"] and tv["t2"] and tv["t3"]):
+        verdict = "Caveat"
+    else:
+        verdict = "Reject"
+    json.dump(dict(verdict=verdict, primary=tp, variant=tv), open(os.path.join(RES, "study224_verdict.json"), "w"), indent=1)
+    show = ["book", "set", "fills", "fills_wk", "gross_pct", "cost_bp", "net_pct", "t", "net605_pct", "t605", "median_pct", "win", "usd_yr",
+            "usd_yr_605", "worst_pct", "pos_years", "exit_limit", "no_exit", "gap_fill"]
+    print(res[show].round(2).to_string(index=False))
+    print(pd.DataFrame(by)[["period", "book", "year", "fills", "net_pct", "t", "win", "usd_yr", "worst_pct"]].round(2).to_string(index=False))
+    print(tc.T.to_string())
+    print(c2.round(3).to_string(index=False))
+    print("tests primary", tp, "variant", tv)
+    print("VERDICT", verdict)
 
 
 if __name__ == "__main__":
@@ -967,3 +1366,5 @@ if __name__ == "__main__":
         print(json.dumps(spread_model(), indent=1))
     elif cmd == "choice":
         run_choice()
+    elif cmd == "confirm":
+        run_confirm()
