@@ -360,6 +360,16 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("223", "Failed drug developers below net cash: after an 8-K announcing a strategic-alternatives review, buy the next "
+     "close if market value is below cash minus all liabilities (net cash at least $10M), hold 90 days or until a "
+     "merger, tender or liquidation is announced, vs XBI (215 events 2016-26, 56 met the condition; rule fixed before "
+     "any return was computed)", "Reject",
+     "54 trades: mean +20.6% net over XBI, but t 1.27 (month clusters), median +0.2%, 50% winners; one trade (Vor "
+     "Biopharma +826%) is 74% of the dollars, and without it the mean is +5.4% (t 0.9). Entries 2016-21: -4.5% (11 "
+     "trades); 2022-26: +27.1% (t 1.36; 2023 +2.0%, 2024 -0.5%, 2025 +82%). Events that did not meet the net-cash "
+     "condition lost 8.1% (median -17%), so the condition does separate outcomes. Cash offers ended 8 trades (+9.8%), "
+     "stock mergers 14 (+30.6%), delistings 2 (-74%). Chosen after the fact: price at least $1 gives +13.1% (t 2.0, 32 "
+     "trades). Kept as a no-order record."),
     ("220", "Federal contract or grant awards (USAspending) of at least 5% of the revenue of a listed company below $1B "
      "revenue: buy from 1 to 10 days after the action date, hold 5-20 days, vs IWM (793 events 2016-26 from 168 "
      "companies; first look on 2016-21 only, with a stop rule fixed in advance)", "Reject",

@@ -23,14 +23,14 @@ results/idea_log.csv.
 ## Running (idea round 3, started 2027-01-02; all ideas and scores in results/idea_log.csv)
 - 222 (running): measured execution cost at Alpaca from its SEC Rule 605 files (2026-08 to 2026-11) against the
   project's cost model; which cost-based rejections would change
-- 223 (running): failed drug developers below net cash after a strategic-alternatives 8-K: buy the next close, hold
-  up to 90 days, vs XBI
-- 224 (queued): regular-hours limit bids 2-3% below the prior close in exchange-listed preferreds and baby bonds
+- 224 (running): regular-hours limit bids 2-3% below the prior close in exchange-listed preferreds and baby bonds
 - 225 (queued): closed-end funds deleted from the YYY index each January and July: buy the close before the
   effective date, hold 5-20 days
 - 226 (queued): sibling closed-end fund rotation on relative discount
 
 ## Shadows (no orders; scored from prices after the fact)
+- 223: failed drug developers below net cash, frozen rule (results/study223_frozen.json), entries from 2027-01;
+  rerun src/study223_biotech_net_cash.py each half year (first: 2027-07); also report the price-at-least-$1 subset
 - 218L: forward record from 2027-01-04 of the limit-on-close book "20 names with the most late falls in 60 sessions,
   limit 3% below the 15:30 price" (rule in results/study218L_frozen.json). A few days after each quarter end run
   `python src/study218_loc_bids.py forward 2027-01-04 <last day of the quarter>`; the pass rule is read once, at the
@@ -60,6 +60,8 @@ results/idea_log.csv.
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 223 Reject: failed drug developers below net cash: +20.6% net over XBI per trade but t 1.27, median +0.2%, one
+  trade is 74% of the dollars; 2016-21 entries lose 4.5%. Events not below net cash lose 8.1%. Forward record kept
 - 220 Reject: federal awards of 5%+ of a small company's revenue: no rise after the action date that can be bought
   (2016-21 first look; civilian awards fall 3.7% over 20 days from day 3, t -2.8; Defense t 1.0); stopped before
   any confirmation run

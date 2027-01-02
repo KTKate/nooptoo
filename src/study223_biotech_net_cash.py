@@ -5,10 +5,16 @@ Question
   stock trades below its net cash, does buying the stock after the announcement and holding up to about 90 trading
   days beat the biotech ETF XBI after costs, for a $10,000 Alpaca account?
 
-Status at this commit: the rule and the pass test are in results/study223_frozen.json, written before any return
-  of any event was computed. Up to this point prices were read only for the market value on the condition day,
-  the 20-day dollar volume, the split factor and the dates on which price series end. The results are added to
-  this docstring after the run (that later version is not part of this commit).
+Verdict: Reject. The frozen rule gives a mean net excess over XBI of +20.6% per trade on 54 trades, but t is 1.27
+  (clustered by entry month), the median is +0.2%, the win rate is 50%, entries 2016-2021 lose 4.5% per trade,
+  and one trade (Vor Biopharma, +826%) supplies 74% of the dollars; without it the mean is +5.4% (t 0.9).
+
+Order of work: the rule and the pass test in results/study223_frozen.json were written and committed (133a7a4)
+  before any return of any event was computed. Up to that commit prices were read only for the market value on
+  the condition day, the 20-day dollar volume, the split factor and the dates on which price series end. After
+  the commit the rule was not changed. Changes to this file after the commit: a data-type fix in quote_sample,
+  three information-only rows (without the best trade, clipped, deal-announcing filings included), the column
+  split_factor_in_hold, and this docstring.
 
 Data (caches in data/local/bio223/)
   events   EDGAR full-text search for the phrase "strategic alternatives" in 8-K documents, 2014-07 .. 2026-12, one
@@ -43,6 +49,67 @@ Text rule check before the freeze (no returns involved)
   before); a filing that itself announces a merger, tender offer or liquidation plan is excluded. Second sample of
   40 from the 215 kept events (seed 223): 33 to 35 company-level reviews, 5 false (Impax, PDL BioPharma, Revance,
   Ocugen, Skye Bioscience); the net-cash condition removes the false ones that were checked by hand.
+
+Results (run 2027-01-02, prices to 2026-12-31; results/study223_summary.csv, _by_year.csv, _events.csv)
+  Counts. 215 events with entry from 2016-02 (2016 10, 2017 15, 2018 13, 2019 9, 2020 11, 2021 7, 2022 16,
+    2023 51, 2024 26, 2025 35, 2026 22); 203 with a price series, 210 with XBRL net cash. Not meeting the
+    condition: 87 with net cash at or below zero, 35 with net cash below $10M, 27 with market value at or above
+    net cash, 13 whose filing announces a deal, 12 without Alpaca prices (OTC), 5 without XBRL facts. Condition
+    met: 56 (2016 3, 2017 3, 2018 2, 2019 1, 2020 1, 2021 1, 2022 4, 2023 12, 2024 11, 2025 14, 2026 4); 2 of
+    them (2026) were still open at the data end; 54 trades scored. The book never held 10 positions, so no event
+    was skipped.
+  Frozen rule, 54 trades: mean net excess +20.6%, median +0.2%, t 1.27, win rate 50%; raw return mean +25.7%,
+    median +3.6%; net return minus BIL mean +24.0%, median +1.4%; XBI mean +4.4% over the same days; cost 52 bp
+    round trip; mean holding period 73 trading days. Dollars a year on the book (10.9 years): +$1,026 against
+    XBI, +$1,243 net, +$1,193 against BIL.
+    Entries 2016-2021: 11 trades, mean -4.5%, median -2.9%, t -0.3, win rate 36%.
+    Entries 2022-2026: 43 trades, mean +27.1%, median +1.0%, t 1.36, win rate 53%.
+    By entry year (trades, mean net excess): 2016 3 -8.5%; 2017 3 +3.6%; 2018 2 -14.4%; 2019 1 -53.1%; 2020 1
+    +64.3%; 2021 1 -17.3%; 2022 4 -1.3%; 2023 12 +2.0%; 2024 11 -0.5%; 2025 14 +82.0% (median +16.9%); 2026 2
+    +1.7%.
+    Pass test: t > 2 fails (1.27); first half positive fails; 3 of 5 years 2022-2026 positive (2023, 2025, 2026)
+    passes; $200 a year passes. The 2022-2026 entries alone have t 1.36, so it is not a Caveat either.
+    Concentration: total +$11,145; the 5 best trades +$12,567 (113% of the total): Vor Biopharma +826%, Sensei
+    +168%, GlycoMimetics +110%, Aeglea +89%, CymaBay +64%. Without Vor: 53 trades, mean +5.4%, median -0.3%,
+    t 0.9, $266 a year. Clipped at the 5th / 95th percentile: mean +6.3%, t 1.1. Worst trade: NephroGenex -86%
+    (bankruptcy, last listed trade 52 days after entry).
+    What ended the trades (n, mean net excess): time limit 28 (+27.0%, median -1.2%; -2.6% without Vor); merger
+    for stock 14 (+30.6%, median +4.7%); offer 8 (+9.8%, median +13.5%); liquidation plan 2 (-0.1%); last trade
+    on the exchange 2 (-74.2%: NephroGenex, Oncternal).
+  Information only (not part of the test; n, mean, median, t): ratio < 0.8: 49, +25.5%, +2.4%, 1.46. Ratio < 1.2:
+    58, +20.8%, +0.8%, 1.37. Hold 40: 55, +22.4%, -1.8%, 0.88. Hold 180: 50, +14.7%, -2.4%, 1.36. Entry at the
+    open of the entry day: 54, +9.8%, -0.2%, 1.05. Without the deal exit: 53, +23.8%, -0.7%, 1.42. Events that
+    do not meet the condition: 138, -8.1%, -17.3%, -1.40 (market value at or above net cash of $10M+: 27, -7.0%,
+    -20.0%). All priced events: 192, 0.0%, -11.9%. Price of $1 or more: 32, +13.1%, +3.4%, 2.00, win rate 62%;
+    price below $1: 22, +31.6%, -15.3%, 0.81, win rate 32%. Dollar volume of $5M or more a day: 2 trades; $1M or
+    more: 12, +18.2%, +8.0%, 2.56; below $5M: 52, +20.6%, +0.2%. Deal-announcing filings included: 58, +21.9%,
+    t 1.44. Cover-page shares only: 55, +20.5%. These subsets were looked at after the result and are not tests.
+  Cost check. SIP quotes at 15:44:30-15:45:30 on the entry day, found for 47 of the 54 scored trades: quoted
+    half-spread mean 38.7 bp, median 26.5 bp; model mean 40.6 bp, median 49.3 bp; log correlation 0.17; the
+    model is below the quote for 34% of the events. The model is adequate on average and poor name by name.
+    With the larger of model and quote on both sides the mean net excess is +20.5%. Costs do not decide the
+    result.
+  Distributions. No cash distribution fell inside any holding period (dist_adj_in_hold is zero). Alpaca records
+    liquidating distributions as cash mergers on the delisting day (Third Harmonic $5.35 and $0.08, Aptinyx
+    $0.0987), not as dividends, so adjusted bars do not carry them; both positions were sold before, at the
+    second close after the liquidation plan.
+  Exit filings. 45 of the 56 condition-met events have a later trigger filing inside 300 days; all 45 were read.
+    43 are correct; Graphite Bio is false (a severance clause about a future plan of dissolution, 181 days after
+    the event, after the 90-day exit); Silverback, EQRx and ACELYRIN had announced their merger in the event
+    filing itself and were excluded from the rule before the run for that reason. No condition-met event has
+    a 425, SC TO, SC 14D9, PREM14A, DEFM14A or S-4 filing in the 200 days after the event without a trigger on or
+    before that day, except where the event filing itself was the deal.
+  Limits. 56 events in 11 years, 11 before 2022: the test has little power, and 2023-2025 is the period in which
+    the idea was seen to work. Condition and entry use the same close when the filing arrives outside the
+    session (all but in-session filings). The balance sheet is a median 101 days old at the event and the cash
+    burned since (median $13.8M a quarter) is not deducted. Net cash ignores leases not in liabilities, CVR and
+    severance costs. Preferred shares in permanent equity and ordinary warrants are not converted (no trade had
+    preferred shares tagged; 9 trades used the weighted average share count). 12 events had no Alpaca prices
+    (OTC names), 5 no XBRL facts (foreign filers: LAVA Therapeutics, Anchiano, Cynapsus; Upjohn; 180 Life Sciences, whose cash fact is zero).
+    Two trades end at the last listed trade because the stock left the exchange (NephroGenex, Oncternal); what
+    holders received afterwards is unknown. 26 of the 54 trades are priced from the mapped series of the
+    company's later symbol (rename after a reverse merger); one reverse split fell inside a holding period
+    (Forte, 1:25). The search index is today's: SIC codes are current, not as of the event.
 
     python src/study223_biotech_net_cash.py fts | docs | accept | events | facts | tickers | bars | netcash |
                                             exits | freeze | run
@@ -1209,6 +1276,7 @@ def quote_sample(pairs):
             new = list(ex.map(one, jobs))
         have = pd.concat([have, pd.DataFrame(new)], ignore_index=True)
         have.to_parquet(fn, index=False)
+    have["hs_med"] = pd.to_numeric(have.hs_med, errors="coerce")
     return have.drop_duplicates(["ticker", "date"])
 
 
@@ -1309,8 +1377,16 @@ def run():
         ("info: frozen rule, shares from the cover page only (ratio recomputed)",
          (e.mkt_value_cover / e.net_cash < 1.0) & (e.net_cash >= MIN_NET_CASH) & (e.deal_in_event == ""), {}),
     ]
+    info.append(("info: ratio < 1.0, net cash >= $10M, deal-announcing event filings included",
+                 (e.ratio < 1.0) & (e.net_cash >= MIN_NET_CASH), {}))
     for label, mask, kw in info:
         rows.append(_book_stats(e, mask.fillna(False), label, **kw)[0])
+    best = t.net_excess.idxmax()
+    rows.append(stats(t.drop(index=best), "info: frozen rule without its single best trade", d["years"]))
+    lo, hi = t.net_excess.quantile([0.05, 0.95])
+    tw = t.copy()
+    tw["net_excess"] = tw.net_excess.clip(lo, hi)
+    rows.append(stats(tw, "info: frozen rule, net excess clipped at its 5th and 95th percentile", d["years"]))
     for hold in (40, 180):
         eh = pd.concat([x, trade_paths(x, hold=hold)], axis=1)
         rows.append(_book_stats(eh, eh.cond, f"info: frozen rule with a hold of {hold} days")[0])
@@ -1363,6 +1439,13 @@ def run():
         i0, i1 = int(r.ie), int(r.ix)
         dist.append(float(f.iloc[i0] / f.iloc[i1] - 1) if np.isfinite(f.iloc[i0]) and np.isfinite(f.iloc[i1]) else np.nan)
     e.loc[e.status == "done", "dist_adj_in_hold"] = dist
+    # reverse splits between entry and exit (ratio of split-adjusted to raw close changes) and symbol changes
+    rs = []
+    for r in e[e.status == "done"].itertuples():
+        Q = P if r.series == "mapped" else PD
+        k = (Q["split_c"][r.ticker] / Q["raw_c"][r.ticker]).ffill()
+        rs.append(float(k.iloc[int(r.ie)] / k.iloc[int(r.ix)]))
+    e.loc[e.status == "done", "split_factor_in_hold"] = rs
     S = pd.DataFrame(rows)
     S.to_csv(os.path.join(RES, "study223_summary.csv"), index=False, float_format="%.5g")
     by.to_csv(os.path.join(RES, "study223_by_year.csv"), index=False, float_format="%.5g")
@@ -1375,7 +1458,8 @@ def run():
             "shares_used", "px_cond", "mkt_value", "mkt_value_cover", "ratio", "cond", "px_prev", "adv20",
             "zero_vol_days20", "status", "taken", "skipped_book", "entry_px", "entry_raw", "exit_day", "exit_px",
             "exit_raw", "days_held", "exit_reason", "x_acc", "x_kinds", "x_ts", "ret", "xbi", "bil", "hs_in_bp",
-            "hs_out_bp", "hs_quoted_entry_bp", "cost_in_bp", "cost_out_bp", "net", "net_excess", "dist_adj_in_hold"]
+            "hs_out_bp", "hs_quoted_entry_bp", "cost_in_bp", "cost_out_bp", "net", "net_excess", "dist_adj_in_hold",
+            "split_factor_in_hold"]
     e[[k for k in keep if k in e.columns]].to_csv(os.path.join(RES, "study223_events.csv"), index=False,
                                                  float_format="%.6g")
     e.to_parquet(cpath("events_run.parquet"), index=False)
