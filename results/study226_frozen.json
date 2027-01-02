@@ -1,0 +1,908 @@
+{
+ "study": 226,
+ "frozen_at": "2027-01-02 16:13 UTC",
+ "E": 2.0,
+ "X": -0.5,
+ "any_setting_passes_on_choice_period": true,
+ "note": "",
+ "choice_result": {
+  "sample": "primary",
+  "E": 2.0,
+  "X": -0.5,
+  "n": 521.0,
+  "funds": 90.0,
+  "groups": 39.0,
+  "gross": 0.0187171998035745,
+  "bench": 0.0036978106691723,
+  "cost": 0.0009499104510565,
+  "net_mean": 0.0140694786833456,
+  "net_median": 0.0117004286041816,
+  "t": 13.137850021322178,
+  "t_cl": 9.39487901274293,
+  "win": 0.8080614203454894,
+  "days": 20.610364683301345,
+  "years_pos": 5.0,
+  "years": 5.0,
+  "net_stress": 0.0123602846238364,
+  "t_cl_stress": 8.613664624993318,
+  "net_vs_type": 0.0076013584570538,
+  "t_cl_type": 4.397952907431115,
+  "raw_net": 0.0177672893525179,
+  "t_cl_raw": 6.555243816963413,
+  "exit_z": 0.8694817658349329,
+  "usd_yr": 1557.147326097697,
+  "usd_x_yr": 1416.7344755748318,
+  "usd_x_stress_yr": 1253.218072446445,
+  "taken": 251.0,
+  "skipped": 270.0,
+  "trades_yr": 50.23438356164383,
+  "book_days": 21.96414342629482,
+  "avg_open": 4.378393672537508,
+  "pass": 1.0
+ },
+ "choice_grid_primary": [
+  {
+   "sample": "primary",
+   "E": 1.5,
+   "X": -0.5,
+   "n": 903,
+   "funds": 97,
+   "groups": 40,
+   "gross": 0.01497,
+   "bench": 0.00328,
+   "cost": 0.00095,
+   "net_mean": 0.01074,
+   "net_median": 0.00836,
+   "t": 14.9223,
+   "t_cl": 8.49928,
+   "win": 0.77298,
+   "days": 17.28128,
+   "years_pos": 5,
+   "years": 5,
+   "net_stress": 0.00905,
+   "t_cl_stress": 7.53442,
+   "net_vs_type": 0.00617,
+   "t_cl_type": 4.9051,
+   "raw_net": 0.01402,
+   "t_cl_raw": 5.18956,
+   "exit_z": 0.90919,
+   "usd_yr": 1597.79748,
+   "usd_x_yr": 1378.28141,
+   "usd_x_stress_yr": 1149.66421,
+   "taken": 328,
+   "skipped": 575,
+   "trades_yr": 65.64493,
+   "book_days": 18.21646,
+   "avg_open": 4.74531,
+   "pass": true
+  },
+  {
+   "sample": "primary",
+   "E": 1.5,
+   "X": 0.0,
+   "n": 682,
+   "funds": 97,
+   "groups": 40,
+   "gross": 0.02065,
+   "bench": 0.00708,
+   "cost": 0.00095,
+   "net_mean": 0.01262,
+   "net_median": 0.01076,
+   "t": 12.31291,
+   "t_cl": 6.5853,
+   "win": 0.74487,
+   "days": 25.40176,
+   "years_pos": 5,
+   "years": 5,
+   "net_stress": 0.01092,
+   "t_cl_stress": 5.85788,
+   "net_vs_type": 0.00731,
+   "t_cl_type": 3.5896,
+   "raw_net": 0.0197,
+   "t_cl_raw": 5.41002,
+   "exit_z": 0.80352,
+   "usd_yr": 1323.18261,
+   "usd_x_yr": 1026.51974,
+   "usd_x_stress_yr": 873.08186,
+   "taken": 221,
+   "skipped": 461,
+   "trades_yr": 44.23027,
+   "book_days": 27.1448,
+   "avg_open": 4.76437,
+   "pass": true
+  },
+  {
+   "sample": "primary",
+   "E": 1.5,
+   "X": 0.5,
+   "n": 539,
+   "funds": 97,
+   "groups": 40,
+   "gross": 0.02808,
+   "bench": 0.01445,
+   "cost": 0.00095,
+   "net_mean": 0.01268,
+   "net_median": 0.01136,
+   "t": 10.60691,
+   "t_cl": 6.12607,
+   "win": 0.71614,
+   "days": 33.38404,
+   "years_pos": 5,
+   "years": 5,
+   "net_stress": 0.011,
+   "t_cl_stress": 5.43471,
+   "net_vs_type": 0.00855,
+   "t_cl_type": 4.29235,
+   "raw_net": 0.02714,
+   "t_cl_raw": 4.30647,
+   "exit_z": 0.66976,
+   "usd_yr": 1253.53535,
+   "usd_x_yr": 631.30596,
+   "usd_x_stress_yr": 509.73206,
+   "taken": 168,
+   "skipped": 371,
+   "trades_yr": 33.62301,
+   "book_days": 35.65476,
+   "avg_open": 4.75722,
+   "pass": true
+  },
+  {
+   "sample": "primary",
+   "E": 2.0,
+   "X": -0.5,
+   "n": 521,
+   "funds": 90,
+   "groups": 39,
+   "gross": 0.01872,
+   "bench": 0.0037,
+   "cost": 0.00095,
+   "net_mean": 0.01407,
+   "net_median": 0.0117,
+   "t": 13.13785,
+   "t_cl": 9.39488,
+   "win": 0.80806,
+   "days": 20.61036,
+   "years_pos": 5,
+   "years": 5,
+   "net_stress": 0.01236,
+   "t_cl_stress": 8.61366,
+   "net_vs_type": 0.0076,
+   "t_cl_type": 4.39795,
+   "raw_net": 0.01777,
+   "t_cl_raw": 6.55524,
+   "exit_z": 0.86948,
+   "usd_yr": 1557.14733,
+   "usd_x_yr": 1416.73448,
+   "usd_x_stress_yr": 1253.21807,
+   "taken": 251,
+   "skipped": 270,
+   "trades_yr": 50.23438,
+   "book_days": 21.96414,
+   "avg_open": 4.37839,
+   "pass": true
+  },
+  {
+   "sample": "primary",
+   "E": 2.0,
+   "X": 0.0,
+   "n": 430,
+   "funds": 90,
+   "groups": 39,
+   "gross": 0.02524,
+   "bench": 0.00803,
+   "cost": 0.00094,
+   "net_mean": 0.01627,
+   "net_median": 0.01255,
+   "t": 11.81392,
+   "t_cl": 7.29202,
+   "win": 0.7814,
+   "days": 29.31628,
+   "years_pos": 5,
+   "years": 5,
+   "net_stress": 0.0146,
+   "t_cl_stress": 6.74751,
+   "net_vs_type": 0.00895,
+   "t_cl_type": 3.20096,
+   "raw_net": 0.0243,
+   "t_cl_raw": 5.26394,
+   "exit_z": 0.75814,
+   "usd_yr": 1407.58426,
+   "usd_x_yr": 1254.42965,
+   "usd_x_stress_yr": 1141.37353,
+   "taken": 188,
+   "skipped": 242,
+   "trades_yr": 37.62575,
+   "book_days": 29.89894,
+   "avg_open": 4.46417,
+   "pass": true
+  },
+  {
+   "sample": "primary",
+   "E": 2.0,
+   "X": 0.5,
+   "n": 363,
+   "funds": 90,
+   "groups": 39,
+   "gross": 0.03057,
+   "bench": 0.014,
+   "cost": 0.00094,
+   "net_mean": 0.01563,
+   "net_median": 0.01324,
+   "t": 10.39474,
+   "t_cl": 8.42888,
+   "win": 0.76033,
+   "days": 36.85675,
+   "years_pos": 5,
+   "years": 5,
+   "net_stress": 0.01397,
+   "t_cl_stress": 7.78585,
+   "net_vs_type": 0.01008,
+   "t_cl_type": 4.74311,
+   "raw_net": 0.02963,
+   "t_cl_raw": 4.49955,
+   "exit_z": 0.61433,
+   "usd_yr": 1645.63409,
+   "usd_x_yr": 977.735,
+   "usd_x_stress_yr": 880.10564,
+   "taken": 148,
+   "skipped": 215,
+   "trades_yr": 29.62027,
+   "book_days": 38.39865,
+   "avg_open": 4.51341,
+   "pass": true
+  },
+  {
+   "sample": "primary",
+   "E": 2.5,
+   "X": -0.5,
+   "n": 302,
+   "funds": 87,
+   "groups": 37,
+   "gross": 0.02278,
+   "bench": 0.00345,
+   "cost": 0.00097,
+   "net_mean": 0.01837,
+   "net_median": 0.01334,
+   "t": 10.87013,
+   "t_cl": 7.82941,
+   "win": 0.79801,
+   "days": 23.32781,
+   "years_pos": 5,
+   "years": 5,
+   "net_stress": 0.0165,
+   "t_cl_stress": 7.29893,
+   "net_vs_type": 0.01047,
+   "t_cl_type": 3.00873,
+   "raw_net": 0.02181,
+   "t_cl_raw": 4.5607,
+   "exit_z": 0.83113,
+   "usd_yr": 1198.45715,
+   "usd_x_yr": 1244.0744,
+   "usd_x_stress_yr": 1113.0796,
+   "taken": 187,
+   "skipped": 115,
+   "trades_yr": 37.42562,
+   "book_days": 24.31551,
+   "avg_open": 3.6112,
+   "pass": true
+  },
+  {
+   "sample": "primary",
+   "E": 2.5,
+   "X": 0.0,
+   "n": 273,
+   "funds": 87,
+   "groups": 37,
+   "gross": 0.02804,
+   "bench": 0.00684,
+   "cost": 0.00096,
+   "net_mean": 0.02024,
+   "net_median": 0.01474,
+   "t": 10.07881,
+   "t_cl": 6.68617,
+   "win": 0.77289,
+   "days": 30.15751,
+   "years_pos": 5,
+   "years": 5,
+   "net_stress": 0.01843,
+   "t_cl_stress": 6.28436,
+   "net_vs_type": 0.01133,
+   "t_cl_type": 2.72408,
+   "raw_net": 0.02708,
+   "t_cl_raw": 4.06482,
+   "exit_z": 0.74725,
+   "usd_yr": 1270.78115,
+   "usd_x_yr": 1051.45742,
+   "usd_x_stress_yr": 956.75924,
+   "taken": 150,
+   "skipped": 123,
+   "trades_yr": 30.02055,
+   "book_days": 32.21333,
+   "avg_open": 3.83755,
+   "pass": true
+  },
+  {
+   "sample": "primary",
+   "E": 2.5,
+   "X": 0.5,
+   "n": 242,
+   "funds": 87,
+   "groups": 37,
+   "gross": 0.03277,
+   "bench": 0.01246,
+   "cost": 0.00096,
+   "net_mean": 0.01935,
+   "net_median": 0.01494,
+   "t": 8.97217,
+   "t_cl": 7.7276,
+   "win": 0.7438,
+   "days": 38.00826,
+   "years_pos": 5,
+   "years": 5,
+   "net_stress": 0.01756,
+   "t_cl_stress": 7.28306,
+   "net_vs_type": 0.0121,
+   "t_cl_type": 3.52173,
+   "raw_net": 0.03181,
+   "t_cl_raw": 3.66102,
+   "exit_z": 0.58678,
+   "usd_yr": 1174.23243,
+   "usd_x_yr": 978.34205,
+   "usd_x_stress_yr": 890.08962,
+   "taken": 125,
+   "skipped": 117,
+   "trades_yr": 25.01712,
+   "book_days": 39.24,
+   "avg_open": 3.89552,
+   "pass": true
+  }
+ ],
+ "design": {
+  "choice": [
+   "2017-01-01",
+   "2021-12-31"
+  ],
+  "confirm": [
+   "2022-01-01",
+   "2026-12-31"
+  ],
+  "entries": [
+   1.5,
+   2.0,
+   2.5
+  ],
+  "exits": [
+   -0.5,
+   0.0,
+   0.5
+  ],
+  "max_hold": 60,
+  "z_window": 252,
+  "z_min_obs": 200,
+  "nav_corr_min": 0.9,
+  "nav_cover_min": 0.95,
+  "nav_moves_min": 0.4,
+  "stale_days": 10,
+  "min_px": 1.0,
+  "min_dollar_volume": 200000.0,
+  "per_position": 2000.0,
+  "max_positions": 5,
+  "account": 10000.0,
+  "cost_per_side_bp": "1.3 + 0.1 x quoted half-spread + 2.5",
+  "stress_cost_per_side_bp": "1.3 + 1.0 x half-spread + 2.5",
+  "corporate_action_forms": [
+   "N-14",
+   "425",
+   "SC TO-I",
+   "SC TO-T",
+   "SC 13E",
+   "DEFM14",
+   "PREM14",
+   "N-8F"
+  ],
+  "corporate_action_days": 120,
+  "primary_sample": "term funds are not group members; no entry within 120 days after a corporate-action filing",
+  "choice_rule": "settings meeting the pass rule on the choice period, highest clustered t; if none, highest t",
+  "pass_rule": {
+   "t_clustered_by_entry_month_min": 2.0,
+   "years_positive_min": "4 of 5 (mean net excess by signal year)",
+   "usd_per_year_after_benchmark_min": 200.0,
+   "definition": "all trades of the frozen setting on the PRIMARY sample, signals 2022-01-01 .. 2026-12-31; net excess = gross - equal-weight siblings - 2 x cost; dollars = book of $10,000, $2,000 a position in whole shares, at most 5 open, over 5.0 years"
+  }
+ },
+ "groups": {
+  "NUV_MUNI_LEV": [
+   "NAD",
+   "NEA",
+   "NVG",
+   "NZF"
+  ],
+  "NUV_MUNI_HY": [
+   "NMZ",
+   "NMCO",
+   "NDMO",
+   "NEV"
+  ],
+  "NUV_MUNI_UNLEV": [
+   "NUV",
+   "NUW",
+   "NMI",
+   "NXP",
+   "NXQ",
+   "NXR",
+   "NIM"
+  ],
+  "NUV_MUNI_TERM": [
+   "NID",
+   "NIQ",
+   "NHA"
+  ],
+  "NUV_CA_LEV": [
+   "NAC",
+   "NKX"
+  ],
+  "NUV_CA_UNLEV": [
+   "NCA",
+   "NCB",
+   "NXC"
+  ],
+  "NUV_NY_LEV": [
+   "NAN",
+   "NRK"
+  ],
+  "NUV_NY_UNLEV": [
+   "NNY",
+   "NYV",
+   "NXN"
+  ],
+  "BLK_MUNI_LEV": [
+   "MHD",
+   "MQY",
+   "MYI",
+   "MQT",
+   "MYD",
+   "MVT",
+   "MVF",
+   "MUE",
+   "BFK",
+   "BLE",
+   "BYM",
+   "BKN",
+   "BTA",
+   "MEN",
+   "MUH",
+   "MUS",
+   "MFL",
+   "MYF",
+   "MFT",
+   "BBK",
+   "BAF",
+   "BBF",
+   "BSD"
+  ],
+  "BLK_MUNI_TERM": [
+   "BTT",
+   "BMN",
+   "BKK",
+   "BPK"
+  ],
+  "BLK_CA": [
+   "MUC",
+   "MCA",
+   "MYC",
+   "BFZ",
+   "BJZ"
+  ],
+  "BLK_NY": [
+   "MHN",
+   "MYN",
+   "BNY",
+   "BSE",
+   "BFY",
+   "BQH",
+   "MNE",
+   "BLH"
+  ],
+  "BLK_NJ": [
+   "MUJ",
+   "MYJ",
+   "BLJ",
+   "BNJ"
+  ],
+  "INV_MUNI": [
+   "VKI",
+   "VMO",
+   "VKQ",
+   "IQI",
+   "VGM",
+   "IIM"
+  ],
+  "EV_MUNI": [
+   "EIM",
+   "EVN",
+   "EOT",
+   "EIV",
+   "ETX"
+  ],
+  "EV_CA": [
+   "EVM",
+   "CEV",
+   "EIA"
+  ],
+  "EV_NY": [
+   "ENX",
+   "EVY",
+   "NYH"
+  ],
+  "EV_MA": [
+   "MAB",
+   "MMV"
+  ],
+  "EV_MI": [
+   "MIW",
+   "EMI"
+  ],
+  "EV_NJ": [
+   "EMJ",
+   "EVJ"
+  ],
+  "EV_OH": [
+   "EIO",
+   "EVO"
+  ],
+  "EV_PA": [
+   "EIP",
+   "EVP"
+  ],
+  "PIM_MUNI": [
+   "PMF",
+   "PML",
+   "PMX"
+  ],
+  "PIM_CA": [
+   "PCQ",
+   "PCK",
+   "PZC"
+  ],
+  "PIM_NY": [
+   "PNF",
+   "PNI",
+   "PYN"
+  ],
+  "MFS_MUNI": [
+   "MFM",
+   "CXH"
+  ],
+  "MFS_MUNI_HY": [
+   "CXE",
+   "CMU"
+  ],
+  "PUT_MUNI": [
+   "PMM",
+   "PMO"
+  ],
+  "BNY_MUNI": [
+   "DSM",
+   "LEO",
+   "DMF"
+  ],
+  "PIO_MUNI_HY": [
+   "MAV",
+   "MHI",
+   "MIO"
+  ],
+  "DWS_MUNI": [
+   "KTF",
+   "KSM"
+  ],
+  "WA_MUNI": [
+   "MMU",
+   "MNP"
+  ],
+  "RIV_MUNI": [
+   "RMI",
+   "RMM",
+   "RFM",
+   "RMMZ",
+   "RFMZ"
+  ],
+  "PIM_MULTI": [
+   "PDI",
+   "PCI",
+   "PKO",
+   "PDO",
+   "PAXS",
+   "PDX",
+   "PTY",
+   "PCN",
+   "PHK",
+   "PFL",
+   "PFN"
+  ],
+  "BLK_LOAN": [
+   "FRA",
+   "BGT"
+  ],
+  "BLK_HY": [
+   "HYT",
+   "DSU"
+  ],
+  "BLK_IG": [
+   "BHK",
+   "BTZ"
+  ],
+  "BLK_MULTI": [
+   "BLW",
+   "BIT"
+  ],
+  "EV_LOAN": [
+   "EFR",
+   "EFT",
+   "EVF",
+   "EFF",
+   "EFL"
+  ],
+  "EV_SHORT": [
+   "EVV",
+   "EVG"
+  ],
+  "NUV_LOAN": [
+   "JFR",
+   "JRO",
+   "NSL",
+   "JSD",
+   "JQC"
+  ],
+  "NUV_PREF": [
+   "JPC",
+   "JPS",
+   "JPI",
+   "JPT",
+   "NPFD"
+  ],
+  "NUV_HY_TERM": [
+   "JHY",
+   "JHA",
+   "JHD",
+   "JHB",
+   "JHAA",
+   "JCO"
+  ],
+  "NUV_TXMUNI": [
+   "NBB",
+   "NBD"
+  ],
+  "INV_LOAN": [
+   "VVR",
+   "VTA"
+  ],
+  "INV_HY_TERM": [
+   "IHIT",
+   "IHTA"
+  ],
+  "WA_HY": [
+   "HIX",
+   "HIO",
+   "HYI"
+  ],
+  "WA_IG": [
+   "PAI",
+   "IGI",
+   "WEA"
+  ],
+  "WA_TIPS": [
+   "WIA",
+   "WIW"
+  ],
+  "CS_HY": [
+   "CIK",
+   "DHY"
+  ],
+  "PGIM_HY": [
+   "ISD",
+   "GHY",
+   "SDHY"
+  ],
+  "DL_MULTI": [
+   "DSL",
+   "DLY"
+  ],
+  "BX_CREDIT": [
+   "BSL",
+   "BGB",
+   "BGX"
+  ],
+  "APO_CREDIT": [
+   "AFT",
+   "AIF"
+  ],
+  "PIO_HY": [
+   "PHT",
+   "HNW"
+  ],
+  "MFS_MULTI": [
+   "MCR",
+   "MMT"
+  ],
+  "MFS_GOV": [
+   "MIN",
+   "MGF"
+  ],
+  "PUT_MULTI": [
+   "PIM",
+   "PPT"
+  ],
+  "DWS_MULTI": [
+   "KMM",
+   "KST"
+  ],
+  "AO_FIN": [
+   "FINS",
+   "DYFN"
+  ],
+  "VIR_EMD": [
+   "EDF",
+   "EDI"
+  ],
+  "JH_PREF": [
+   "HPI",
+   "HPF",
+   "HPS"
+  ],
+  "JH_DIV": [
+   "PDT",
+   "HTD"
+  ],
+  "FC_PREF": [
+   "PFD",
+   "PFO",
+   "FFC",
+   "FLC"
+  ],
+  "CNS_PREF": [
+   "PSF",
+   "LDP",
+   "PTA"
+  ],
+  "CAL_CONV": [
+   "CHI",
+   "CHY",
+   "CCD"
+  ],
+  "CAL_GLOBAL": [
+   "CHW",
+   "CGO"
+  ],
+  "VIR_CONV": [
+   "NCV",
+   "NCZ",
+   "CBH"
+  ],
+  "GAB_CONV": [
+   "BCV",
+   "ECF"
+  ],
+  "EV_OPT_US": [
+   "ETB",
+   "ETV",
+   "EXD",
+   "EOI",
+   "EOS",
+   "ETY",
+   "ETJ"
+  ],
+  "EV_OPT_GL": [
+   "ETW",
+   "EXG"
+  ],
+  "EV_TAXADV": [
+   "ETG",
+   "ETO"
+  ],
+  "BLK_OPT_US": [
+   "BDJ",
+   "CII"
+  ],
+  "BLK_OPT_GL": [
+   "BOE",
+   "BGY"
+  ],
+  "BLK_RES": [
+   "BGR",
+   "BCX"
+  ],
+  "BLK_TECH": [
+   "BST",
+   "BSTZ"
+  ],
+  "BLK_HEALTH": [
+   "BME",
+   "BMEZ"
+  ],
+  "BLK_ALLOC": [
+   "BCAT",
+   "ECAT"
+  ],
+  "NUV_OPT": [
+   "BXMX",
+   "SPXX"
+  ],
+  "VOYA_OPT": [
+   "IGD",
+   "IGA"
+  ],
+  "ABR_DIV": [
+   "AGD",
+   "AOD"
+  ],
+  "TEK_HC": [
+   "HQH",
+   "HQL"
+  ],
+  "TEK_HCI": [
+   "THQ",
+   "THW"
+  ],
+  "CLOUGH": [
+   "GLV",
+   "GLQ",
+   "GLO"
+  ],
+  "GAB_GOLD": [
+   "GGN",
+   "GNT"
+  ],
+  "CORNER": [
+   "CLM",
+   "CRF"
+  ],
+  "CNS_RE": [
+   "RQI",
+   "RFI",
+   "RLTY"
+  ],
+  "VIR_TR": [
+   "ZTR",
+   "ZF"
+  ],
+  "CB_MLP": [
+   "CEM",
+   "CTR",
+   "EMO",
+   "CBA"
+  ],
+  "FT_MLP": [
+   "FEN",
+   "FIF",
+   "FEI",
+   "FPL"
+  ],
+  "NUV_MLP": [
+   "JMF",
+   "JMLP"
+  ],
+  "GS_MLP": [
+   "GER",
+   "GMZ"
+  ],
+  "KA_MLP": [
+   "KYN",
+   "KMF"
+  ]
+ },
+ "term_hand_list": [
+  "DLY",
+  "NDMO",
+  "NPFD",
+  "PAXS",
+  "PDO",
+  "PTA",
+  "RFM",
+  "RFMZ",
+  "RLTY",
+  "RMI",
+  "RMM",
+  "RMMZ",
+  "SDHY"
+ ]
+}

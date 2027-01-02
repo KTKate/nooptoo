@@ -10,8 +10,9 @@ Data:
   Funds: results/study212_universe.csv (SEC lists of registered closed-end funds 2015-2026, dead funds kept) and
     study 212's price panel (Alpaca daily SIP bars from 2016-01-04, adjustment="all" = total return for returns,
     "raw" closes for discounts; study 212's ticker-reuse guards). Bars are fetched again into data/local/sib226/.
-  NAV: Yahoo chart API, daily, symbol X<ticker>X (four-letter tickers: one letter dropped, every variant tried),
-    2015-01-02 onward, one request a second. A symbol is accepted when Yahoo's fund name matches one of the fund's SEC
+  NAV: Yahoo chart API, daily, symbol X<ticker>X (four-letter tickers: one letter dropped, every variant tried;
+    funds that still trade and have no such symbol: Yahoo's symbol search by fund name), 2015-01-02 onward, one
+    request a second. A symbol is accepted when Yahoo's fund name matches one of the fund's SEC
     names and the median |ln(price / NAV)| is below 0.7 (`navmap` prints and stores the decisions). Yahoo serves NO
     history for a fund that no longer trades (HTTP 404), so every fund merged or liquidated before 2027-01 is missing
     for its whole life: the sample is survivors only. `coverage` counts this by year.
@@ -77,12 +78,50 @@ Protocol (pre-registered 2027-01-02):
   least 4 of the 5 years 2022-2026 (year of the signal day), and at least $200 a year on the $10,000 book after
   costs and after subtracting the benchmark.
 Results: see the end of this docstring (RESULTS), written after the confirmation was scored.
-    python src/study226_sibling_cef.py bars | nav | navmap | divs | sec | groups | coverage | spread | navcheck |
-                                       choice | freeze | confirm
+    python src/study226_sibling_cef.py bars | nav | navmap | navsearch | navmap | divs | sec | groups | coverage |
+                                       spread | navcheck | choice | freeze | frozen_choice | confirm
 Output: results/study226_groups.csv, study226_nav_coverage.csv, study226_navcheck.csv, study226_choice.csv,
         study226_frozen.json, study226_confirm.csv, study226_trades.csv, study226_by_year.csv;
         caches in data/local/sib226/
 RESULTS
+Data found (before any return):
+  NAV: 326 of the 578 funds with bars have an accepted Yahoo NAV series; of the 220 funds that no longer trade only
+    10 do. Funds trading at the end of June with a NAV that day: 2016 56%, 2017 56%, 2018 57%, 2019 60%, 2020 61%,
+    2021 66%, 2022 70%, 2023 72%, 2024 74%, 2025 81%, 2026 88% (results/study226_nav_coverage.csv). Yahoo also
+    serves only the last two years for 13 live funds (BSTZ, NPFD, PAXS, PDX, IGA, KYN ...).
+    Sibling groups typed from names: 93 groups, 292 funds, 123 of them dead, 170 with a NAV (3 of the dead). Groups
+    with two or more funds trading / with a NAV: 2017 85 / 47, 2021 81 / 50, 2024 72 / 52, 2026 55 / 53. Whole
+    groups are missing (all Eaton Vance, PIMCO and most BlackRock state municipal pairs, Pioneer, DWS, Apollo, the
+    MLP funds); BlackRock's national municipal group has 3 of its 23 funds.
+    Eligible at some time: 119 funds in 47 groups (PRIMARY), 144 funds in 53 groups with term funds
+    (results/study226_groups.csv lists every group, member, NAV symbol, term flag and months eligible).
+    Dates: the daily NAV return correlates with the price return of the same day (median 0.60 over taxable funds),
+    not with the day before (0.06) or after (0.08). 67 one-day NAV spikes removed.
+    Second source: 119 N-CSR / N-CSRS reports of 40 funds: Yahoo's NAV of the report date is printed in the report,
+    to the cent, in 100 (84%); 12 of the other 19 differ by one cent; the same test with the NAV 30 / 63 trading
+    days earlier matches in 5% / 11% (results/study226_navcheck.csv).
+  Quoted half-spread (1,366 fund-days): median 8.2 bp, mean 11.5, 75th percentile 14.1; by year 5.1 (2019) to 14.5
+    (2025). Cost per side about 4.6 bp (base) and 12 bp (stress) at the median.
+  Closing price: on 178 of 200 entry and exit days of a random sample of choice-period trades the primary exchange
+    printed a closing cross; it equals the bar close on 170, mean absolute difference 0.55 bp. On the other 22 days
+    (11%) there was no closing cross.
+Choice period (signals 2017-01 .. 2021-12, PRIMARY sample; results/study226_choice.csv):
+  All nine settings meet the pass rule. Net excess per trade +1.07% (E 1.5, X -0.5) to +2.02% (E 2.5, X 0), t
+  clustered by entry month 6.1 to 9.4, 5 of 5 years positive, book $631 to $1,417 a year after the benchmark.
+  Frozen: E = 2.0, X = -0.5 (highest clustered t): 521 trades, 90 funds, gross +1.87%, siblings +0.37%, costs
+  0.10%, net excess +1.41% (median +1.17%), t 9.39, win rate 81%, 20.6 days held, 87% exit on z; stress costs
+  +1.24%; against the fund-type average +0.76% (t 4.40); raw +1.78%. Book: 251 trades taken, 270 skipped, 50 a
+  year, $1,557 a year after costs, $1,417 a year after the benchmark. With flagged funds: 577 trades, +1.50%.
+  By year (net excess, %): 2017 +1.08, 2018 +1.00, 2019 +1.46, 2020 +2.05, 2021 +1.17.
+  How the gap closes (mean, log %): gap -3.19 at the signal, -2.57 at the entry (0.62 closes before the order can
+  fill), -0.96 at the exit. From entry to exit: own price +1.67, own NAV +0.74, sibling prices +0.19, sibling NAVs
+  +0.74: the fund's own discount narrows by 0.93 and the siblings' discounts widen by 0.55; relative NAV change
+  -0.01. The 68 trades that end after 60 days lose 0.61% net.
+  Splits: municipal +0.82% (160), taxable +1.67% (361); distribution cut +0.98% (54) against +1.46%; rights
+  offering -1.65% (3); November-December +1.43% (89) against +1.40%; volatile NAV day +2.06% (133) against +1.18%.
+  Survivorship check without NAV (price-only z, correlation 0.80 with the NAV-based z): funds with a NAV +1.40%
+  (767 trades); all funds with bars +1.33% (1,224); funds dead today +1.39% (379); funds without a NAV +1.38% (363).
+Confirmation (signals 2022-01 .. 2026-12, scored once after the commit that froze E = 2.0, X = -0.5):
   (filled in after the confirmation run)
 """
 import glob
@@ -316,6 +355,47 @@ def cmd_nav():
     print("done", n, flush=True)
 
 
+def _search_syms():
+    fn = cpath("nav_search.json")
+    return json.load(open(fn)) if os.path.exists(fn) else {}
+
+
+def cmd_navsearch():
+    """Second pass for funds that still trade but have no accepted X<ticker>X series (a ticker ending in X has no
+    such symbol; NKX's NAV is XNCMX): Yahoo's symbol search by fund name, mutual-fund results of the form X???X."""
+    import urllib.parse
+    u = S._universe()
+    m = pd.read_csv(cpath("nav_map.csv"))
+    ok = set(m.ticker[m.ok])
+    last = pd.read_parquet(cpath("bars_raw.parquet")).groupby("ticker").date.max()
+    todo = [(t, n) for t, n in zip(u.ticker, u.name) if t not in ok and t in last.index and last[t] >= last.max() - pd.Timedelta(days=10)]
+    found = _search_syms()
+    for t, n in todo:
+        if t in found:
+            continue
+        q = urllib.parse.quote(re.sub(r"\s+", " ", re.sub(r"[,./]|\b(INC|Inc)\b", " ", n)).strip())
+        url = f"https://query2.finance.yahoo.com/v1/finance/search?q={q}&quotesCount=10&newsCount=0"
+        syms = None
+        for k in range(5):
+            t0 = time.time()
+            r = subprocess.run(["curl", "-sS", "-m", "60", "-A", YAHOO_UA, "--compressed", url, "-w", "\n%{http_code}"],
+                               capture_output=True, text=True)
+            time.sleep(max(0.0, 1.5 - (time.time() - t0)))
+            body, _, code = r.stdout.rpartition("\n")
+            if code == "200":
+                syms = [x["symbol"] for x in json.loads(body).get("quotes", [])
+                        if x.get("quoteType") == "MUTUALFUND" and re.fullmatch(r"X[A-Z]{3}X", x.get("symbol", ""))]
+                break
+            print(t, "search HTTP", code, flush=True)
+            time.sleep(30 * (k + 1))
+        if syms is not None:
+            found[t] = syms
+            json.dump(found, open(cpath("nav_search.json"), "w"))
+            for sy in syms:
+                _yahoo(sy)
+        print("search", t, n, "->", syms, flush=True)
+
+
 def _nm(s):
     s = str(s).upper().replace("&", " AND ")
     s = re.sub(r"[^A-Z0-9 ]", " ", s)
@@ -341,10 +421,11 @@ def cmd_navmap():
     tick = sorted(set(u.ticker))
     pr = pd.read_parquet(cpath("bars_raw.parquet")).pivot(index="date", columns="ticker", values="c")
     names = {t: [n] + str(an).split(" | ") for t, n, an in zip(u.ticker, u.name, u.all_names)}
+    extra = _search_syms()
     rows = []
     for t in tick:
         best = None
-        for s in nav_candidates(t, set(tick)):
+        for s in nav_candidates(t, set(tick)) + extra.get(t, []):
             fn = os.path.join(NAVDIR, s + ".json")
             if not os.path.exists(fn):
                 continue
@@ -354,7 +435,8 @@ def cmd_navmap():
             x = _nav_series(j)
             yn = j["meta"].get("longName") or j["meta"].get("shortName") or ""
             sim = max(SequenceMatcher(None, _nm(yn), _nm(n)).ratio() for n in names[t])
-            both = pd.concat([pr[t] if t in pr.columns else pd.Series(dtype=float), x], axis=1, keys=["p", "n"]).dropna()
+            both = pd.concat([pr[t] if t in pr.columns else pd.Series(dtype=float), x], axis=1, keys=["p", "n"],
+                             sort=True).dropna()
             med = float(np.abs(np.log(both.p / both.n)).median()) if len(both) else np.nan
             r = dict(ticker=t, symbol=s, yahoo_name=yn, name_sim=round(sim, 3), n_nav=len(x), n_both=len(both),
                      nav_first=str(x.index.min().date()) if len(x) else None,
@@ -453,10 +535,9 @@ def filings(cik):
 
 
 def cmd_sec():
-    """Filing index of every fund in a sibling group that has a NAV (for the corporate-action windows)."""
-    m = nav_map()
+    """Filing index of every fund in a sibling group (for the corporate-action windows)."""
     u = S._universe().set_index("ticker")
-    tick = [t for t in sorted(set(group_table().ticker)) if t in m]
+    tick = [t for t in sorted(set(group_table().ticker)) if t in u.index]
     rows = []
     for k, t in enumerate(tick):
         f = filings(u.cik[t])
@@ -1065,6 +1146,7 @@ def cmd_freeze():
                                        "highest clustered t is frozen anyway and the confirmation is scored once.",
               choice_result={k: (None if pd.isna(r[k]) else (float(r[k]) if not isinstance(r[k], (str, bool)) else r[k]))
                              for k in g.columns},
+              choice_grid_primary=json.loads(g[g["sample"] == "primary"].round(5).to_json(orient="records")),
               design=DESIGN, groups={gname: tl.split() for gname, _, _, tl in GROUPS},
               term_hand_list=sorted(TERM_HAND))
     json.dump(fr, open(FROZEN, "w"), indent=1, default=str)
@@ -1223,6 +1305,32 @@ def cmd_frozen_choice():
         v.to_pickle(cpath(f"choice_{k}.pkl"))
 
 
+def cmd_closecheck(n="100"):
+    """Primary-exchange closing-cross print (SIP trade condition '6') on the entry and exit days of a random sample
+    (seed 226) of the frozen setting's choice-period trades, against the daily bar close used in the study."""
+    from concurrent.futures import ThreadPoolExecutor
+    fr = json.load(open(FROZEN))
+    P = load()
+    T = pd.read_pickle(cpath("choice_trades.pkl"))
+    T = T[T["sample"] == "primary"].sample(n=int(n), random_state=226)
+    pairs = sorted(set(zip(T.ticker, T.entry.dt.strftime("%Y-%m-%d"))) | set(zip(T.ticker, T["exit"].dt.strftime("%Y-%m-%d"))))
+
+    def one(x):
+        try:
+            return dict(ticker=x[0], day=x[1], cross=A._official(x[0], x[1], "close")[0])
+        except RuntimeError as e:
+            return dict(ticker=x[0], day=x[1], cross=np.nan)
+    with ThreadPoolExecutor(3) as ex:
+        d = pd.DataFrame(list(ex.map(one, pairs)))
+    d["bar"] = [P["pr"].at[pd.Timestamp(a), t] for t, a in zip(d.ticker, d.day)]
+    d["diff_bp"] = (d.cross / d.bar - 1) * 1e4
+    d.to_csv(cpath("closecheck.csv"), index=False)
+    ok = d.dropna(subset=["cross"])
+    print("fund-days:", len(d), " with a closing-cross print:", len(ok), " equal to the bar close (within 0.5 bp):",
+          int((ok.diff_bp.abs() < 0.5).sum()), " mean |difference| bp: %.2f  max %.1f" % (ok.diff_bp.abs().mean(), ok.diff_bp.abs().max()))
+    print("without a print:", d[d.cross.isna()].ticker.value_counts().to_dict())
+
+
 def cmd_confirm():
     """Scores signals 2022-01-01 .. 2026-12-31 once with the frozen setting. Refuses to run unless
     results/study226_frozen.json and this script are committed and unchanged, or if it has already been run."""
@@ -1236,10 +1344,11 @@ def cmd_confirm():
     if os.path.exists(done):
         sys.exit("the confirmation has already been scored: " + open(done).read())
     fr = json.load(open(FROZEN))
-    json.dump(dict(at=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC"), E=fr["E"], X=fr["X"]), open(done, "w"))
+    oc = {k: pd.read_pickle(cpath(f"choice_{k}.pkl")) for k in ["trades", "summary", "by_year", "splits", "decomp", "proxy"]}
     o = frozen_tables(fr, CONFIRM, "confirmation")
-    oc = {k: pd.read_pickle(cpath(f"choice_{k}.pkl")) for k in o}
-    show_tables(o)
+    json.dump(dict(at=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC"), E=fr["E"], X=fr["X"]), open(done, "w"))
+    for k, v in o.items():
+        v.to_pickle(cpath(f"confirm_{k}.pkl"))
     pd.concat([oc[k] for k in ["summary", "splits", "decomp", "proxy"]] + [o[k] for k in ["summary", "splits", "decomp", "proxy"]],
               ignore_index=True).to_csv(os.path.join(RES, "study226_confirm.csv"), index=False)
     pd.concat([oc["by_year"], o["by_year"]], ignore_index=True).to_csv(os.path.join(RES, "study226_by_year.csv"), index=False)
@@ -1247,6 +1356,7 @@ def cmd_confirm():
     for c in ["sig", "entry", "exit"]:
         T[c] = pd.to_datetime(T[c]).dt.strftime("%Y-%m-%d")
     T.round(6).to_csv(os.path.join(RES, "study226_trades.csv"), index=False)
+    show_tables(o)
     r = o["summary"].iloc[0]
     print("\nVERDICT (primary sample, frozen E=%.1f X=%.1f): %s   n=%d  mean net excess %.3f%%  t_cl %.2f  years positive "
           "%d of %d  book $%.0f a year after costs, $%.0f a year after the benchmark"
