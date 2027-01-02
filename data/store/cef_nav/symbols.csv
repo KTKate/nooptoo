@@ -1,0 +1,327 @@
+ticker,symbol,yahoo_name,group
+ACP,XACPX,abrdn Income Credit Strategies Fund,
+ACV,XACVX,Virtus Diversified Income & Convertible Fund,
+ADX,XADEX,Adams Diversified Equity Fund,
+AEF,XAEFX,"abrdn Emerging Markets Equity Income Fund, Inc.",
+AFB,XAFBX,"AllianceBernstein National Municipal Income Fund, Inc.",
+AGD,XAGDX,abrdn Global Dynamic Dividend Fund,ABR_DIV
+AIO,XAIOX,Virtus Artificial Intelligence & Technology Opportunities Fund,
+AOD,XAODX,abrdn Total Dynamic Dividend Fund,ABR_DIV
+ARDC,XADCX,"Ares Dynamic Credit Allocation Fund, Inc.",
+ASG,XASGX,Liberty All Star Growth Fund,
+ASGI,XAGIX,abrdn Global Infrastructure Income Fund,
+AVK,XAVKX,Advent Convertible and Income Fund,
+AWF,XAWFX,"AllianceBernstein Global High Income Fund, Inc.",
+AWP,XAWPX,abrdn Global Premier Properties Fund,
+BANX,XBANX,ArrowMark Financial Corp,
+BBN,XBBNX,BlackRock Build America Bond Trust,
+BCV,XBCVX,Bancroft Fund Ltd.,GAB_CONV
+BCX,XBCRX,BlackRock Resources & Commodities Strategy Trust,BLK_RES
+BDJ,XBDJX,BlackRock Enhanced Dividend Achievers Trust,BLK_OPT_US
+BGB,XBGBX,Blackstone Strategic Credit Fund,BX_CREDIT
+BGH,XBGHX,Barings Global Short Duration High Yield Fund,
+BGR,XBGRX,BlackRock Energy and Resources Trust,BLK_RES
+BGT,XBGTX,"BlackRock Floating Rate Income Trust, Inc.",BLK_LOAN
+BGX,XXBGX,BlackStone Long-Short Credit Income Fund,BX_CREDIT
+BGY,XBGYX,BlackRock Enhanced International Dividend Trust,BLK_OPT_GL
+BHK,XBHKX,BlackRock Core Bond Trust,BLK_IG
+BHV,XBHVX,BlackRock Virginia Municipal Bond Trust,
+BIT,XBITX,BlackRock Multi-Sector Income Trust,BLK_MULTI
+BKT,XBKTX,"BlackRock Income Trust, Inc.",
+BLW,XBLWX,BlackRock Limited Duration Income Trust,BLK_MULTI
+BME,XBMEX,BlackRock Health Sciences Trust,BLK_HEALTH
+BMEZ,XBMZX,BlackRock Health Sciences Trust II,BLK_HEALTH
+BMN,XBMNX,BlackRock 2037 Municipal Target Term Trust,BLK_MUNI_TERM
+BOE,XBOEX,BlackRock Enhanced Global Dividend Trust,BLK_OPT_GL
+BPRE,XBPRX,Bluerock Private Real Estate Fund,
+BRW,XBRWX,Saba Capital Income & Opportunities Fund,
+BSL,XBSLX,Blackstone Senior Floating Rate Term Fund,BX_CREDIT
+BST,XBSTX,BlackRock Science and Technology Trust,BLK_TECH
+BSTZ,XBSZX,BlackRock Science and Technology Term Trust,BLK_TECH
+BTO,XBTOX,John Hancock Financial Opportunities Fund,
+BTT,XBTTX,BlackRock Municipal2030 Target Term Trust,BLK_MUNI_TERM
+BTZ,XBTZX,"BlackRock Credit Allocation Income Trust, Inc.",BLK_IG
+BUI,XBUIX,"BlackRock Utilities, Infrastructure & Power Opportunities Trust",
+BWG,XBWGX,Legg Mason BW Global Income Opportunities Fund,
+CAF,XCAFX,"Morgan Stanley China A Share Fund, Inc.",
+CCD,XCCDX,Calamos Dynamic Convertible and Income Fund,CAL_CONV
+CEE,XCEEX,"The Central and Eastern Europe Fund, Inc.",
+CEV,XCEVX,Eaton Vance California Municipal Income Trust,EV_CA
+CGO,XCGOX,Calamos Global Total Return Fund,CAL_GLOBAL
+CHI,XCHIX,Calamos Convertible Opportunities & Income Fd,CAL_CONV
+CHW,XCHWX,Calamos Global Dynamic Income Fd,CAL_GLOBAL
+CHY,XCHYX,Calamos Convertible and High Income Fund,CAL_CONV
+CIF,XCIFX,MFS Intermediate High Income Fund,
+CII,XCIIX,BlackRock Enhanced Capital and Income Fd,BLK_OPT_US
+CIK,XCIKX,Credit Suisse Asset Management Income Fd Inc,CS_HY
+CLM,XCLMX,"Cornerstone Strategic Value Fund, Inc.",CORNER
+CMU,XCMUX,MFS High Yield Municipal Trust,MFS_MUNI_HY
+CPZ,XCPZX,Calamos Long/Short Equity & Dynamic Income Fund,
+CRF,XCRFX,"Cornerstone Total Return Fund, Inc.",CORNER
+CSQ,XCSQX,Calamos Strategic Total Return Fund,
+CXE,XCXEX,MFS High Income Municipal Trust,MFS_MUNI_HY
+CXH,XCXHX,MFS Investment Grade Municipal Trust,MFS_MUNI
+DBL,XDBLX,DoubleLine Opportunistic Credit Fd,
+DHF,XDHFX,BNY Mellon High Yield Strategies Fund,
+DHY,XDHYX,Credit Suisse High Yield Bond Fund,CS_HY
+DMA,XDMAX,Destra Multi-Alternative Fund,
+DMB,XDMBX,"BNY Mellon Municipal Bond Infrastructure Fund, Inc. - Common Shares",
+DMO,XDMOX,Western Asset Mortgage Defined Opportunities Fund Inc.,
+DNP,XDNPX,DNP Select Income Fund Inc.,
+DPG,XDPGX,Duff & Phelps Utility and Infrastructure Fund Inc.,
+DSL,XDSLX,DoubleLine Income Solutions Fund,DL_MULTI
+DSM,XDSMX,"BNY Mellon Strategic Municipal Bond Fund, Inc. - Common Stock",BNY_MUNI
+DSU,XDSUX,"BlackRock Debt Strategies Fd , Inc.",BLK_HY
+DTF,XDTFX,DTF Tax-Free Income 2028 Term Fund Inc.,
+EAD,XEADX,Allspring Income Opportunities Fund,
+ECAT,XESGX,BlackRock ESG Capital Allocation Term Trust,BLK_ALLOC
+ECF,XECFX,Ellsworth Fund Ltd,GAB_CONV
+EDD,XEDDX,"Morgan Stanley Emerging Markets Domestic Debt Fund, Inc.",
+EDF,XEDFX,Virtus Stone Harbor Emerging Markets Income Fund,VIR_EMD
+EEA,XEEAX,"The European Equity Fund, Inc.",
+EFR,XEFRX,Eaton Vance Senior Floating Rate Trust,EV_LOAN
+EFT,XEFTX,Eaton Vance Floating-Rate Income Trust,EV_LOAN
+EHI,XEHIX,"Western Assets Global High Income Fund, Inc.",
+EIM,XEIMX,Eaton Vance Municipal Bond Fund,EV_MUNI
+EMD,XEMDX,Western Assets Emerging Markets Debt Fund Inc.,
+EMF,XEMFX,Templeton Emerging Markets Fund Inc.,
+EMO,XEMOX,ClearBridge Energy MLP Opportunity Fund Inc.,CB_MLP
+EOD,XEODX,Allspring Global Dividend Opportunity Fund,
+EOI,XEOIX,Eaton Vance Enhanced Equity Income Fund,EV_OPT_US
+EOS,XEOSX,Eaton Vance Enhanced Equity Income Fund II,EV_OPT_US
+EOT,XEOTX,Eaton Vance National Municipal Opportunities Trust,EV_MUNI
+ERC,XERCX,Allspring Multi-Sector Income Fund,
+ERH,XERHX,Allspring Utilities and High Income Fund,
+ETB,XETBX,Eaton Vance Tax-Managed Buy-Write Income Fund,EV_OPT_US
+ETG,XETGX,Eaton Vance Tax-Advantaged Global Dividend Income Fund,EV_TAXADV
+ETJ,XETJX,Eaton Vance Risk-Managed Diversified Equity Income Fund,EV_OPT_US
+ETO,XETOX,Eaton Vance Tax-Advantaged Global Dividend Opportunities Fund,EV_TAXADV
+ETV,XETVX,Eaton Vance Tax-Managed Buy-Write Opportunities Fund,EV_OPT_US
+ETW,XETWX,Eaton Vance Tax-Managed Global Buy-Write Opportunities Fund,EV_OPT_GL
+ETX,XETTX,Eaton Vance Municipal Income 2028 Term Trust,EV_MUNI
+ETY,XETYX,Eaton Vance Tax Managed Diversified Equity Income Fund,EV_OPT_US
+EVF,XEVFX,Eaton Vance Senior Income Trust,EV_LOAN
+EVG,XEVGX,Eaton Vance Short Duration Diversified Income,EV_SHORT
+EVN,XEVNX,Eaton Vance Municipal Income Trust,EV_MUNI
+EVT,XEVTX,Eaton Vance Tax-Advantaged Dividend Income Fund,
+EVV,XEVVX,Eaton Vance Limited Duration Income Fund,EV_SHORT
+EXG,XEXGX,Eaton Vance Tax-Managed Global Diversified Equity Income Fund,EV_OPT_GL
+FAX,XFAPX,"abrdn Asia-Pacific Income Fund, Inc",
+FCO,XFCOX,"abrdn Global Income Fund, Inc.",
+FFA,XFFAX,First Trust Enhanced Equity Income Fund,
+FFC,XFFCX,Flaherty & Crumrine/Claymore Preferred Securities Income Fund,FC_PREF
+FINS,XFINX,Angel Oak Financial Strategies Income Term Trust,AO_FIN
+FLC,XFLCX,Flaherty & Crumrine/Claymore Total Return Fund,FC_PREF
+FMN,XFMNX,Federated Hermes Premier Municipal Income Fund,
+FMY,XFMYX,First Trust/FIDAC  Mortgage Income Fund,
+FOF,XFOFX,Cohen & Steers Closed-End Opportunity Fund,
+FPF,XFPFX,First Trust Intermediate Duration Preferred & Income Fd,
+FRA,XFRAX,"BlackRock Floating Rate Income Strategies Fd, Inc.",BLK_LOAN
+FSCO,XFSCX,FS Credit Opportunities Corp.,
+FT,XFUTX,Franklin Universal Trust,
+FTF,XFTFX,Franklin Limited Duration Income Trust,
+FTHY,XFABX,First Trust High Yield Opportunities 2027 Term Fund,
+FUND,XFUNX,"Sprott Focus Trust, Inc.",
+GAB,XGABX,The Gabelli Equity Trust Inc.,
+GAM,XGAMX,"General American Investors Company, Inc.",
+GBAB,XGBAX,Guggenheim Taxable Municipal Managed Duration Trust,
+GCV,XGCVX,"Gabelli Convertible and Income Securities Fd, Inc. (The)",
+GDL,XGDLX,The GDL Fund,
+GDO,XGDOX,Western Asset Global Corp Defined Opportunity Inc.,
+GDV,XGDVX,The Gabelli Dividend and Income Trust,
+GF,XGFNX,New Germany Fund,
+GGN,XGGNX,"Gamco Global Gold, Natural Resources & Income Trust",GAB_GOLD
+GGT,XGGTX,The Gabelli Multimedia Trust Inc. Class,
+GGZ,XGGZX,The Gabelli Global Small and Mid Cap Value Trust,
+GHY,XGHYX,"PGIM Global Short Duration High Yield Fund, Inc.",PGIM_HY
+GLO,XGLOX,Clough Global Opportunities Fund,CLOUGH
+GLQ,XGLQX,Clough Global Equity Fund,CLOUGH
+GLU,XGLUX,The Gabelli Global Utility & Income Trust,
+GLV,XGLVX,Global Dividend and Income Fund,CLOUGH
+GNT,XGNTX,"Gamco Natural Resources, Gold & Income Trust",GAB_GOLD
+GOF,XGOFX,Claymore/Guggenheim Strategic Opportunities Fund,
+GUG,XGUGX,Guggenheim Active Allocation Fund,
+GUT,XGUTX,Gabelli Utility Trust (The),
+HEQ,XHEQX,John Hancock Hedged Equity & Income Fund,
+HFRO,XHFOX,Highland Income Fund,
+HGLB,XHGLX,Highland Global Allocation Fund,
+HIO,XHIOX,Western Asset High Income Opportunity Fund Inc.,WA_HY
+HIX,XHGIX,Western Assets High Income Fund II,WA_HY
+HPF,XHPFX,John Hancock Preferred Income Fd II,JH_PREF
+HPI,XHPIX,John Hancock Preferred Income Fund,JH_PREF
+HPS,XHPSX,John Hancock Preferred Income Fund III,JH_PREF
+HQH,XHQHX,Tekla Healthcare Investors,TEK_HC
+HQL,XHQLX,Tekla Life Sciences Investors,TEK_HC
+HTD,XHTDX,John Hancock Tax Advantaged Dividend Income Fd,JH_DIV
+HYI,XHYIX,Western Asset High Yield Defined Opportunity Fund,WA_HY
+HYT,XHYTX,"Blackrock Coporate High Yield Fund, Inc",BLK_HY
+IAF,XIAFX,"abrdn Australia Equity Fund, Inc.",
+IDE,XIDEX,"Voya Infrastructure, Industrials and Materials Fund",
+IFN,XIFNX,"The India Fund, Inc.",
+IGA,XIGAX,Voya Global Advantage and Premium Opportunity Fund,VOYA_OPT
+IGD,XIGDX,Voya Global Equity Dividend and Premium Opportunity Fund,VOYA_OPT
+IGI,XIGIX,Western Asset Investment Grade Defined Opportunity Trust Inc.,WA_IG
+IGR,XIGRX,ING Clarion Global Real Estate Income Fund,
+IIF,XIIFX,"Morgan Stanley India Investment Fund, Inc.",
+IIM,XIIMX,Invesco Value  Municipal Income Trust,INV_MUNI
+IQI,XIQIX,Invesco Quality Municipal Income Trust Common,INV_MUNI
+ISD,XISDX,"PGIM Short Duration High Yield Fund, Inc.",PGIM_HY
+JCE,XJCEX,Nuveen Core Equity Alpha Fund,
+JFR,XJFRX,Nuveen Floating Rate Income Fund,NUV_LOAN
+JGH,XJGHX,Nuveen Global High Income Fund,
+JHI,XJHIX,John Hancock Investors Trust,
+JHS,XJHSX,John Hancock Income Securities Trust,
+JLS,XJLSX,Nuveen Mortgage and Income Fund,
+JMM,XJMMX,Nuveen Multi-Market Income Fund Inc,
+JPC,XJPCX,Nuveen Preferred & Income Opportunities Fund,NUV_PREF
+JQC,XJQCX,Nuveen Credit Strategies Income Fund,NUV_LOAN
+JRI,XJRIX,Nuveen Real Asset Income and Growth Fund,
+JRS,XJRSX,Nuveen Real Estate Income Fund,
+KF,XKFDX,"The Korea Fund, Inc.",
+KIO,XKIOX,KKR Income Opportunities Fund,
+KYN,XKYNX,Kayne Anderson MLP Investment Company,KA_MLP
+LDP,XLDPX,"Cohen & Steers Limited Duration Preferred and Income Fd, Inc.",CNS_PREF
+LEO,XLEOX,"BNY Mellon Strategic Municipals, Inc. - Common Stock",BNY_MUNI
+LGI,XLGIX,"Lazard Global Total Return and Income Fund, Inc.",
+MCN,XMCNX,Madison Covered Call & Equity Strategy Fd,
+MEGI,XMEGX,MainStay CBRE Global Infrastructure Megatrends Fund,
+MFM,XMFMX,MFS Municipal Income Trust,MFS_MUNI
+MGF,XMGFX,MFS Government Markets Income Trust,MFS_GOV
+MHD,XMHDX,"BlackRock MuniHoldings Fd, Inc.",BLK_MUNI_LEV
+MHF,XMHFX,Western Asset Municipal High Income Fund Inc.,
+MIN,XMINX,MFS Intermediate Income Trust,MFS_GOV
+MIY,XMIYX,"BlackRock MuniYield MI Quality Fd, Inc.",
+MMD,XMMDX,MainStay Defined Term Municipal Opportunities Fd,
+MMT,XMMTX,MFS Multimarket Income Trust,MFS_MULTI
+MMU,XMMUX,Western Asset Managed Municipals Fund Inc.,WA_MUNI
+MPA,XMPAX,BlackRock MuniYield Pennsylvania Quality Fd,
+MQY,XMQYX,"BlackRock MuniYield Quality Fund, Inc.",BLK_MUNI_LEV
+MSD,XMSDX,"Morgan Stanley Emerging Markets Debt Fund, Inc.",
+MUA,XMUAX,"BlackRock MuniAssets Fund, Inc.",
+MUC,XMUCX,BlackRock MuniHoldings CA Quality  Fd Inc.,BLK_CA
+MUJ,XMUJX,"BlackRock MuniHoldings New Jersey Quality  Fd, Inc.",BLK_NJ
+MXE,XMXEX,"The Mexico Equity and Income Fund, Inc.",
+MYI,XMYIX,"BlackRock MuniYield Quality  Fund III, Inc.",BLK_MUNI_LEV
+MYN,XMYNX,BlackRock MuniYield New York Quality  Fd Inc.,BLK_NY
+NAC,XNACX,Nuveen California Quality Municipal Income Fund,NUV_CA_LEV
+NAD,XNADX,Nuveen Quality Municipal Income Fund,NUV_MUNI_LEV
+NAN,XNANX,Nuveen New York Quality Municipal Income Fund,NUV_NY_LEV
+NAZ,XNAZX,Nuveen Arizona Quality Municipal Income Fund,
+NBB,XNBBX,Nuveen Taxable Municipal Income Fund,NUV_TXMUNI
+NBH,XNBHX,Neuberger Berman Municipal Fund Inc.,
+NBXG,XNBGX,Neuberger Berman Next Generation Connectivity Fund,
+NCA,XNCAX,Nuveen California Municipal Value Fd Inc,NUV_CA_UNLEV
+NCV,XNCVX,Virtus Convertible & Income Fund,VIR_CONV
+NCZ,XNCZX,Virtus Convertible & Income Fund II,VIR_CONV
+NDMO,XNDMX,Nuveen Dynamic Municipal Opportunities Fund,NUV_MUNI_HY
+NEA,XNEAX,Nuveen AMT-Free Quality Municipal Income Fund,NUV_MUNI_LEV
+NFJ,XNFJX,Virtus Dividend Interest and Premium Strategy Fund,
+NHS,XNHSX,Neuberger Berman High Yield Strategies Fund,
+NIE,XNIEX,Virtus Equity & Convertible Income Fund,
+NIM,XNIMX,Nuveen Select Maturities Municipal Fd,NUV_MUNI_UNLEV
+NKX,XNCMX,Nuveen California AMT-Free Quality Municipal Income Fund,NUV_CA_LEV
+NMAI,XNMAX,Nuveen Multi-Asset Income Fund,
+NMCO,XNMCX,Nuveen Municipal Credit Opportunities Fund,NUV_MUNI_HY
+NMI,XNMIX,Nuveen Municipal Income Fd Inc,NUV_MUNI_UNLEV
+NML,XNMLX,Neuberger Berman MLP and Energy Income Fund Inc.,
+NMS,XMNSX,Nuveen Minnesota Quality Municipal Income Fund,
+NMT,XNMTX,Nuveen Massachusetts Quality Municipal Income Fund,
+NMZ,XNMZX,Nuveen Municipal High Income Opportunity Fund,NUV_MUNI_HY
+NNY,XNNYX,Nuveen New York Municipal Value Fd Inc,NUV_NY_UNLEV
+NOM,XNOMX,Nuveen Missouri Quality Municipal Income Fund,
+NPCT,XNPCX,Nuveen Core Plus Impact Fund,
+NPFD,XNPFX,Nuveen Variable Rate Preferred & Income Fund,NUV_PREF
+NPV,XNPVX,Nuveen Virginia Quality Municipal Income Fund,
+NQP,XNQPX,Nuveen Pennsylvania Quality Municipal Income Fund,
+NRK,XNRKX,Nuveen New York AMT-Free Quality Municipal Income Fund,NUV_NY_LEV
+NRO,XNROX,Neuberger Berman Real Estate Securities Income Fd Inc.,
+NUV,XNUVX,Nuveen Municipal Value Fd Inc,NUV_MUNI_UNLEV
+NUW,XNUWX,Nuveen AMT-Free Municipal Value Fd,NUV_MUNI_UNLEV
+NVG,XNVGX,Nuveen AMT-Free Municipal Credit Income Fund,NUV_MUNI_LEV
+NXG,XNXGX,NXG NextGen Infrastructure Income Fund,
+NXJ,XNXJX,Nuveen New Jersey Quality Municipal Income Fund,
+NXP,XNXPX,Nuveen Select Tax-Free Income Portfolio,NUV_MUNI_UNLEV
+NZF,XNZFX,Nuveen Municipal Credit Income Fund,NUV_MUNI_LEV
+OIA,XOIAX,Invesco Municipal Income Opportunities Trust Common,
+OPP,XOPPX,"RiverNorth/DoubleLine Strategic Opportunity Fund, Inc.",
+PAI,XPAIX,"Western Asset Income Fund, Inc.",WA_IG
+PAXS,XPAAX,PIMCO Access Income Fund,PIM_MULTI
+PCF,XPCFX,High Income Securities Fund,
+PCM,XPCMX,"PCM Fund, Inc.",
+PCN,XPCNX,PIMCO Corporate & Income Strategy Fund,PIM_MULTI
+PCQ,XPCQX,PIMCO California Municipal Income Fund,PIM_CA
+PDI,XPDIX,PIMCO Dynamic Income Fund,PIM_MULTI
+PDO,XPDOX,PIMCO Dynamic Income Opportunities Fund,PIM_MULTI
+PDT,XPDTX,"John Hancock Funds, Premium Dividend Fund",JH_DIV
+PDX,XPDDX,PIMCO Dynamic Income Strategy Fund,PIM_MULTI
+PEO,XPEOX,Adams Natural Resources Fund,
+PFD,XPFDX,Flaherty & Crumrine Preferred Income Fund,FC_PREF
+PFL,XPFLX,PIMCO Income Strategy Fund,PIM_MULTI
+PFN,XPFNX,PIMCO Income Strategy Fund II,PIM_MULTI
+PFO,XPFOX,Flaherty & Crumrine Preferred Income Opportunity Fund,FC_PREF
+PGP,XPGPX,PIMCO Global StockPlus & Income Fund,
+PGZ,XPGZX,Principal Real Estate Income Fund,
+PHK,XPHKX,PIMCO High Income Fund,PIM_MULTI
+PIM,XPIMX,Putnam Master Intermediate Income Trust,PUT_MULTI
+PML,XPMLX,PIMCO Municipal Income Fund II,PIM_MUNI
+PMM,XPMMX,Putnam Managed Municipal Trust,PUT_MUNI
+PMO,XPMOX,Putnam Municipal Opportunities Trust,PUT_MUNI
+PNI,XPNIX,PIMCO New York Municipal Income Fund II,PIM_NY
+PPT,XPPTX,Putnam Premier Income Trust,PUT_MULTI
+PSF,XPSFX,"Cohen & Steers Select Preferred and Income Fund, Inc.",CNS_PREF
+PTA,XPTAX,Cohen & Steers Tax-Advantaged Preferred Securities and Income Fund,CNS_PREF
+PTY,XPTYX,PIMCO Corporate & Income Opportunity Fund,PIM_MULTI
+QQQX,XQQQX,Nuveen NASDAQ 100 Dynamic Overwrite Fund,
+RA,XRAIX,Brookfield Real Assets Income Fund Inc.,
+RCS,XRCSX,"PIMCO Strategic Income Fund, Inc.",
+RFI,XRFIX,"Cohen & Steers Total Return Realty Fund,  Inc.",CNS_RE
+RFM,XRFMX,"RiverNorth Flexible Municipal Income Fund, Inc.",RIV_MUNI
+RFMZ,XRFZX,"RiverNorth Flexible Municipal Income Fund II, Inc.",RIV_MUNI
+RGT,XRGTX,"Royce Global Value Trust, Inc.",
+RIV,XRIVX,"RiverNorth Opportunities Fund, Inc.",
+RLTY,XRLTX,Cohen & Steers Real Estate Opportunities and Income Fund,CNS_RE
+RMI,XRMIX,"RiverNorth Opportunistic Municipal Income Fund, Inc.",RIV_MUNI
+RMM,XRMMX,"RiverNorth Managed Duration Municipal Income Fund, Inc.",RIV_MUNI
+RMMZ,XRMZX,"RiverNorth Managed Duration Municipal Income Fund II, Inc",RIV_MUNI
+RMT,XOTCX,"Royce Micro-Cap Trust,  Inc.",
+RNP,XRNPX,"Cohen & Steers REIT and Preferred Incm Fd, Inc.",
+RQI,XRQIX,"Cohen & Steers Quality Income Realty Fund, Inc.",CNS_RE
+RSF,XRSFX,RiverNorth Specialty Finance Corporation,
+RVT,XRVTX,"Royce Value Trust,  Inc.",
+SBI,XSBIX,Western Asset Intermediate Municipal Fund Inc.,
+SCD,XSCDX,Legg Mason Partners Capital & Income Fund Inc.,
+SDHY,XSDHX,PGIM Short Duration High Yield Opportunities Fund,PGIM_HY
+SOR,XSORX,"Source Capital, Inc.",
+SPE,XSPEX,"Special Opportunities Fund, Inc.",
+SPXX,XSSPX,Nuveen S&P 500 Dynamic Overwrite Fund,NUV_OPT
+SRV,XSRVX,The Cushing MLP Total Return Fund,
+STEW,XSTEX,SRH Total Return Fund,
+STK,XSTKX,"Columbia Premium Technology Growth Fund, Inc.",
+SWZ,XSWZX,"Swiss Helvetia Fund, Inc.",
+TBLD,XTBLX,Thornburg Income Builder Opportunities Trust Common Stock,
+TDF,XTDFX,"Templeton Dragon Fund,  Inc.",
+TEI,XTEIX,Templeton Emerging Markets Income Fund Inc.,
+THQ,XTHQX,Tekla Healthcare Opportunities Fund,TEK_HCI
+THW,XTHWX,Tekla World Healthcare Fund,TEK_HCI
+TY,XTYCX,Tri-Continental Corp.,
+TYG,XTYGX,Tortoise Energy Infrastructure Corporation,
+USA,XUSAX,Liberty All Star Equity Fund,
+UTF,XUTFX,"Cohen & Steers Infrastructure Fund, Inc.",
+UTG,XUTGX,Reaves Utility Income Fund,
+VBF,XVBFX,Invesco Bond Fund,
+VCV,XVCVX,Invesco California Value Municipal Income Trust,
+VFL,XVFLX,Delaware National Municipal Income Fund,
+VGI,XVGIX,Virtus Global Multi-Sector Income Fund,
+VGM,XVGMX,Invesco Trust for Investment Grade Municipals,INV_MUNI
+VKI,XVKIX,Invesco Advantage Muni Income Trust II,INV_MUNI
+VKQ,XVKQX,Invesco Municipal Trust,INV_MUNI
+VLT,XVLTX,Invesco High Income Trust II Common,
+VMO,XVMOX,Invesco Municipal Opportunity Trust,INV_MUNI
+VPV,XVPVX,Invesco Pennsylvania Value Municipal Income Trust,
+VTN,XVTNX,Invesco Trust for Investment Grade New York Municipals,
+VVR,XVVRX,Invesco Senior Income Trust,INV_LOAN
+WDI,XWDIX,Western Asset Diversified Income Fund,
+WEA,XWEAX,Western Asset Premier Bond Fund,WA_IG
+WIA,XWIAX,Western Asset/Claymore Inflation-Linked Securities & Income Fund,WA_TIPS
+WIW,XWIWX,Western Asset/Claymore Inflation-Linked Opportunity & Income Fund,WA_TIPS
+ZTR,XZTRX,Virtus Total Return Fund Inc.,VIR_TR

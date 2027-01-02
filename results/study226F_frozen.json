@@ -1,0 +1,597 @@
+{
+ "study": "226F",
+ "fixed_at": "2027-01-02 17:00 UTC",
+ "first_signal_day": "2027-01-04",
+ "rule": {
+  "E": 2.0,
+  "X": -0.5,
+  "max_hold": 60,
+  "z_window": 252,
+  "z_min_obs": 200,
+  "nav_corr_min": 0.9,
+  "nav_cover_min": 0.95,
+  "nav_moves_min": 0.4,
+  "stale_days": 10,
+  "min_px": 1.0,
+  "min_dollar_volume": 200000.0,
+  "corporate_action_forms": [
+   "N-14",
+   "425",
+   "SC TO-I",
+   "SC TO-T",
+   "SC 13E",
+   "DEFM14",
+   "PREM14",
+   "N-8F"
+  ],
+  "corporate_action_days": 120,
+  "text": "PRIMARY sample of study 226. Signal day D: z of the fund's discount gap to the median of its eligible siblings below -2.0 -> buy at the close of D+1; sell at the close of the day after the first day with z above -0.5, or at the close 60 trading days after the entry. After a 60-day exit the fund must show z above -0.5 before it can be bought again. Term funds are not group members; no entry within 120 days after a corporate-action filing."
+ },
+ "groups": {
+  "text": "The sibling groups as typed for study 226 on 2027-01-02 (GROUPS in the script, copied here). Funds listed later are NOT added and no group is redefined. A fund that stops trading drops out when its bars end. Monthly eligibility (NAV cover, NAV moves, correlation 0.9) is recomputed each month from data before the month, as in the study.",
+  "members": {
+   "NUV_MUNI_LEV": [
+    "NAD",
+    "NEA",
+    "NVG",
+    "NZF"
+   ],
+   "NUV_MUNI_HY": [
+    "NMZ",
+    "NMCO",
+    "NDMO",
+    "NEV"
+   ],
+   "NUV_MUNI_UNLEV": [
+    "NUV",
+    "NUW",
+    "NMI",
+    "NXP",
+    "NXQ",
+    "NXR",
+    "NIM"
+   ],
+   "NUV_MUNI_TERM": [
+    "NID",
+    "NIQ",
+    "NHA"
+   ],
+   "NUV_CA_LEV": [
+    "NAC",
+    "NKX"
+   ],
+   "NUV_CA_UNLEV": [
+    "NCA",
+    "NCB",
+    "NXC"
+   ],
+   "NUV_NY_LEV": [
+    "NAN",
+    "NRK"
+   ],
+   "NUV_NY_UNLEV": [
+    "NNY",
+    "NYV",
+    "NXN"
+   ],
+   "BLK_MUNI_LEV": [
+    "MHD",
+    "MQY",
+    "MYI",
+    "MQT",
+    "MYD",
+    "MVT",
+    "MVF",
+    "MUE",
+    "BFK",
+    "BLE",
+    "BYM",
+    "BKN",
+    "BTA",
+    "MEN",
+    "MUH",
+    "MUS",
+    "MFL",
+    "MYF",
+    "MFT",
+    "BBK",
+    "BAF",
+    "BBF",
+    "BSD"
+   ],
+   "BLK_MUNI_TERM": [
+    "BTT",
+    "BMN",
+    "BKK",
+    "BPK"
+   ],
+   "BLK_CA": [
+    "MUC",
+    "MCA",
+    "MYC",
+    "BFZ",
+    "BJZ"
+   ],
+   "BLK_NY": [
+    "MHN",
+    "MYN",
+    "BNY",
+    "BSE",
+    "BFY",
+    "BQH",
+    "MNE",
+    "BLH"
+   ],
+   "BLK_NJ": [
+    "MUJ",
+    "MYJ",
+    "BLJ",
+    "BNJ"
+   ],
+   "INV_MUNI": [
+    "VKI",
+    "VMO",
+    "VKQ",
+    "IQI",
+    "VGM",
+    "IIM"
+   ],
+   "EV_MUNI": [
+    "EIM",
+    "EVN",
+    "EOT",
+    "EIV",
+    "ETX"
+   ],
+   "EV_CA": [
+    "EVM",
+    "CEV",
+    "EIA"
+   ],
+   "EV_NY": [
+    "ENX",
+    "EVY",
+    "NYH"
+   ],
+   "EV_MA": [
+    "MAB",
+    "MMV"
+   ],
+   "EV_MI": [
+    "MIW",
+    "EMI"
+   ],
+   "EV_NJ": [
+    "EMJ",
+    "EVJ"
+   ],
+   "EV_OH": [
+    "EIO",
+    "EVO"
+   ],
+   "EV_PA": [
+    "EIP",
+    "EVP"
+   ],
+   "PIM_MUNI": [
+    "PMF",
+    "PML",
+    "PMX"
+   ],
+   "PIM_CA": [
+    "PCQ",
+    "PCK",
+    "PZC"
+   ],
+   "PIM_NY": [
+    "PNF",
+    "PNI",
+    "PYN"
+   ],
+   "MFS_MUNI": [
+    "MFM",
+    "CXH"
+   ],
+   "MFS_MUNI_HY": [
+    "CXE",
+    "CMU"
+   ],
+   "PUT_MUNI": [
+    "PMM",
+    "PMO"
+   ],
+   "BNY_MUNI": [
+    "DSM",
+    "LEO",
+    "DMF"
+   ],
+   "PIO_MUNI_HY": [
+    "MAV",
+    "MHI",
+    "MIO"
+   ],
+   "DWS_MUNI": [
+    "KTF",
+    "KSM"
+   ],
+   "WA_MUNI": [
+    "MMU",
+    "MNP"
+   ],
+   "RIV_MUNI": [
+    "RMI",
+    "RMM",
+    "RFM",
+    "RMMZ",
+    "RFMZ"
+   ],
+   "PIM_MULTI": [
+    "PDI",
+    "PCI",
+    "PKO",
+    "PDO",
+    "PAXS",
+    "PDX",
+    "PTY",
+    "PCN",
+    "PHK",
+    "PFL",
+    "PFN"
+   ],
+   "BLK_LOAN": [
+    "FRA",
+    "BGT"
+   ],
+   "BLK_HY": [
+    "HYT",
+    "DSU"
+   ],
+   "BLK_IG": [
+    "BHK",
+    "BTZ"
+   ],
+   "BLK_MULTI": [
+    "BLW",
+    "BIT"
+   ],
+   "EV_LOAN": [
+    "EFR",
+    "EFT",
+    "EVF",
+    "EFF",
+    "EFL"
+   ],
+   "EV_SHORT": [
+    "EVV",
+    "EVG"
+   ],
+   "NUV_LOAN": [
+    "JFR",
+    "JRO",
+    "NSL",
+    "JSD",
+    "JQC"
+   ],
+   "NUV_PREF": [
+    "JPC",
+    "JPS",
+    "JPI",
+    "JPT",
+    "NPFD"
+   ],
+   "NUV_HY_TERM": [
+    "JHY",
+    "JHA",
+    "JHD",
+    "JHB",
+    "JHAA",
+    "JCO"
+   ],
+   "NUV_TXMUNI": [
+    "NBB",
+    "NBD"
+   ],
+   "INV_LOAN": [
+    "VVR",
+    "VTA"
+   ],
+   "INV_HY_TERM": [
+    "IHIT",
+    "IHTA"
+   ],
+   "WA_HY": [
+    "HIX",
+    "HIO",
+    "HYI"
+   ],
+   "WA_IG": [
+    "PAI",
+    "IGI",
+    "WEA"
+   ],
+   "WA_TIPS": [
+    "WIA",
+    "WIW"
+   ],
+   "CS_HY": [
+    "CIK",
+    "DHY"
+   ],
+   "PGIM_HY": [
+    "ISD",
+    "GHY",
+    "SDHY"
+   ],
+   "DL_MULTI": [
+    "DSL",
+    "DLY"
+   ],
+   "BX_CREDIT": [
+    "BSL",
+    "BGB",
+    "BGX"
+   ],
+   "APO_CREDIT": [
+    "AFT",
+    "AIF"
+   ],
+   "PIO_HY": [
+    "PHT",
+    "HNW"
+   ],
+   "MFS_MULTI": [
+    "MCR",
+    "MMT"
+   ],
+   "MFS_GOV": [
+    "MIN",
+    "MGF"
+   ],
+   "PUT_MULTI": [
+    "PIM",
+    "PPT"
+   ],
+   "DWS_MULTI": [
+    "KMM",
+    "KST"
+   ],
+   "AO_FIN": [
+    "FINS",
+    "DYFN"
+   ],
+   "VIR_EMD": [
+    "EDF",
+    "EDI"
+   ],
+   "JH_PREF": [
+    "HPI",
+    "HPF",
+    "HPS"
+   ],
+   "JH_DIV": [
+    "PDT",
+    "HTD"
+   ],
+   "FC_PREF": [
+    "PFD",
+    "PFO",
+    "FFC",
+    "FLC"
+   ],
+   "CNS_PREF": [
+    "PSF",
+    "LDP",
+    "PTA"
+   ],
+   "CAL_CONV": [
+    "CHI",
+    "CHY",
+    "CCD"
+   ],
+   "CAL_GLOBAL": [
+    "CHW",
+    "CGO"
+   ],
+   "VIR_CONV": [
+    "NCV",
+    "NCZ",
+    "CBH"
+   ],
+   "GAB_CONV": [
+    "BCV",
+    "ECF"
+   ],
+   "EV_OPT_US": [
+    "ETB",
+    "ETV",
+    "EXD",
+    "EOI",
+    "EOS",
+    "ETY",
+    "ETJ"
+   ],
+   "EV_OPT_GL": [
+    "ETW",
+    "EXG"
+   ],
+   "EV_TAXADV": [
+    "ETG",
+    "ETO"
+   ],
+   "BLK_OPT_US": [
+    "BDJ",
+    "CII"
+   ],
+   "BLK_OPT_GL": [
+    "BOE",
+    "BGY"
+   ],
+   "BLK_RES": [
+    "BGR",
+    "BCX"
+   ],
+   "BLK_TECH": [
+    "BST",
+    "BSTZ"
+   ],
+   "BLK_HEALTH": [
+    "BME",
+    "BMEZ"
+   ],
+   "BLK_ALLOC": [
+    "BCAT",
+    "ECAT"
+   ],
+   "NUV_OPT": [
+    "BXMX",
+    "SPXX"
+   ],
+   "VOYA_OPT": [
+    "IGD",
+    "IGA"
+   ],
+   "ABR_DIV": [
+    "AGD",
+    "AOD"
+   ],
+   "TEK_HC": [
+    "HQH",
+    "HQL"
+   ],
+   "TEK_HCI": [
+    "THQ",
+    "THW"
+   ],
+   "CLOUGH": [
+    "GLV",
+    "GLQ",
+    "GLO"
+   ],
+   "GAB_GOLD": [
+    "GGN",
+    "GNT"
+   ],
+   "CORNER": [
+    "CLM",
+    "CRF"
+   ],
+   "CNS_RE": [
+    "RQI",
+    "RFI",
+    "RLTY"
+   ],
+   "VIR_TR": [
+    "ZTR",
+    "ZF"
+   ],
+   "CB_MLP": [
+    "CEM",
+    "CTR",
+    "EMO",
+    "CBA"
+   ],
+   "FT_MLP": [
+    "FEN",
+    "FIF",
+    "FEI",
+    "FPL"
+   ],
+   "NUV_MLP": [
+    "JMF",
+    "JMLP"
+   ],
+   "GS_MLP": [
+    "GER",
+    "GMZ"
+   ],
+   "KA_MLP": [
+    "KYN",
+    "KMF"
+   ]
+  },
+  "term_funds": {
+   "BJZ": "name",
+   "BLH": "name",
+   "BPK": "name",
+   "BKK": "name",
+   "IGI": "name",
+   "BSL": "name",
+   "HYI": "name",
+   "BTT": "name",
+   "BGB": "name",
+   "JPI": "name",
+   "NID": "name",
+   "ETX": "name",
+   "NIQ": "name",
+   "JHY": "name",
+   "JHA": "name",
+   "JHB": "name",
+   "NHA": "name",
+   "JHD": "name",
+   "JPT": "name",
+   "IHIT": "name",
+   "JCO": "name",
+   "IHTA": "name",
+   "EFL": "name",
+   "CBH": "name",
+   "FINS": "name",
+   "RMI": "prospectus (hand list)",
+   "JHAA": "name",
+   "BSTZ": "name",
+   "RMM": "prospectus (hand list)",
+   "BMEZ": "name",
+   "DLY": "prospectus (hand list)",
+   "RFM": "prospectus (hand list)",
+   "NDMO": "prospectus (hand list)",
+   "PTA": "prospectus (hand list)",
+   "DYFN": "name",
+   "PDO": "prospectus (hand list)",
+   "BCAT": "name",
+   "SDHY": "prospectus (hand list)",
+   "RFMZ": "prospectus (hand list)",
+   "BMN": "name",
+   "ECAT": "name",
+   "NPFD": "prospectus (hand list)",
+   "RLTY": "prospectus (hand list)",
+   "RMMZ": "prospectus (hand list)",
+   "PAXS": "prospectus (hand list)"
+  },
+  "nav_symbols": "data/store/cef_nav/symbols.csv (326 funds with a Yahoo NAV series on 2027-01-02)"
+ },
+ "data": {
+  "nav": "data/store/cef_nav/nav_YYYY-MM.parquet (one file per month), appended by every run (Yahoo, the last six months of each stored symbol); rows dated on or after the run day in New York are ignored; a fund Yahoo drops keeps its stored history",
+  "prices": "Alpaca daily SIP bars, adjustment all and raw, downloaded again by every run; bars dated on or after the run day in New York are dropped (a partial bar)",
+  "fund_type_average": "equal-weight daily total return of all taxable / all municipal closed-end funds in results/study212_universe.csv as the file stands at the run",
+  "t_bills": "BIL (SPDR 1-3 Month T-Bill ETF), Alpaca total-return close"
+ },
+ "costs": {
+  "per_side_bp": "1.3 + 0.1 x quoted half-spread + 2.5",
+  "stress_per_side_bp": "1.3 + 1.0 x half-spread + 2.5",
+  "half_spread": "median quoted half-spread of the fund in SIP quotes 15:50-15:59 on the ENTRY day of the trade (one request per trade). The study used one sampled day per fund and year, which does not exist for 2027. No quotes: 11.5 bp (mean of the study's sample)."
+ },
+ "book": {
+  "account": 10000.0,
+  "per_position": 2000.0,
+  "max_positions": 5,
+  "choice": "As in the study. Signals are taken in entry-day order; on one day the lowest z first (then the ticker in alphabetical order). A signal that finds five positions open is skipped for good (not queued); it can be taken only if the fund gives a new signal after its own exit. A position sold at a close frees its slot for a buy at the same close. One position per fund. Whole shares for $2,000 at the entry close. The book starts empty with $10,000 at the close of the last trading day before 2027-01-04; cash earns BIL's daily total return; a position is carried at the fund's total return; each side costs the formula above on the entry notional."
+ },
+ "pass_test": {
+  "read": "once, at the first half-year end (30 June or 31 December) by which at least 150 forward trades are closed (exit on or before that day). Trades = all trades of the rule with a signal day from 2027-01-04, whether or not the book took them. The summary file shows 'not due' until then.",
+  "needs": [
+   "mean net excess over siblings of the closed trades above zero with t > 2, standard errors clustered by entry month",
+   "mean net excess over the fund-type average of the same trades above zero",
+   "value of the $10,000 long-only book on that day (open positions marked at their close, entry costs charged) above $10,000 invested in BIL over the same days"
+  ],
+  "min_closed_trades": 150
+ },
+ "decisions_left_open_by_the_frozen_rule": [
+  "half-spread measured on each trade's entry day (see costs)",
+  "T-bill rate = BIL total return",
+  "a NAV value is final once it is 8 days old in the store; younger values follow Yahoo's latest answer",
+  "the run ignores the current New York day, so it must run before that day's close to give that close's orders",
+  "share count of a pending buy in the signals file uses the last close (the order is for $2,000 at the next close)",
+  "an open position is marked at the last close and is not a closed trade; in the study the ten positions open on 2026-12-31 were closed at that bar, so the forward record starts with no position",
+  "every fund starts flat and able to trade on 2027-01-04: a fund that left a 2026 trade after 60 days without z rising above -0.5 since is not blocked (the 2026 state is not carried over)",
+  "the order date in the signals file is the next weekday that is not an NYSE holiday by rule"
+ ]
+}

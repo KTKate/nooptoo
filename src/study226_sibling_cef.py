@@ -1495,6 +1495,585 @@ def cmd_posthoc():
     print(fmt(o, ["net_mean", "net_median", "win"]).to_string(index=False))
 
 
+# ------------------------------------------------------------------ forward record (no orders)
+# Everything below was added on 2027-01-02 after the verdict. It does not change any function above. The forward
+# record replays the frozen rule (E = 2.0, X = -0.5, PRIMARY sample) on signal days from 2027-01-04 and reads no
+# result file of 2017-2026: its inputs are results/study226F_frozen.json (the definitions fixed today), the fund
+# list results/study212_universe.csv, the NAV store data/store/cef_nav/ and fresh downloads.
+STORE = os.path.join(os.path.dirname(RES), "data", "store", "cef_nav")
+F_FROZEN = os.path.join(RES, "study226F_frozen.json")
+FWD_START = "2027-01-04"
+FWD_HS_FALLBACK = 11.5            # bp: mean of the study's quote sample, used when a trade's entry day has no quotes
+FWD_MIN_CLOSED = 150
+_REQ = dict(yahoo=0, alpaca=0, sec=0)
+
+
+def _today_ny():
+    return pd.Timestamp.now(tz="America/New_York").normalize().tz_localize(None)
+
+
+def _next_session(d):
+    """The next weekday after d that is not an NYSE holiday by rule (unscheduled closures are not known)."""
+    from pandas.tseries.holiday import (AbstractHolidayCalendar, GoodFriday, Holiday, USLaborDay, USMartinLutherKingJr,
+                                        USMemorialDay, USPresidentsDay, USThanksgivingDay, nearest_workday, sunday_to_monday)
+
+    class NYSE(AbstractHolidayCalendar):
+        rules = [Holiday("New Year", month=1, day=1, observance=sunday_to_monday), USMartinLutherKingJr, USPresidentsDay,
+                 GoodFriday, USMemorialDay, Holiday("Juneteenth", month=6, day=19, observance=nearest_workday),
+                 Holiday("Independence Day", month=7, day=4, observance=nearest_workday), USLaborDay, USThanksgivingDay,
+                 Holiday("Christmas", month=12, day=25, observance=nearest_workday)]
+    hol = set(NYSE().holidays(d, d + pd.Timedelta(days=15)))
+    x = d + pd.Timedelta(days=1)
+    while x.weekday() >= 5 or x in hol:
+        x += pd.Timedelta(days=1)
+    return x
+
+
+def _nav_norm(st):
+    st = st[["ticker", "date", "nav", "first_seen"]].copy()
+    st["ticker"] = st.ticker.astype(str)
+    st["date"] = pd.to_datetime(st.date).astype("datetime64[ns]")
+    st["first_seen"] = pd.to_datetime(st.first_seen).astype("datetime64[ns]")
+    st["nav"] = st.nav.astype(float)
+    return st.sort_values(["ticker", "date"]).reset_index(drop=True)
+
+
+def nav_store():
+    """The whole NAV store: every data/store/cef_nav/nav_YYYY-MM.parquet (one file per calendar month of NAV dates)."""
+    files = sorted(glob.glob(os.path.join(STORE, "nav_????-??.parquet")))
+    if files:
+        return _nav_norm(pd.concat([pd.read_parquet(f) for f in files], ignore_index=True))
+    return pd.DataFrame(dict(ticker=pd.Series(dtype=str), date=pd.Series(dtype="datetime64[ns]"),
+                             nav=pd.Series(dtype=float), first_seen=pd.Series(dtype="datetime64[ns]")))
+
+
+def _nav_store_write(st, old):
+    """Writes only the monthly files whose rows differ from `old` (the store as read at the start of the run), so
+    an unchanged month keeps its bytes. Returns the months written."""
+    st, old = _nav_norm(st), _nav_norm(old)
+    oldg = {m: g.reset_index(drop=True) for m, g in old.groupby(old.date.dt.strftime("%Y-%m"))}
+    written = []
+    for m, g in st.groupby(st.date.dt.strftime("%Y-%m")):
+        g, o = g.reset_index(drop=True), oldg.get(m)
+        if o is not None and len(o) == len(g) and (o.ticker.values == g.ticker.values).all() \
+                and (o.date.values == g.date.values).all() and (o.nav.values == g.nav.values).all() \
+                and (o.first_seen.values == g.first_seen.values).all():
+            continue
+        g.to_parquet(os.path.join(STORE, f"nav_{m}.parquet"), compression="zstd", index=False)
+        written.append(m)
+    return written
+
+
+def _yahoo_fresh(sym, start):
+    """One uncached chart request from `start` to now. Returns the JSON, {} for HTTP 404 (Yahoo has dropped the
+    fund), None after repeated failures."""
+    p1 = int(pd.Timestamp(start, tz="UTC").timestamp())
+    p2 = int(pd.Timestamp.now(tz="UTC").timestamp())
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?period1={p1}&period2={p2}&interval=1d"
+    for k in range(6):
+        t0 = time.time()
+        r = subprocess.run(["curl", "-sS", "-m", "60", "-A", YAHOO_UA, "--compressed", url, "-w", "\n%{http_code}"],
+                           capture_output=True, text=True)
+        _REQ["yahoo"] += 1
+        time.sleep(max(0.0, 1.1 - (time.time() - t0)))
+        body, _, code = r.stdout.rpartition("\n")
+        if code == "200":
+            try:
+                return json.loads(body)["chart"]["result"][0]
+            except Exception as e:
+                print(sym, "bad body", repr(e)[:80], flush=True)
+        elif code == "404":
+            return {}
+        else:
+            print(sym, "HTTP", code, "waiting", 30 * (k + 1), "s", flush=True)
+            time.sleep(30 * (k + 1))
+    return None
+
+
+def _yahoo_spark(symbols, rng="6mo"):
+    """One request for the daily closes (NAVs) of up to 20 symbols over the last six months (Yahoo's multi-symbol
+    endpoint). Returns {symbol: Series by date}; a symbol Yahoo no longer serves is absent. None on failure."""
+    url = f"https://query1.finance.yahoo.com/v8/finance/spark?symbols={','.join(symbols)}&range={rng}&interval=1d"
+    for k in range(6):
+        t0 = time.time()
+        r = subprocess.run(["curl", "-sS", "-m", "60", "-A", YAHOO_UA, "--compressed", url, "-w", "\n%{http_code}"],
+                           capture_output=True, text=True)
+        _REQ["yahoo"] += 1
+        time.sleep(max(0.0, 1.1 - (time.time() - t0)))
+        body, _, code = r.stdout.rpartition("\n")
+        if code == "200":
+            try:
+                out = {}
+                for sy, v in json.loads(body).items():
+                    d = pd.to_datetime(np.asarray(v.get("timestamp") or [], dtype="int64") - 18000, unit="s").normalize()
+                    x = pd.Series(v.get("close") or [], index=d, dtype=float)
+                    x = x[~x.index.duplicated(keep="last")]
+                    out[sy] = x[x > 0]
+                return out
+            except Exception as e:
+                print("spark bad body", repr(e)[:80], flush=True)
+        elif code == "404":
+            return {}
+        else:
+            print("spark HTTP", code, "waiting", 30 * (k + 1), "s", flush=True)
+            time.sleep(30 * (k + 1))
+    return None
+
+
+def cmd_navstore():
+    """Cumulative NAV store data/store/cef_nav/ (committed): nav_YYYY-MM.parquet, one file per calendar month of
+    NAV dates (ticker, date, nav, first_seen), and symbols.csv (ticker, Yahoo symbol, Yahoo name, sibling group).
+    Yahoo deletes the history of a fund that stops trading, so every run appends what it downloads and never
+    deletes a row. Only the months whose rows changed are written (normally the current month).
+    First run (no symbols.csv): the symbol map and the histories of the study's download of 2027-01-02
+    (data/local/sib226/nav_map.csv and nav/*.json; a full download from 2015 for a symbol without a cached file).
+    Every run: the last six months of every symbol, 20 symbols a request (17 requests); a symbol whose stored
+    history is empty or ends more than 100 days ago gets one request of its own from 2015. Rows dated today or later
+    in New York are not stored (the day is not complete). The multi-symbol answer is rounded to the cent; the single
+    requests of the first download carry more digits (19.440000534), so values within 0.000001 count as equal.
+    Merge: a new date is appended; a stored value is overwritten only if its date is less than 8 calendar days
+    before the download (late corrections); an older stored value is kept and the number of disagreements printed.
+    A symbol that returns HTTP 404 keeps its stored history."""
+    os.makedirs(STORE, exist_ok=True)
+    today = _today_ny()
+    sfn = os.path.join(STORE, "symbols.csv")
+    st = nav_store()
+    st0 = st.copy()
+    if not os.path.exists(sfn) or not len(st):
+        m = pd.read_csv(os.path.join(A.LOCAL, "sib226", "nav_map.csv"))
+        m = m[m.ok][["ticker", "symbol", "yahoo_name"]]
+        G = group_table()
+        m["group"] = m.ticker.map(dict(zip(G.ticker, G.group))).fillna("")
+        m.to_csv(sfn, index=False)
+        parts = []
+        for t, sy in zip(m.ticker, m.symbol):
+            fn = os.path.join(A.LOCAL, "sib226", "nav", sy + ".json")
+            j = json.load(open(fn)) if os.path.exists(fn) else _yahoo_fresh(sy, "2015-01-01")
+            x = _nav_series(j)
+            x = x[x.index < today]
+            parts.append(pd.DataFrame(dict(ticker=t, date=x.index, nav=x.values, first_seen=pd.Timestamp("2027-01-02"))))
+        st = pd.concat(parts, ignore_index=True)
+        print("NAV store seeded:", st.ticker.nunique(), "funds", len(st), "rows", flush=True)
+    sym = pd.read_csv(sfn)
+    last = st.groupby("ticker").date.max()
+    new, gone, changed_recent, disagree = [], [], 0, 0
+    pairs = list(zip(sym.ticker, sym.symbol))
+    full = [(t, sy) for t, sy in pairs if t not in last.index or last[t] < today - pd.Timedelta(days=100)]
+    rest = [(t, sy) for t, sy in pairs if (t, sy) not in set(full)]
+    for t, sy in full:
+        j = _yahoo_fresh(sy, "2015-01-01")
+        if j is None:
+            print("no answer for", sy, flush=True)
+        elif not j:
+            gone.append(t)
+        else:
+            x = _nav_series(j)
+            x = x[x.index < today]
+            new.append(pd.DataFrame(dict(ticker=t, date=x.index, nav=x.values, first_seen=today)))
+    for i in range(0, len(rest), 20):
+        got = _yahoo_spark([sy for _, sy in rest[i:i + 20]])
+        if got is None:
+            print("no answer for", [sy for _, sy in rest[i:i + 20]], flush=True)
+            continue
+        for t, sy in rest[i:i + 20]:
+            if sy not in got or not len(got[sy]):
+                gone.append(t)
+                continue
+            x = got[sy]
+            x = x[x.index < today]
+            new.append(pd.DataFrame(dict(ticker=t, date=x.index, nav=x.values, first_seen=today)))
+    if new:
+        nw = pd.concat(new, ignore_index=True)
+        mg = st.merge(nw, on=["ticker", "date"], how="outer", suffixes=("", "_new"))
+        both = mg.nav.notna() & mg.nav_new.notna()
+        diff = both & ((mg.nav - mg.nav_new).abs() > 1e-6 + 1e-6 * mg.nav.abs())
+        recent = mg.date >= today - pd.Timedelta(days=8)
+        changed_recent, disagree = int((diff & recent).sum()), int((diff & ~recent).sum())
+        take = mg.nav.isna() | (diff & recent)
+        mg.loc[take, "nav"] = mg.loc[take, "nav_new"]
+        mg.loc[take, "first_seen"] = mg.loc[take, "first_seen_new"]
+        added = int((mg.nav_new.notna() & ~both).sum())
+        st = mg[["ticker", "date", "nav", "first_seen"]]
+    else:
+        added = 0
+    written = _nav_store_write(st, st0)
+    print("NAV store: %d funds, %d rows, last date %s; this run: %d requests, %d rows added, %d recent values replaced, "
+          "%d older values differ from Yahoo (stored value kept); Yahoo no longer serves: %s; monthly files written: %s"
+          % (st.ticker.nunique(), len(st), str(st.date.max().date()), _REQ["yahoo"], added, changed_recent, disagree,
+             gone or "none", (written if len(written) <= 6 else "%d files" % len(written)) or "none"), flush=True)
+
+
+def cmd_forward_freeze():
+    """Writes results/study226F_frozen.json once: the definitions and the pass test of the forward record."""
+    if os.path.exists(F_FROZEN):
+        sys.exit("results/study226F_frozen.json exists; it is not overwritten")
+    term = {t: v for t, v in term_flags().items() if v and t in set(group_table().ticker)}
+    fr = dict(
+        study="226F", fixed_at=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC"), first_signal_day=FWD_START,
+        rule=dict(E=2.0, X=-0.5, max_hold=MAX_HOLD, z_window=WIN, z_min_obs=MIN_OBS, nav_corr_min=CORR_MIN,
+                  nav_cover_min=NAV_COVER, nav_moves_min=NAV_MOVES, stale_days=STALE_DAYS, min_px=MIN_PX,
+                  min_dollar_volume=MIN_DV, corporate_action_forms=CA_FORMS, corporate_action_days=CA_DAYS,
+                  text="PRIMARY sample of study 226. Signal day D: z of the fund's discount gap to the median of its "
+                       "eligible siblings below -2.0 -> buy at the close of D+1; sell at the close of the day after the "
+                       "first day with z above -0.5, or at the close 60 trading days after the entry. After a 60-day "
+                       "exit the fund must show z above -0.5 before it can be bought again. Term funds are not group "
+                       "members; no entry within 120 days after a corporate-action filing."),
+        groups=dict(text="The sibling groups as typed for study 226 on 2027-01-02 (GROUPS in the script, copied here). "
+                         "Funds listed later are NOT added and no group is redefined. A fund that stops trading drops "
+                         "out when its bars end. Monthly eligibility (NAV cover, NAV moves, correlation 0.9) is "
+                         "recomputed each month from data before the month, as in the study.",
+                    members={g: tl.split() for g, _, _, tl in GROUPS}, term_funds=term,
+                    nav_symbols="data/store/cef_nav/symbols.csv (326 funds with a Yahoo NAV series on 2027-01-02)"),
+        data=dict(nav="data/store/cef_nav/nav_YYYY-MM.parquet (one file per month), appended by every run (Yahoo, the last six months of each stored "
+                      "symbol); rows dated on or after the run day in New York are ignored; a fund Yahoo drops keeps "
+                      "its stored history",
+                  prices="Alpaca daily SIP bars, adjustment all and raw, downloaded again by every run; bars dated on or "
+                         "after the run day in New York are dropped (a partial bar)",
+                  fund_type_average="equal-weight daily total return of all taxable / all municipal closed-end funds "
+                                    "in results/study212_universe.csv as the file stands at the run",
+                  t_bills="BIL (SPDR 1-3 Month T-Bill ETF), Alpaca total-return close"),
+        costs=dict(per_side_bp="1.3 + 0.1 x quoted half-spread + 2.5", stress_per_side_bp="1.3 + 1.0 x half-spread + 2.5",
+                   half_spread="median quoted half-spread of the fund in SIP quotes 15:50-15:59 on the ENTRY day of "
+                               "the trade (one request per trade). The study used one sampled day per fund and year, "
+                               "which does not exist for 2027. No quotes: %.1f bp (mean of the study's sample)." % FWD_HS_FALLBACK),
+        book=dict(account=ACCOUNT, per_position=PER_NAME, max_positions=MAX_POS,
+                  choice="As in the study. Signals are taken in entry-day order; on one day the lowest z first (then "
+                         "the ticker in alphabetical order). A signal that finds five positions open is skipped for "
+                         "good (not queued); it can be taken only if the fund gives a new signal after its own exit. A "
+                         "position sold at a close frees its slot for a buy at the same close. One position per fund. "
+                         "Whole shares for $2,000 at the entry close. The book starts empty with $10,000 at the close "
+                         "of the last trading day before 2027-01-04; cash earns BIL's daily total return; a position "
+                         "is carried at the fund's total return; each side costs the formula above on the entry "
+                         "notional."),
+        pass_test=dict(
+            read="once, at the first half-year end (30 June or 31 December) by which at least %d forward trades are "
+                 "closed (exit on or before that day). Trades = all trades of the rule with a signal day from "
+                 "2027-01-04, whether or not the book took them. The summary file shows 'not due' until then." % FWD_MIN_CLOSED,
+            needs=["mean net excess over siblings of the closed trades above zero with t > 2, standard errors "
+                   "clustered by entry month",
+                   "mean net excess over the fund-type average of the same trades above zero",
+                   "value of the $10,000 long-only book on that day (open positions marked at their close, entry costs "
+                   "charged) above $10,000 invested in BIL over the same days"],
+            min_closed_trades=FWD_MIN_CLOSED),
+        decisions_left_open_by_the_frozen_rule=[
+            "half-spread measured on each trade's entry day (see costs)",
+            "T-bill rate = BIL total return",
+            "a NAV value is final once it is 8 days old in the store; younger values follow Yahoo's latest answer",
+            "the run ignores the current New York day, so it must run before that day's close to give that close's orders",
+            "share count of a pending buy in the signals file uses the last close (the order is for $2,000 at the next close)",
+            "an open position is marked at the last close and is not a closed trade; in the study the ten positions open "
+            "on 2026-12-31 were closed at that bar, so the forward record starts with no position",
+            "every fund starts flat and able to trade on 2027-01-04: a fund that left a 2026 trade after 60 days without "
+            "z rising above -0.5 since is not blocked (the 2026 state is not carried over)",
+            "the order date in the signals file is the next weekday that is not an NYSE holiday by rule"])
+    json.dump(fr, open(F_FROZEN, "w"), indent=1, default=str)
+    print("written", F_FROZEN)
+
+
+def _fwd_refresh(tick_groups):
+    """Prices (study 212's fetch, all funds of its list, plus BIL), distributions and SEC filing indexes."""
+    today = _today_ny()
+    S.BENCH = sorted(set(S.BENCH) | {"BIL"})
+    S.fetch()
+    for adj in ["all", "raw"]:                                     # drop the partial bar of the running day
+        fn = cpath(f"bars_{adj}.parquet")
+        d = pd.read_parquet(fn)
+        d[d.date < today].to_parquet(fn, index=False)
+    rows = []
+    for i in range(0, len(tick_groups), 15):
+        x = ca(symbols=",".join(tick_groups[i:i + 15]), types="cash_dividend", start="2015-01-01", end=str(today.date()))
+        rows += [dict(ticker=r["symbol"], ex_date=r["ex_date"], rate=float(r["rate"]), special=bool(r.get("special")))
+                 for r in x.get("cash_dividends", [])]
+    d = pd.DataFrame(rows).drop_duplicates()
+    d["ex_date"] = pd.to_datetime(d.ex_date)
+    d.to_parquet(cpath("divs.parquet"), index=False)
+    print("distributions", len(d), flush=True)
+    for f in glob.glob(os.path.join(SECDIR, "sub_*.json")):        # the filing index is read again every run
+        os.remove(f)
+    u = S._universe().set_index("ticker")
+    sym = set(pd.read_csv(os.path.join(STORE, "symbols.csv")).ticker)
+    rows = []
+    for t in [t for t in tick_groups if t in sym and t in u.index]:
+        n0 = len(glob.glob(os.path.join(SECDIR, "*.json")))
+        f = filings(u.cik[t])
+        _REQ["sec"] += max(len(glob.glob(os.path.join(SECDIR, "*.json"))) - n0, 0)
+        f = f[f.form.str.startswith(CA_FORMS)]
+        rows += [dict(ticker=t, form=a, date=b) for a, b in zip(f.form, f.date)]
+    pd.DataFrame(rows, columns=["ticker", "form", "date"]).to_parquet(cpath("ca_filings.parquet"), index=False)
+    print("corporate-action filings", len(rows), flush=True)
+
+
+def _fwd_inputs(cut):
+    """Writes the NAV store in the layout load() reads (nav_map.csv and nav/<symbol>.json), rows up to `cut`, and
+    trims the bars to `cut`."""
+    sym = pd.read_csv(os.path.join(STORE, "symbols.csv"))
+    sym.assign(ok=True)[["ticker", "symbol", "ok"]].to_csv(cpath("nav_map.csv"), index=False)
+    st = nav_store()
+    st = st[st.date <= cut]
+    os.makedirs(NAVDIR, exist_ok=True)
+    by = {t: g for t, g in st.groupby("ticker")}
+    for t, sy in zip(sym.ticker, sym.symbol):
+        g = by.get(t)
+        ts = [] if g is None else [int(x) + 18000 + 43200 for x in (g.date - pd.Timestamp("1970-01-01")) // pd.Timedelta(seconds=1)]
+        json.dump(dict(meta=dict(gmtoffset=-18000), timestamp=ts,
+                       indicators=dict(quote=[dict(close=[] if g is None else [float(v) for v in g.nav])])),
+                  open(os.path.join(NAVDIR, sy + ".json"), "w"))
+    for adj in ["all", "raw"]:
+        src = cpath(f"bars_{adj}_full.parquet")
+        if not os.path.exists(src):
+            os.replace(cpath(f"bars_{adj}.parquet"), src)
+        d = pd.read_parquet(src)
+        d[d.date <= cut].to_parquet(cpath(f"bars_{adj}.parquet"), index=False)
+
+
+def _fwd_spreads(T, fetch):
+    """Quoted half-spread on each trade's entry day (cached; one Alpaca request per new trade)."""
+    fn = cpath("spread_trades.parquet")
+    have = pd.read_parquet(fn) if os.path.exists(fn) else pd.DataFrame(columns=["ticker", "day", "quotes", "hs_bp"])
+    got = dict(zip(zip(have.ticker, have.day), have.hs_bp))
+    rows = []
+    for t, d in sorted(set(zip(T.ticker, T.entry.dt.strftime("%Y-%m-%d")))):
+        if (t, d) in got or not fetch:
+            continue
+        try:
+            q = pd.DataFrame(A.get("quotes", dict(symbols=t, start=_utc(d, "15:50:00"), end=_utc(d, "15:59:00"),
+                                                   limit=10000, feed="sip"))["quotes"].get(t, []))
+        except RuntimeError as e:
+            print("quotes failed", t, d, str(e)[:80], flush=True)
+            continue
+        hs = np.nan
+        if len(q):
+            q = q[(q.bp > 0) & (q.ap > q.bp)]
+            hs = float(((q.ap - q.bp) / (q.ap + q.bp) * 1e4).median()) if len(q) else np.nan
+        rows.append(dict(ticker=t, day=d, quotes=len(q), hs_bp=hs))
+    if rows:
+        have = pd.concat([have, pd.DataFrame(rows)], ignore_index=True)
+        have.to_parquet(fn, index=False)
+        got = dict(zip(zip(have.ticker, have.day), have.hs_bp))
+    hs = np.array([got.get((t, d), np.nan) for t, d in zip(T.ticker, T.entry.dt.strftime("%Y-%m-%d"))], float)
+    return np.where(np.isfinite(hs), hs, FWD_HS_FALLBACK), np.isfinite(hs)
+
+
+def _fwd_state(P, B, caf, i0, E, X):
+    """Replays _sim for every fund and returns, as of the last day L: positions entered at L's close (which
+    trades() leaves out), and per fund the state needed for the next close (open position / flat and armed)."""
+    days, pr, med = P["days"], P["pr"], P["med"]
+    n, out = len(days), {}
+    for t in B["cols"]:
+        zz = B["z"][t].values
+        ok = (B["gap"][t].notna() & (pr[t] > MIN_PX) & (med[t] > MIN_DV)).values
+        ok = ok & ~caf[t].values if t in caf.columns else ok
+        tr = _sim(np.where(np.isfinite(zz), zz, np.nan), ok, pr[t].notna().values, i0, n - 1, E, X)
+        last = tr[-1] if tr else None
+        is_open = last is not None and last[3] == "end"
+        armed = True
+        if last is not None and last[3] == "time":
+            armed = bool(np.nansum(zz[last[2]:n] > X) > 0)
+        zl = zz[n - 1]
+        out[t] = dict(open=is_open, sig=last[0] if is_open else None, entry=last[1] if is_open else None, z=zl,
+                      sell=is_open and (bool(zl > X) or n - last[1] >= MAX_HOLD),
+                      sell_why=("z above %.1f" % X if zl > X else "60 days") if is_open else "",
+                      buy=(not is_open) and armed and bool(ok[n - 1]) and bool(zl < -E))
+    return out
+
+
+def _fwd_book(T, P, asof, start=FWD_START):
+    """The $10,000 book as of day `asof` (see study226F_frozen.json). T: all trades with entry, exit (NaT = open),
+    z, ticker, px_entry, gross (to the exit or, if open, unused), cost (round trip). Returns the flags `taken`,
+    and the book value, the value of $10,000 in BIL, trades taken and skipped, positions open."""
+    days, paf = P["days"], P["pa"].ffill()
+    T = T[T.entry <= asof].sort_values(["entry", "z", "ticker"])
+    far = pd.Timestamp("2262-01-01")
+    open_, taken = [], []
+    for i, r in T.iterrows():
+        open_ = [(x, t) for x, t in open_ if x > r.entry]
+        sh = np.floor(PER_NAME / r.px_entry) if np.isfinite(r.px_entry) and r.px_entry > 0 else 0
+        if len(open_) >= MAX_POS or sh < 1 or any(t == r.ticker for _, t in open_):
+            continue
+        open_.append((r.exit if pd.notna(r.exit) and r.exit <= asof else far, r.ticker))
+        taken.append(i)
+    Bk = T.loc[taken]
+    i0 = days.searchsorted(pd.Timestamp(start)) - 1
+    i1 = days.searchsorted(asof, side="right") - 1
+    bil = paf["BIL"].values
+    cash, pos = ACCOUNT, {}
+    ent = {k: list(g.index) for k, g in Bk.groupby("entry")}
+    ext = {k: list(g.index) for k, g in Bk[Bk.exit.notna() & (Bk.exit <= asof)].groupby("exit")}
+    for k in range(max(i0, 0) + 1, i1 + 1):
+        cash *= bil[k] / bil[k - 1] if np.isfinite(bil[k]) and np.isfinite(bil[k - 1]) else 1.0
+        d = days[k]
+        for i in ext.get(d, []):
+            r = Bk.loc[i]
+            nt = pos.pop(i)
+            cash += nt * (1 + r.gross - r.cost / 2)
+        for i in ent.get(d, []):
+            r = Bk.loc[i]
+            nt = np.floor(PER_NAME / r.px_entry) * r.px_entry
+            pos[i] = nt
+            cash -= nt * (1 + r.cost / 2)
+    val = cash + sum(nt * paf.at[days[i1], Bk.ticker[i]] / paf.at[Bk.entry[i], Bk.ticker[i]] for i, nt in pos.items())
+    tb = ACCOUNT * bil[i1] / bil[max(i0, 0)] if i1 >= max(i0, 0) else ACCOUNT
+    return taken, dict(book_value=float(val), tbill_value=float(tb), taken=len(taken), skipped=len(T) - len(taken),
+                       positions_open=len(pos), cash=float(cash))
+
+
+def cmd_forward(start=FWD_START, end=None, mode="refresh"):
+    """Forward record of the frozen rule; places no order. start is 2027-01-04 (another value only to test on past
+    dates); end: last signal day (default: the last complete trading day). mode 'norefresh' uses the downloads of
+    the previous run. Writes results/study226_forward_trades.csv, _summary.csv and _signals.csv."""
+    global CACHE, NAVDIR, SECDIR, _P, _B, _HS, term_flags
+    t_start = time.time()
+    fr = json.load(open(F_FROZEN))
+    assert fr["groups"]["members"] == {g: tl.split() for g, _, _, tl in GROUPS}, "GROUPS differ from study226F_frozen.json"
+    E, X = fr["rule"]["E"], fr["rule"]["X"]
+    frozen_term = fr["groups"]["term_funds"]
+    refresh = mode != "norefresh"
+    wait0 = A.RL.wait
+
+    def counted():
+        _REQ["alpaca"] += 1
+        return wait0()
+    A.RL.wait = counted
+    if refresh:
+        cmd_navstore()
+    CACHE = os.path.join(A.LOCAL, "sib226", "fwd")                 # a separate cache: nothing of the study is read
+    NAVDIR, SECDIR = os.path.join(CACHE, "nav"), os.path.join(CACHE, "sec")
+    S.CEF = CACHE
+    os.makedirs(SECDIR, exist_ok=True)
+    tick_groups = sorted(set(group_table().ticker))
+    if refresh:
+        for f in glob.glob(cpath("bars_*_full.parquet")):
+            os.remove(f)
+        _fwd_refresh(tick_groups)
+    cut = _today_ny() - pd.Timedelta(days=1)
+    if end:
+        cut = min(cut, pd.Timestamp(end))
+    _fwd_inputs(cut)
+    u0 = S._universe
+
+    def universe_no_filing_guard():
+        # study 212's panel drops a fund's bars 120 days after its last SEC filing if that filing is more than 400
+        # days old. The filing dates in the fund list stop in 2026-12, so from 2028 the guard would drop live funds.
+        # Funds that were filing within 400 days of 2026-12-31 (for which the guard was inactive in the study) keep
+        # their bars; the guard stays for funds that were already dead.
+        u = u0()
+        lf = pd.to_datetime(u.edgar_last_filing)
+        u["edgar_last_filing"] = u.edgar_last_filing.where(lf < pd.Timestamp("2026-12-31") - pd.Timedelta(days=400))
+        return u
+    S._universe = universe_no_filing_guard
+    term0 = term_flags()
+    term_flags = lambda: {t: frozen_term.get(t, "") for t in term0}          # the term list as fixed on 2027-01-02
+    _P, _B, _HS = None, {}, ({}, {}, FWD_HS_FALLBACK)
+    for f in glob.glob(cpath("elig*.parquet")):
+        os.remove(f)
+    P = load()
+    P["cf"] = ({}, {})                                              # cause flags are not part of the forward record
+    days = P["days"]
+    L = days[-1]
+    period = (start, str(L.date()))
+    T = trades(period, E, X, False)
+    B, caf = build(False), P["caf"]
+    i0 = days.searchsorted(pd.Timestamp(start))
+    state = _fwd_state(P, B, caf, i0, E, X)
+    keep = ["group", "ticker", "kind", "sig", "entry", "exit", "why", "days", "z", "gap_sig", "gap_entry", "gap_exit",
+            "n_sib", "px_entry", "gross", "bench", "bench_type"]
+    T = T[keep] if len(T) else pd.DataFrame(columns=keep)
+    new = [dict(group=B["gid"][t], ticker=t, kind="muni" if t in P["muni"] else "taxable", sig=days[s["sig"]],
+                entry=days[s["entry"]], exit=L, why="end", days=0, z=B["z"].at[days[s["sig"]], t],
+                gap_sig=B["gap"].at[days[s["sig"]], t], gap_entry=B["gap"].at[L, t], gap_exit=np.nan, n_sib=np.nan,
+                px_entry=P["pr"].at[L, t], gross=0.0, bench=0.0, bench_type=0.0)
+           for t, s in state.items() if s["open"] and s["entry"] == len(days) - 1]
+    if new:
+        T = pd.concat([T, pd.DataFrame(new)], ignore_index=True)
+    for c in ["sig", "entry", "exit"]:
+        T[c] = pd.to_datetime(T[c])
+    lastbar = {t: P["pa"][t].last_valid_index() for t in set(T.ticker)}
+    T["status"] = ["open" if w == "end" or (w == "last bar" and lastbar[t] >= days[max(len(days) - 6, 0)]) else "closed"
+                   for w, t in zip(T.why, T.ticker)]
+    hs, measured = _fwd_spreads(T, refresh) if len(T) else (np.array([]), np.array([], bool))
+    T["hs_bp"], T["hs_measured"] = hs, measured
+    T["cost"] = 2 * (COST_FIXED_BP + COST_HS_MULT * T.hs_bp) / 1e4
+    T["net"] = T.gross - T.bench - T.cost
+    T["nraw"] = T.gross - T.cost
+    T["net_type"] = T.gross - T.bench_type - T.cost
+    T["net_stress"] = T.gross - T.bench - 2 * (COST_FIXED_BP + T.hs_bp) / 1e4
+    T["month"] = T.entry.dt.strftime("%Y-%m")
+    T = T.sort_values(["sig", "z", "ticker"]).reset_index(drop=True)
+    Tb = T.assign(exit=T["exit"].where(T.status == "closed"))
+    taken, bk = _fwd_book(Tb, P, L, start)
+    T["in_book"] = T.index.isin(taken)
+    T["shares"] = np.floor(PER_NAME / T.px_entry)
+    T["book_usd"] = np.where(T.in_book, T.shares * T.px_entry * np.where(T.status == "closed", T.nraw, T.gross - T.cost / 2), 0.0)
+    C = T[T.status == "closed"]
+    # the pass test: first half-year end with at least FWD_MIN_CLOSED closed trades
+    test = dict(pass_test="not due: %d closed trades; read at the first half-year end with at least %d"
+                          % (len(C), FWD_MIN_CLOSED))
+    halves = [h for y in range(pd.Timestamp(FWD_START).year, L.year + 1) for h in (pd.Timestamp(y, 6, 30), pd.Timestamp(y, 12, 31))]
+    for H in halves if pd.Timestamp(start) == pd.Timestamp(FWD_START) else []:
+        CH = C[C["exit"] <= H]
+        if H > L or len(CH) < FWD_MIN_CLOSED:
+            continue
+        s1, s2 = stats(CH.net, CH.month), stats(CH.net_type, CH.month)
+        _, bh = _fwd_book(T.assign(exit=T["exit"].where((T.status == "closed") & (T["exit"] <= H))), P, H)
+        ok = [bool(s1["mean"] > 0 and s1["t_cl"] > 2), bool(s2["mean"] > 0), bool(bh["book_value"] > bh["tbill_value"])]
+        test = dict(pass_test="PASS" if all(ok) else "FAIL", read_at=str(H.date()), test_closed_trades=len(CH),
+                    test_net_mean=s1["mean"], test_t_cl=s1["t_cl"], test_net_type_mean=s2["mean"],
+                    test_book_value=bh["book_value"], test_tbill_value=bh["tbill_value"],
+                    test_parts="siblings t>2: %s; fund-type average >0: %s; book ahead of T-bills: %s" % tuple(ok))
+        break
+    s1 = stats(C.net, C.month) if len(C) else dict(n=0, mean=np.nan, median=np.nan, t_cl=np.nan, win=np.nan)
+    s2 = stats(C.net_type, C.month) if len(C) else dict(mean=np.nan, t_cl=np.nan)
+    summ = dict(first_signal_day=start, last_day=str(L.date()), run_at=pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC"),
+                E=E, X=X, closed_trades=len(C), open_trades=int((T.status == "open").sum()),
+                gross_mean=C.gross.mean(), siblings_mean=C.bench.mean(), cost_mean=C.cost.mean(),
+                net_excess_siblings_mean=s1["mean"], net_excess_siblings_median=s1["median"], t_clustered_entry_month=s1["t_cl"],
+                win_rate=s1["win"], days_held=C.days.mean(), net_excess_fund_type_mean=s2["mean"], t_fund_type=s2["t_cl"],
+                net_excess_stress_mean=C.net_stress.mean(), raw_net_mean=C.nraw.mean(),
+                half_spreads_measured=int(T.hs_measured.sum()), book_trades_taken=bk["taken"], book_signals_skipped=bk["skipped"],
+                book_positions_open=bk["positions_open"], book_value=bk["book_value"], tbill_value=bk["tbill_value"],
+                book_minus_tbills=bk["book_value"] - bk["tbill_value"],
+                book_usd_after_siblings_closed=float((T.shares * T.px_entry * T.net)[T.in_book & (T.status == "closed")].sum()),
+                **test)
+    out = T.copy()
+    out["exit"] = out["exit"].where(out.status == "closed")
+    out["gap_exit"] = out.gap_exit.where(out.status == "closed")
+    for c in ["sig", "entry", "exit"]:
+        out[c] = pd.to_datetime(out[c]).dt.strftime("%Y-%m-%d")
+    out.drop(columns=["month"]).round(6).to_csv(os.path.join(RES, "study226_forward_trades.csv"), index=False)
+    pd.DataFrame(dict(metric=list(summ.keys()), value=list(summ.values()))).to_csv(
+        os.path.join(RES, "study226_forward_summary.csv"), index=False)
+    # signals and positions for the next close
+    nxt = _next_session(L).date()
+    bookpos = T[T.in_book & (T.status == "open")]
+    free = MAX_POS - len(bookpos) + sum(state[t]["sell"] for t in bookpos.ticker)
+    rows = []
+    for r in T[T.status == "open"].sort_values(["entry", "ticker"]).itertuples():
+        s = state[r.ticker]
+        rows.append(dict(as_of=str(L.date()), kind="position", ticker=r.ticker, group=r.group, z=round(float(s["z"]), 2),
+                         signal_date=str(r.sig.date()), entry_date=str(r.entry.date()), days_held=int(len(days) - 1 - days.get_loc(r.entry)),
+                         last_close=P["pr"][r.ticker].ffill().iloc[-1], shares=int(r.shares),
+                         order="sell" if s["sell"] else "none", reason=s["sell_why"] if s["sell"] else "hold",
+                         in_book=bool(r.in_book)))
+    buys = sorted([(s["z"], t) for t, s in state.items() if s["buy"]]) if L >= pd.Timestamp(start) else []
+    for k, (zv, t) in enumerate(buys):
+        px = P["pr"].at[L, t]
+        rows.append(dict(as_of=str(L.date()), kind="signal", ticker=t, group=B["gid"][t], z=round(float(zv), 2),
+                         signal_date=str(L.date()), entry_date="", days_held="", last_close=px, shares=int(np.floor(PER_NAME / px)),
+                         order="buy", reason="z below -%.1f" % E, in_book=bool(k < free)))
+    sg = pd.DataFrame(rows, columns=["as_of", "kind", "ticker", "group", "z", "signal_date", "entry_date", "days_held",
+                                     "last_close", "shares", "order", "reason", "in_book"])
+    sg.insert(1, "order_at_close_of", str(nxt))
+    sg.to_csv(os.path.join(RES, "study226_forward_signals.csv"), index=False)
+    A.RL.wait = wait0
+    pd.set_option("display.width", 220)
+    print(pd.Series(summ).to_string())
+    print(sg.to_string(index=False) if len(sg) else "no open position and no signal")
+    print("as of %s (orders would be for the close of %s, the next trading day by the holiday rules). No order is "
+          "placed.%s" % (L.date(), nxt, "" if L >= pd.Timestamp(start) else " The first signal day %s has not happened yet." % start))
+    print("run time %.0f s; requests: Yahoo %d, Alpaca %d, SEC about %d" % (time.time() - t_start, _REQ["yahoo"],
+                                                                           _REQ["alpaca"], _REQ["sec"]))
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     globals()["cmd_" + cmd](*sys.argv[2:])

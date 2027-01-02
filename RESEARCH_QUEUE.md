@@ -23,7 +23,6 @@ results/idea_log.csv.
 ## Running (idea round 3, started 2027-01-02; all ideas and scores in results/idea_log.csv)
 - 226A (running): independent audit of study 226 (look-ahead check, fresh re-implementation on a sample of groups,
   book-level return against T-bills, SPY and a closed-end fund average)
-- 226F (running): forward scoring command for the frozen rule, entries from 2027-01-04
 
 ## Cost model note (2027-01-02, from study 222)
 New studies with marketable orders in regular hours report two nets: the existing model (quoted half-spread + 2.3 bp a
@@ -32,6 +31,12 @@ below the model). The pass rule uses the existing model unless the frozen file s
 extended-hours costs are unmeasured. Tape-modeled fills of resting limit orders overstate real fills (27% executed).
 
 ## Shadows (no orders; scored from prices after the fact)
+- 226F: sibling closed-end funds, frozen rule and forward pass test in results/study226F_frozen.json, entries from
+  2027-01-04. Run `python src/study226_sibling_cef.py forward 2027-01-04` every trading morning before 15:30 ET
+  (4-10 minutes); it updates the NAV store data/store/cef_nav/ (commit it each run, so funds that later close keep
+  their history), results/study226_forward_trades.csv, _summary.csv and _signals.csv (the orders the rule would
+  place at that day's close; no order is placed). The pass test is read once, at the first 30 June or 31 December
+  with at least 150 closed trades (expected 2028-06-30)
 - IWM held overnight only (buy the closing auction, sell the opening auction, every night), rule fixed 2027-01-02
   after study 222's re-score (+6.5 bp a night, t 2.5, 2020-26; about zero in 2020-23): record from 2027-01-04
   against IWM buy-and-hold and T-bills at 0.5 bp a round trip; report with the quarterly 218L score
