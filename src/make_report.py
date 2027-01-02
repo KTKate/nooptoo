@@ -360,6 +360,17 @@ studies = [
      "2020-23: +1.5 to +5.9 bp over the universe (t < 1); 2024-26: +8 to +20 bp (t 2.9-3.4), +35 bp with net analyst "
      "target raises, mostly large caps. Rules chosen on 2020-23 (Energy; weak 5-day return) fail or reduce to generic "
      "reversal. Recheck the 2024-26 drift in 2027. 207 cells."),
+    ("226", "Sibling closed-end funds (same sponsor and mandate, NAV returns correlated 0.9+; 47 groups, 119 funds): buy a "
+     "fund at the next close when its discount gap to its siblings is 2 standard deviations wider than its 1-year "
+     "norm, sell when the gap is back within 0.5, or after 60 days; vs the siblings (9 settings on 2017-21; frozen, "
+     "then scored once on 2022-26)", "Candidate",
+     "Passed all three pre-set tests: 558 trades, +1.17% net over siblings per trade (t 9.4 by entry month; choice "
+     "period +1.41%, t 9.4), 80% winners, 20 days held, positive in 5 of 5 years, 40 of 42 groups positive; +0.94% "
+     "with a full half-spread per side; +1.09% entering a day later. Caveats: NAV history exists only for funds "
+     "still alive (56% of funds in 2017; a price-only proxy gives the same result for dead funds). About half the "
+     "excess is the siblings falling, which a long-only account does not earn: against the fund-type average it is "
+     "+0.58% a trade (t 5.2), and the $10,000 book made $890 a year after costs in 2022-26 with losses in 2022 and "
+     "2026. The excess per trade halved in 2024-26. Independent audit and a no-order forward record started."),
     ("224", "Resting day limit bids 2% below the prior close (less the dividend on ex-days) in exchange-listed preferred "
      "shares and baby bonds (1,317 issues incl. delisted; 100 shares, at most 4 positions), sold by a limit at the "
      "prior close within 5 days, else at the day-5 close (160 settings on 2019-22; frozen, then scored once)", "Reject",

@@ -1,0 +1,293 @@
+group,sponsor,mandate,ticker,name,first_bar,last_bar,dead,has_nav,nav_symbol,nav_first,term_fund,months_eligible_with_term_funds,months_eligible_primary,first_eligible,last_eligible,median_nav_corr
+NUV_MUNI_LEV,Nuveen,"national municipal, leveraged",NAD,Nuveen Quality Municipal Income Fund,2016-01-04,2026-12-31,False,True,XNADX,2015-01-02,,131,131,2016-01-04,2026-12-31,0.98
+NUV_MUNI_LEV,Nuveen,"national municipal, leveraged",NEA,Nuveen AMT-Free Quality Municipal Income Fund,2016-01-04,2026-12-31,False,True,XNEAX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.984
+NUV_MUNI_LEV,Nuveen,"national municipal, leveraged",NVG,Nuveen AMT-Free Municipal Credit Income Fund,2016-01-04,2026-12-31,False,True,XNVGX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.986
+NUV_MUNI_LEV,Nuveen,"national municipal, leveraged",NZF,Nuveen Municipal Credit Income Fund,2016-01-04,2026-12-31,False,True,XNZFX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.979
+NUV_MUNI_HY,Nuveen,"national municipal, high yield",NMZ,NUVEEN MUNICIPAL HIGH INCOME OPPORTUNITY FUND,2016-01-04,2026-12-31,False,True,XNMZX,2015-01-02,,71,68,2020-09-01,2026-12-31,0.976
+NUV_MUNI_HY,Nuveen,"national municipal, high yield",NMCO,Nuveen Municipal Credit Opportunities Fund,2019-09-17,2026-12-31,False,True,XNMCX,2019-09-18,,68,68,2020-09-01,2026-12-31,0.96
+NUV_MUNI_HY,Nuveen,"national municipal, high yield",NDMO,Nuveen Dynamic Municipal Opportunities Fund,2020-08-27,2026-12-31,False,True,XNDMX,2020-08-31,prospectus (hand list),61,0,2021-10-01,2026-12-31,0.953
+NUV_MUNI_HY,Nuveen,"national municipal, high yield",NEV,Nuveen Enhanced Municipal Value Fund,2016-01-04,2022-06-03,True,False,,,,0,0,,,
+NUV_MUNI_UNLEV,Nuveen,"national municipal, unleveraged",NUV,NUVEEN MUNICIPAL VALUE FUND INC,2016-01-04,2026-12-31,False,True,XNUVX,2015-01-02,,128,128,2016-01-04,2026-12-31,0.959
+NUV_MUNI_UNLEV,Nuveen,"national municipal, unleveraged",NUW,Nuveen AMT-Free Municipal Value Fund,2016-01-04,2026-12-31,False,True,XNUWX,2015-01-02,,116,116,2016-01-04,2026-12-31,0.974
+NUV_MUNI_UNLEV,Nuveen,"national municipal, unleveraged",NMI,NUVEEN MUNICIPAL INCOME FUND INC,2016-01-04,2026-12-31,False,True,XNMIX,2015-01-02,,110,110,2016-01-04,2026-12-31,0.962
+NUV_MUNI_UNLEV,Nuveen,"national municipal, unleveraged",NXP,NUVEEN SELECT TAX FREE INCOME PORTFOLIO,2016-01-04,2026-12-31,False,True,XNXPX,2015-01-02,,128,128,2016-01-04,2026-12-31,0.967
+NUV_MUNI_UNLEV,Nuveen,"national municipal, unleveraged",NXQ,NUVEEN SELECT TAX FREE INCOME PORTFOLIO 2,2016-01-04,2021-12-03,True,False,,,,0,0,,,
+NUV_MUNI_UNLEV,Nuveen,"national municipal, unleveraged",NXR,NUVEEN SELECT TAX FREE INCOME PORTFOLIO 3,2016-01-04,2021-12-03,True,False,,,,0,0,,,
+NUV_MUNI_UNLEV,Nuveen,"national municipal, unleveraged",NIM,NUVEEN SELECT MATURITIES MUNICIPAL FUND,2016-01-04,2026-12-31,False,True,XNIMX,2015-01-02,,82,82,2016-01-04,2026-12-31,0.942
+NUV_MUNI_TERM,Nuveen,"national municipal, intermediate term funds",NID,Nuveen Intermediate Duration Municipal Term Fund,2016-01-04,2023-03-24,True,False,,,name,0,0,,,
+NUV_MUNI_TERM,Nuveen,"national municipal, intermediate term funds",NIQ,Nuveen Intermediate Duration Quality Municipal Term Fund,2016-01-04,2023-06-23,True,False,,,name,0,0,,,
+NUV_MUNI_TERM,Nuveen,"national municipal, intermediate term funds",NHA,Nuveen Municipal 2021 Target Term Fund,2016-01-27,2021-02-23,True,False,,,name,0,0,,,
+NUV_CA_LEV,Nuveen,"California municipal, leveraged",NAC,Nuveen California Quality Municipal Income Fund,2016-01-04,2026-12-31,False,True,XNACX,2015-01-02,,120,120,2016-01-04,2026-12-31,0.977
+NUV_CA_LEV,Nuveen,"California municipal, leveraged",NKX,NUVEEN CALIFORNIA AMT-FREE QUALITY MUNICIPAL INCOME FUND,2016-01-04,2026-12-31,False,True,XNCMX,2015-01-02,,120,120,2016-01-04,2026-12-31,0.977
+NUV_CA_UNLEV,Nuveen,"California municipal, unleveraged",NCA,NUVEEN CALIFORNIA MUNICIPAL VALUE FUND,2016-01-04,2026-12-31,False,True,XNCAX,2015-01-02,,0,0,,,
+NUV_CA_UNLEV,Nuveen,"California municipal, unleveraged",NCB,Nuveen California Municipal Value Fund 2,2016-01-04,2021-03-05,True,False,,,,0,0,,,
+NUV_CA_UNLEV,Nuveen,"California municipal, unleveraged",NXC,NUVEEN CALIFORNIA SELECT TAX FREE INCOME PORTFOLIO,2016-01-04,2026-01-09,True,False,,,,0,0,,,
+NUV_NY_LEV,Nuveen,"New York municipal, leveraged",NAN,NUVEEN NEW YORK QUALITY MUNICIPAL INCOME FUND,2016-01-04,2026-12-31,False,True,XNANX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.974
+NUV_NY_LEV,Nuveen,"New York municipal, leveraged",NRK,NUVEEN NEW YORK AMT-FREE QUALITY MUNICIPAL INCOME FUND,2016-01-04,2026-12-31,False,True,XNRKX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.974
+NUV_NY_UNLEV,Nuveen,"New York municipal, unleveraged",NNY,NUVEEN NEW YORK MUNICIPAL VALUE FUND,2016-01-04,2026-12-31,False,True,XNNYX,2015-01-02,,0,0,,,
+NUV_NY_UNLEV,Nuveen,"New York municipal, unleveraged",NYV,Nuveen New York Municipal Value Fund 2,2016-01-04,2021-04-09,True,False,,,,0,0,,,
+NUV_NY_UNLEV,Nuveen,"New York municipal, unleveraged",NXN,NUVEEN NEW YORK SELECT TAX -FREE INCOME PORTFOLIO,2016-01-04,2026-01-09,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MHD,"BLACKROCK MUNIHOLDINGS FUND, INC.",2016-01-04,2026-12-31,False,True,XMHDX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.984
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MQY,"BLACKROCK MUNIYIELD QUALITY FUND, INC.",2016-01-04,2026-12-31,False,True,XMQYX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.985
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MYI,"BLACKROCK MUNIYIELD QUALITY FUND III, INC.",2016-01-04,2026-12-31,False,True,XMYIX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.982
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MQT,"BLACKROCK MUNIYIELD QUALITY FUND II, INC.",2016-01-04,2026-02-20,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MYD,"BLACKROCK MUNIYIELD FUND, INC.",2016-01-04,2026-02-20,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MVT,"BLACKROCK MUNIVEST FUND II, INC.",2016-01-04,2026-02-20,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MVF,"BLACKROCK MUNIVEST FUND, INC.",2016-01-04,2026-02-20,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MUE,"BLACKROCK MUNIHOLDINGS QUALITY FUND II, INC.",2016-01-04,2026-02-06,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",BFK,BLACKROCK MUNICIPAL INCOME TRUST,2016-01-04,2026-02-06,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",BLE,BLACKROCK MUNICIPAL INCOME TRUST II,2016-01-04,2026-02-06,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",BYM,BLACKROCK MUNICIPAL INCOME QUALITY TRUST,2016-01-04,2026-02-06,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",BKN,"BLACKROCK INVESTMENT QUALITY MUNICIPAL TRUST, INC.",2016-01-04,2026-02-20,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",BTA,BlackRock Long-Term Municipal Advantage Trust,2016-01-04,2026-02-20,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MEN,"BLACKROCK MUNIENHANCED FUND, INC.",2016-01-04,2021-04-16,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MUH,"BLACKROCK MUNIHOLDINGS FUND II, INC.",2016-01-04,2021-03-05,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MUS,"BLACKROCK MUNIHOLDINGS QUALITY FUND, INC.",2016-01-04,2021-03-05,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MFL,BLACKROCK MUNIHOLDINGS INVESTMENT QUALITY FUND,2016-01-04,2022-04-08,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MYF,BLACKROCK MUNIYIELD INVESTMENT FUND,2016-01-04,2021-04-16,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",MFT,BLACKROCK MUNIYIELD INVESTMENT QUALITY FUND,2016-01-04,2021-04-09,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",BBK,BLACKROCK MUNICIPAL BOND TRUST,2016-01-04,2021-03-05,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",BAF,BLACKROCK MUNICIPAL INCOME INVESTMENT QUALITY TRUST,2016-01-04,2021-03-05,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",BBF,BLACKROCK MUNICIPAL INCOME INVESTMENT TRUST,2016-01-04,2021-04-09,True,False,,,,0,0,,,
+BLK_MUNI_LEV,BlackRock,"national municipal, leveraged",BSD,BLACKROCK STRATEGIC MUNICIPAL TRUST,2016-01-04,2021-04-09,True,False,,,,0,0,,,
+BLK_MUNI_TERM,BlackRock,national municipal term trusts,BTT,BlackRock Municipal 2030 Target Term Trust,2016-01-04,2026-12-31,False,True,XBTTX,2015-01-02,name,18,0,2023-11-01,2026-12-31,0.96
+BLK_MUNI_TERM,BlackRock,national municipal term trusts,BMN,BlackRock 2037 Municipal Target Term Trust,2022-10-27,2026-12-31,False,True,XBMNX,2022-11-03,name,18,0,2023-11-01,2026-12-31,0.96
+BLK_MUNI_TERM,BlackRock,national municipal term trusts,BKK,BLACKROCK MUNICIPAL 2020 TERM TRUST,2016-01-04,2020-12-15,True,False,,,name,0,0,,,
+BLK_MUNI_TERM,BlackRock,national municipal term trusts,BPK,BLACKROCK MUNICIPAL 2018 TERM TRUST,2016-01-04,2018-12-14,True,False,,,name,0,0,,,
+BLK_CA,BlackRock,California municipal,MUC,"BLACKROCK MUNIHOLDINGS CALIFORNIA QUALITY FUND, INC.",2016-01-04,2026-12-31,False,True,XMUCX,2015-01-02,,0,0,,,
+BLK_CA,BlackRock,California municipal,MCA,"BLACKROCK MUNIYIELD CALIFORNIA QUALITY FUND, INC.",2016-01-04,2022-04-08,True,False,,,,0,0,,,
+BLK_CA,BlackRock,California municipal,MYC,"BLACKROCK MUNIYIELD CALIFORNIA FUND, INC.",2016-01-04,2022-04-08,True,False,,,,0,0,,,
+BLK_CA,BlackRock,California municipal,BFZ,BLACKROCK CALIFORNIA MUNICIPAL INCOME TRUST,2016-01-04,2026-02-06,True,False,,,,0,0,,,
+BLK_CA,BlackRock,California municipal,BJZ,BLACKROCK CALIFORNIA MUNICIPAL 2018 TERM TRUST,2016-01-04,2018-12-14,True,False,,,name,0,0,,,
+BLK_NY,BlackRock,New York municipal,MHN,"BLACKROCK MUNIHOLDINGS NEW YORK QUALITY FUND, INC.",2016-01-04,2026-02-06,True,False,,,,0,0,,,
+BLK_NY,BlackRock,New York municipal,MYN,"BLACKROCK MUNIYIELD NEW YORK QUALITY FUND, INC.",2016-01-04,2026-12-31,False,True,XMYNX,2015-01-02,,0,0,,,
+BLK_NY,BlackRock,New York municipal,BNY,BLACKROCK NEW YORK MUNICIPAL INCOME TRUST,2016-01-04,2026-02-06,True,False,,,,0,0,,,
+BLK_NY,BlackRock,New York municipal,BSE,BLACKROCK NEW YORK MUNICIPAL INCOME QUALITY TRUST,2016-01-04,2021-04-09,True,False,,,,0,0,,,
+BLK_NY,BlackRock,New York municipal,BFY,BLACKROCK NEW YORK MUNICIPAL INCOME TRUST II,2016-01-04,2021-04-09,True,False,,,,0,0,,,
+BLK_NY,BlackRock,New York municipal,BQH,BLACKROCK NEW YORK MUNICIPAL BOND TRUST,2016-01-04,2020-10-19,True,False,,,,0,0,,,
+BLK_NY,BlackRock,New York municipal,MNE,"BLACKROCK MUNI NEW YORK INTERMEDIATE DURATION FUND, INC.",2016-01-04,2020-06-15,True,False,,,,0,0,,,
+BLK_NY,BlackRock,New York municipal,BLH,BLACKROCK NEW YORK MUNICIPAL 2018 TERM TRUST,2016-01-05,2018-12-14,True,False,,,name,0,0,,,
+BLK_NJ,BlackRock,New Jersey municipal,MUJ,"BLACKROCK MUNIHOLDINGS NEW JERSEY QUALITY FUND, INC.",2016-01-04,2026-12-31,False,True,XMUJX,2015-01-02,,0,0,,,
+BLK_NJ,BlackRock,New Jersey municipal,MYJ,"BLACKROCK MUNIYIELD NEW JERSEY FUND, INC.",2016-01-04,2022-04-08,True,False,,,,0,0,,,
+BLK_NJ,BlackRock,New Jersey municipal,BLJ,BLACKROCK NEW JERSEY MUNICIPAL BOND TRUST,2016-01-04,2018-06-08,True,False,,,,0,0,,,
+BLK_NJ,BlackRock,New Jersey municipal,BNJ,BLACKROCK NEW JERSEY MUNICIPAL INCOME TRUST,2016-01-04,2018-06-08,True,False,,,,0,0,,,
+INV_MUNI,Invesco,"national municipal, leveraged",VKI,Invesco Advantage Municipal Income Trust II,2016-01-04,2026-12-31,False,True,XVKIX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.986
+INV_MUNI,Invesco,"national municipal, leveraged",VMO,Invesco Municipal Opportunity Trust,2016-01-04,2026-12-31,False,True,XVMOX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.987
+INV_MUNI,Invesco,"national municipal, leveraged",VKQ,Invesco Municipal Trust,2016-01-04,2026-12-31,False,True,XVKQX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.989
+INV_MUNI,Invesco,"national municipal, leveraged",IQI,Invesco Quality Municipal Income Trust,2016-01-04,2026-12-31,False,True,XIQIX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.987
+INV_MUNI,Invesco,"national municipal, leveraged",VGM,Invesco Trust for Investment Grade Municipals,2016-01-04,2026-12-31,False,True,XVGMX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.989
+INV_MUNI,Invesco,"national municipal, leveraged",IIM,Invesco Value Municipal Income Trust,2016-01-04,2026-12-31,False,True,XIIMX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.988
+EV_MUNI,Eaton Vance,national municipal,EIM,Eaton Vance Municipal Bond Fund,2016-01-04,2026-12-31,False,True,XEIMX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.971
+EV_MUNI,Eaton Vance,national municipal,EVN,Eaton Vance Municipal Income Trust,2016-01-04,2026-12-31,False,True,XEVNX,2015-01-02,,120,118,2017-01-03,2026-12-31,0.971
+EV_MUNI,Eaton Vance,national municipal,EOT,Eaton Vance National Municipal Opportunities Trust,2016-01-04,2026-12-31,False,True,XEOTX,2015-01-02,,131,131,2016-01-04,2026-12-31,0.969
+EV_MUNI,Eaton Vance,national municipal,EIV,EATON VANCE MUNICIPAL BOND FUND II,2016-01-04,2019-03-22,True,False,,,,0,0,,,
+EV_MUNI,Eaton Vance,national municipal,ETX,Eaton Vance Municipal Income 2028 Term Trust,2016-01-04,2026-12-31,False,True,XETTX,2015-01-02,name,118,0,2016-01-04,2026-12-31,0.956
+EV_CA,Eaton Vance,California municipal,EVM,Eaton Vance California Municipal Bond Fund,2016-01-04,2025-10-24,True,False,,,,0,0,,,
+EV_CA,Eaton Vance,California municipal,CEV,Eaton Vance California Municipal Income Trust,2016-01-04,2026-12-31,False,True,XCEVX,2015-01-02,,0,0,,,
+EV_CA,Eaton Vance,California municipal,EIA,EATON VANCE CALIFORNIA MUNICIPAL BOND FUND II,2016-01-04,2018-12-14,True,False,,,,0,0,,,
+EV_NY,Eaton Vance,New York municipal,ENX,Eaton Vance New York Municipal Bond Fund,2016-01-04,2025-10-24,True,False,,,,0,0,,,
+EV_NY,Eaton Vance,New York municipal,EVY,EATON VANCE NEW YORK MUNICIPAL INCOME TRUST,2016-01-04,2021-08-20,True,False,,,,0,0,,,
+EV_NY,Eaton Vance,New York municipal,NYH,EATON VANCE NEW YORK MUNICIPAL BOND FUND II,2016-01-04,2018-12-14,True,False,,,,0,0,,,
+EV_MA,Eaton Vance,Massachusetts municipal,MAB,EATON VANCE MASSACHUSETTS MUNICIPAL BOND FUND,2016-01-04,2018-12-14,True,False,,,,0,0,,,
+EV_MA,Eaton Vance,Massachusetts municipal,MMV,EATON VANCE MASSACHUSETTS MUNICIPAL INCOME TRUST,2016-01-04,2019-01-18,True,False,,,,0,0,,,
+EV_MI,Eaton Vance,Michigan municipal,MIW,EATON VANCE MICHIGAN MUNICIPAL BOND FUND,2016-01-04,2018-12-14,True,False,,,,0,0,,,
+EV_MI,Eaton Vance,Michigan municipal,EMI,EATON VANCE MICHIGAN MUNICIPAL INCOME TRUST,2016-01-04,2018-12-14,True,False,,,,0,0,,,
+EV_NJ,Eaton Vance,New Jersey municipal,EMJ,EATON VANCE NEW JERSEY MUNICIPAL BOND FUND,2016-01-04,2019-01-18,True,False,,,,0,0,,,
+EV_NJ,Eaton Vance,New Jersey municipal,EVJ,EATON VANCE NEW JERSEY MUNICIPAL INCOME TRUST,2016-01-04,2019-02-22,True,False,,,,0,0,,,
+EV_OH,Eaton Vance,Ohio municipal,EIO,EATON VANCE OHIO MUNICIPAL BOND FUND,2016-01-04,2019-01-18,True,False,,,,0,0,,,
+EV_OH,Eaton Vance,Ohio municipal,EVO,EATON VANCE OHIO MUNICIPAL INCOME TRUST,2016-01-04,2019-01-18,True,False,,,,0,0,,,
+EV_PA,Eaton Vance,Pennsylvania municipal,EIP,EATON VANCE PENNSYLVANIA MUNICIPAL BOND FUND,2016-01-04,2019-01-18,True,False,,,,0,0,,,
+EV_PA,Eaton Vance,Pennsylvania municipal,EVP,EATON VANCE PENNSYLVANIA MUNICIPAL INCOME TRUST,2016-01-04,2019-01-18,True,False,,,,0,0,,,
+PIM_MUNI,PIMCO,national municipal,PMF,PIMCO MUNICIPAL INCOME FUND,2016-01-04,2025-08-01,True,False,,,,0,0,,,
+PIM_MUNI,PIMCO,national municipal,PML,PIMCO MUNICIPAL INCOME FUND II,2016-01-04,2026-12-31,False,True,XPMLX,2015-01-02,,0,0,,,
+PIM_MUNI,PIMCO,national municipal,PMX,PIMCO MUNICIPAL INCOME FUND III,2016-01-04,2025-08-01,True,False,,,,0,0,,,
+PIM_CA,PIMCO,California municipal,PCQ,PIMCO CALIFORNIA MUNICIPAL INCOME FUND,2016-01-04,2026-12-31,False,True,XPCQX,2015-01-02,,0,0,,,
+PIM_CA,PIMCO,California municipal,PCK,PIMCO CALIFORNIA MUNICIPAL INCOME FUND II,2016-01-04,2025-08-01,True,False,,,,0,0,,,
+PIM_CA,PIMCO,California municipal,PZC,PIMCO CALIFORNIA MUNICIPAL INCOME FUND III,2016-01-04,2025-08-01,True,False,,,,0,0,,,
+PIM_NY,PIMCO,New York municipal,PNF,PIMCO NEW YORK MUNICIPAL INCOME FUND,2016-01-04,2025-08-01,True,False,,,,0,0,,,
+PIM_NY,PIMCO,New York municipal,PNI,PIMCO NEW YORK MUNICIPAL INCOME FUND II,2016-01-04,2026-12-31,False,True,XPNIX,2015-01-02,,0,0,,,
+PIM_NY,PIMCO,New York municipal,PYN,PIMCO NEW YORK MUNICIPAL INCOME FUND III,2016-01-04,2025-08-01,True,False,,,,0,0,,,
+MFS_MUNI,MFS,"national municipal, investment grade",MFM,MFS MUNICIPAL INCOME TRUST,2016-01-04,2026-12-31,False,True,XMFMX,2015-01-02,,77,77,2016-01-04,2026-07-31,0.974
+MFS_MUNI,MFS,"national municipal, investment grade",CXH,MFS INVESTMENT GRADE MUNICIPAL TRUST,2016-01-04,2026-06-05,True,True,XCXHX,2015-01-02,,77,77,2016-01-04,2026-07-31,0.974
+MFS_MUNI_HY,MFS,"national municipal, high yield",CXE,MFS HIGH INCOME MUNICIPAL TRUST,2016-01-04,2026-06-05,True,True,XCXEX,2015-01-02,,60,60,2020-04-01,2026-04-30,0.965
+MFS_MUNI_HY,MFS,"national municipal, high yield",CMU,MFS HIGH YIELD MUNICIPAL TRUST,2016-01-04,2026-06-05,True,True,XCMUX,2015-01-02,,60,60,2020-04-01,2026-04-30,0.965
+PUT_MUNI,Putnam,national municipal,PMM,PUTNAM MANAGED MUNICIPAL INCOME TRUST,2016-01-04,2026-12-31,False,True,XPMMX,2015-01-02,,96,96,2016-12-01,2026-12-31,0.978
+PUT_MUNI,Putnam,national municipal,PMO,PUTNAM MUNICIPAL OPPORTUNITIES TRUST,2016-01-04,2026-12-31,False,True,XPMOX,2015-01-02,,96,96,2016-12-01,2026-12-31,0.978
+BNY_MUNI,BNY Mellon,national municipal,DSM,"BNY MELLON STRATEGIC MUNICIPAL BOND FUND, INC.",2016-01-04,2026-12-31,False,True,XDSMX,2015-01-02,,95,95,2016-01-04,2026-12-31,0.981
+BNY_MUNI,BNY Mellon,national municipal,LEO,"BNY MELLON STRATEGIC MUNICIPALS, INC.",2016-01-04,2026-12-31,False,True,XLEOX,2015-01-02,,95,95,2016-01-04,2026-12-31,0.981
+BNY_MUNI,BNY Mellon,national municipal,DMF,"BNY MELLON MUNICIPAL INCOME, INC.",2016-01-04,2025-06-17,True,False,,,,0,0,,,
+PIO_MUNI_HY,Pioneer,"national municipal, high yield",MAV,"PIONEER MUNICIPAL HIGH INCOME ADVANTAGE FUND, INC.",2020-01-02,2025-08-22,True,False,,,,0,0,,,
+PIO_MUNI_HY,Pioneer,"national municipal, high yield",MHI,"PIONEER MUNICIPAL HIGH INCOME FUND, INC.",2016-01-04,2025-08-22,True,False,,,,0,0,,,
+PIO_MUNI_HY,Pioneer,"national municipal, high yield",MIO,"Pioneer Municipal High Income Opportunities Fund, Inc.",2021-08-06,2025-08-22,True,False,,,,0,0,,,
+DWS_MUNI,DWS,national municipal,KTF,DWS MUNICIPAL INCOME TRUST,2016-01-04,2026-11-13,True,False,,,,0,0,,,
+DWS_MUNI,DWS,national municipal,KSM,DWS STRATEGIC MUNICIPAL INCOME TRUST,2016-01-04,2024-11-13,True,False,,,,0,0,,,
+WA_MUNI,Western Asset,national municipal,MMU,WESTERN ASSET MANAGED MUNICIPALS FUND INC.,2016-01-04,2026-12-31,False,True,XMMUX,2015-01-02,,0,0,,,
+WA_MUNI,Western Asset,national municipal,MNP,WESTERN ASSET MUNICIPAL PARTNERS FUND INC.,2016-01-04,2023-10-13,True,False,,,,0,0,,,
+RIV_MUNI,RiverNorth,national municipal (term funds),RMI,"RiverNorth Opportunistic Municipal Income Fund, Inc.",2018-10-26,2026-12-31,False,True,XRMIX,2018-12-11,prospectus (hand list),77,0,2020-08-03,2026-12-31,0.963
+RIV_MUNI,RiverNorth,national municipal (term funds),RMM,"RiverNorth Managed Duration Municipal Income Fund, Inc.",2019-07-26,2026-12-31,False,True,XRMMX,2019-08-07,prospectus (hand list),65,0,2020-08-03,2026-12-31,0.968
+RIV_MUNI,RiverNorth,national municipal (term funds),RFM,"RiverNorth Flexible Municipal Income Fund, Inc.",2020-03-27,2026-12-31,False,True,XRFMX,2020-03-27,prospectus (hand list),68,0,2021-05-03,2026-12-31,0.976
+RIV_MUNI,RiverNorth,national municipal (term funds),RMMZ,"RiverNorth Managed Duration Municipal Income Fund II, Inc.",2022-02-11,2026-12-31,False,True,XRMZX,2025-01-10,prospectus (hand list),12,0,2026-01-02,2026-12-31,0.986
+RIV_MUNI,RiverNorth,national municipal (term funds),RFMZ,"RiverNorth Flexible Municipal Income Fund II, Inc.",2021-02-24,2026-12-31,False,True,XRFZX,2021-03-02,prospectus (hand list),58,0,2022-03-01,2026-12-31,0.969
+PIM_MULTI,PIMCO,multi-sector income,PDI,PIMCO Dynamic Income Fund,2016-01-04,2026-12-31,False,True,XPDIX,2015-01-02,,35,35,2021-04-01,2026-12-31,0.957
+PIM_MULTI,PIMCO,multi-sector income,PCI,PIMCO Dynamic Credit & Mortgage Income Fund,2016-01-04,2021-12-10,True,False,,,,0,0,,,
+PIM_MULTI,PIMCO,multi-sector income,PKO,PIMCO Income Opportunity Fund,2016-01-04,2021-12-10,True,False,,,,0,0,,,
+PIM_MULTI,PIMCO,multi-sector income,PDO,PIMCO Dynamic Income Opportunities Fund,2021-01-27,2026-12-31,False,True,XPDOX,2021-02-02,prospectus (hand list),22,0,2022-06-01,2026-12-31,0.927
+PIM_MULTI,PIMCO,multi-sector income,PAXS,PIMCO Access Income Fund,2022-01-27,2026-12-31,False,True,XPAAX,2025-01-10,prospectus (hand list),8,0,2026-04-01,2026-12-31,0.926
+PIM_MULTI,PIMCO,multi-sector income,PDX,PIMCO Dynamic Income Strategy Fund,2023-11-21,2026-12-31,False,True,XPDDX,2025-01-29,,0,0,,,
+PIM_MULTI,PIMCO,multi-sector income,PTY,PIMCO CORPORATE & INCOME OPPORTUNITY FUND,2016-01-04,2026-12-31,False,True,XPTYX,2015-01-02,,83,83,2019-02-01,2026-12-31,0.958
+PIM_MULTI,PIMCO,multi-sector income,PCN,PIMCO CORPORATE & INCOME STRATEGY FUND,2016-01-04,2026-12-31,False,True,XPCNX,2015-01-02,,105,105,2016-09-01,2026-12-31,0.965
+PIM_MULTI,PIMCO,multi-sector income,PHK,PIMCO HIGH INCOME FUND,2016-01-04,2026-12-31,False,True,XPHKX,2015-01-02,,42,43,2016-09-01,2026-12-31,0.931
+PIM_MULTI,PIMCO,multi-sector income,PFL,PIMCO INCOME STRATEGY FUND,2016-01-04,2026-12-31,False,True,XPFLX,2015-01-02,,103,106,2016-01-04,2026-10-30,0.959
+PIM_MULTI,PIMCO,multi-sector income,PFN,PIMCO Income Strategy Fund II,2016-01-04,2026-12-31,False,True,XPFNX,2015-01-02,,109,109,2016-01-04,2026-12-31,0.958
+BLK_LOAN,BlackRock,senior loans,FRA,"BLACKROCK FLOATING RATE INCOME STRATEGIES FUND, INC.",2016-01-04,2026-12-31,False,True,XFRAX,2015-01-02,,90,90,2016-01-04,2026-04-30,0.968
+BLK_LOAN,BlackRock,senior loans,BGT,BLACKROCK FLOATING RATE INCOME TRUST,2016-01-04,2026-12-31,False,True,XBGTX,2015-01-02,,90,90,2016-01-04,2026-04-30,0.968
+BLK_HY,BlackRock,below-investment-grade corporate credit,HYT,"BLACKROCK CORPORATE HIGH YIELD FUND, INC.",2016-01-04,2026-12-31,False,True,XHYTX,2015-01-02,,12,12,2020-04-01,2021-03-31,0.927
+BLK_HY,BlackRock,below-investment-grade corporate credit,DSU,"BLACKROCK DEBT STRATEGIES FUND, INC.",2016-01-04,2026-12-31,False,True,XDSUX,2015-01-02,,12,12,2020-04-01,2021-03-31,0.927
+BLK_IG,BlackRock,investment-grade bonds,BHK,BLACKROCK CORE BOND TRUST,2016-01-04,2026-12-31,False,True,XBHKX,2015-01-02,,37,37,2017-04-03,2024-11-29,0.922
+BLK_IG,BlackRock,investment-grade bonds,BTZ,BLACKROCK CREDIT ALLOCATION INCOME TRUST,2016-01-04,2026-12-31,False,True,XBTZX,2015-01-02,,37,37,2017-04-03,2024-11-29,0.922
+BLK_MULTI,BlackRock,multi-sector / limited duration income,BLW,BLACKROCK Ltd DURATION INCOME TRUST,2016-01-04,2026-12-31,False,True,XBLWX,2015-01-02,,52,52,2016-01-04,2026-12-31,0.934
+BLK_MULTI,BlackRock,multi-sector / limited duration income,BIT,BlackRock Multi-Sector Income Trust,2016-01-04,2026-12-31,False,True,XBITX,2015-01-02,,52,52,2016-01-04,2026-12-31,0.934
+EV_LOAN,Eaton Vance,senior loans,EFR,Eaton Vance Senior Floating-Rate Trust,2016-01-04,2026-12-31,False,True,XEFRX,2015-01-02,,101,101,2016-01-04,2026-04-30,0.973
+EV_LOAN,Eaton Vance,senior loans,EFT,Eaton Vance Floating-Rate Income Trust,2016-01-04,2026-12-31,False,True,XEFTX,2015-01-02,,101,101,2016-01-04,2026-04-30,0.969
+EV_LOAN,Eaton Vance,senior loans,EVF,Eaton Vance Senior Income Trust,2016-01-04,2026-12-31,False,True,XEVFX,2015-01-02,,40,40,2019-02-01,2026-04-30,0.962
+EV_LOAN,Eaton Vance,senior loans,EFF,Eaton Vance Floating-Rate Income Plus Fund,2016-01-04,2021-06-18,True,False,,,,0,0,,,
+EV_LOAN,Eaton Vance,senior loans,EFL,Eaton Vance Floating-Rate 2022 Target Term Trust,2017-07-27,2022-10-25,True,False,,,name,0,0,,,
+EV_SHORT,Eaton Vance,short / limited duration multi-sector,EVV,Eaton Vance Ltd Duration Income Fund,2016-01-04,2026-12-31,False,True,XEVVX,2015-01-02,,3,3,2026-10-01,2026-12-31,0.902
+EV_SHORT,Eaton Vance,short / limited duration multi-sector,EVG,Eaton Vance Short Duration Diversified Income Fund,2016-01-04,2026-12-31,False,True,XEVGX,2015-01-02,,3,3,2026-10-01,2026-12-31,0.902
+NUV_LOAN,Nuveen,senior loans,JFR,NUVEEN FLOATING RATE INCOME FUND,2022-01-03,2026-12-31,False,True,XJFRX,2015-01-02,,46,46,2016-01-04,2023-12-29,0.958
+NUV_LOAN,Nuveen,senior loans,JRO,Nuveen Floating Rate Income Opportunity Fund,2016-01-04,2023-07-28,True,False,,,,0,0,,,
+NUV_LOAN,Nuveen,senior loans,NSL,NUVEEN SENIOR INCOME FUND,2016-01-04,2023-07-28,True,False,,,,0,0,,,
+NUV_LOAN,Nuveen,senior loans,JSD,Nuveen Short Duration Credit Opportunities Fund,2016-01-04,2023-07-28,True,False,,,,0,0,,,
+NUV_LOAN,Nuveen,senior loans,JQC,Nuveen Credit Strategies Income Fund,2016-01-04,2026-12-31,False,True,XJQCX,2015-01-02,,46,46,2016-01-04,2023-12-29,0.958
+NUV_PREF,Nuveen,preferred securities,JPC,Nuveen Preferred & Income Opportunities Fund,2016-01-04,2026-12-31,False,True,XJPCX,2015-01-02,,8,0,2026-05-01,2026-12-31,0.951
+NUV_PREF,Nuveen,preferred securities,JPS,Nuveen Preferred & Income Securities Fund,2016-01-04,2023-11-03,True,False,,,,0,0,,,
+NUV_PREF,Nuveen,preferred securities,JPI,Nuveen Preferred Securities & Income Opportunities Fund,2016-01-04,2025-09-19,True,False,,,name,0,0,,,
+NUV_PREF,Nuveen,preferred securities,JPT,Nuveen Preferred & Income Fund,2017-01-27,2023-11-03,True,False,,,name,0,0,,,
+NUV_PREF,Nuveen,preferred securities,NPFD,Nuveen Variable Rate Preferred & Income Fund,2021-12-16,2026-12-31,False,True,XNPFX,2025-01-10,prospectus (hand list),8,0,2026-05-01,2026-12-31,0.951
+NUV_HY_TERM,Nuveen,high-yield target term funds,JHY,Nuveen High Income 2020 Target Term Fund,2016-01-04,2020-10-26,True,False,,,name,0,0,,,
+NUV_HY_TERM,Nuveen,high-yield target term funds,JHA,Nuveen High Income December 2018 Target Term Fund,2016-01-04,2018-11-26,True,False,,,name,0,0,,,
+NUV_HY_TERM,Nuveen,high-yield target term funds,JHD,Nuveen High Income December 2019 Target Term Fund,2016-05-11,2019-11-22,True,False,,,name,0,0,,,
+NUV_HY_TERM,Nuveen,high-yield target term funds,JHB,Nuveen Corporate Income November 2021 Target Term Fund,2016-08-24,2021-10-26,True,False,,,name,0,0,,,
+NUV_HY_TERM,Nuveen,high-yield target term funds,JHAA,Nuveen Corporate Income 2023 Target Term Fund,2018-12-19,2023-11-24,True,False,,,name,0,0,,,
+NUV_HY_TERM,Nuveen,high-yield target term funds,JCO,Nuveen Credit Opportunities 2022 Target Term Fund,2017-03-29,2022-05-25,True,False,,,name,0,0,,,
+NUV_TXMUNI,Nuveen,taxable municipal,NBB,Nuveen Taxable Municipal Income Fund,2016-01-04,2026-12-31,False,True,XNBBX,2015-01-02,,0,0,,,
+NUV_TXMUNI,Nuveen,taxable municipal,NBD,Nuveen Build America Bond Opportunity Fund,2016-01-04,2018-11-16,True,False,,,,0,0,,,
+INV_LOAN,Invesco,senior loans,VVR,Invesco Senior Income Trust,2016-01-04,2026-12-31,False,True,XVVRX,2015-01-02,,0,0,,,
+INV_LOAN,Invesco,senior loans,VTA,Invesco Dynamic Credit Opportunities Fund,2016-01-04,2021-10-28,True,False,,,,0,0,,,
+INV_HY_TERM,Invesco,high-income target term funds,IHIT,INVESCO HIGH INCOME 2023 TARGET TERM FUND,2016-11-23,2023-11-27,True,False,,,name,0,0,,,
+INV_HY_TERM,Invesco,high-income target term funds,IHTA,Invesco High Income 2024 Target Term Fund,2017-11-30,2024-11-25,True,False,,,name,0,0,,,
+WA_HY,Western Asset,high yield,HIX,WESTERN ASSET HIGH INCOME FUND II INC.,2016-01-04,2026-12-31,False,True,XHGIX,2015-01-02,,101,63,2016-01-04,2026-04-30,0.954
+WA_HY,Western Asset,high yield,HIO,WESTERN ASSET HIGH INCOME OPPORTUNITY FUND INC.,2016-01-04,2026-12-31,False,True,XHIOX,2015-01-02,,81,63,2016-01-04,2024-11-29,0.954
+WA_HY,Western Asset,high yield,HYI,Western Asset High Yield Opportunity Fund Inc.,2016-01-04,2026-12-31,False,True,XHYIX,2015-01-02,name,113,0,2016-01-04,2026-04-30,0.963
+WA_IG,Western Asset,investment-grade corporate,PAI,Western Asset Investment Grade Income Fund Inc.,2016-01-04,2026-12-31,False,True,XPAIX,2015-01-02,,132,17,2016-01-04,2026-12-31,0.97
+WA_IG,Western Asset,investment-grade corporate,IGI,Western Asset Investment Grade Opportunity Trust Inc.,2016-01-04,2026-12-31,False,True,XIGIX,2015-01-02,name,132,0,2016-01-04,2026-12-31,0.969
+WA_IG,Western Asset,investment-grade corporate,WEA,WESTERN ASSET PREMIER BOND FUND,2016-01-04,2026-12-31,False,True,XWEAX,2015-01-02,,22,17,2020-04-01,2026-12-31,0.915
+WA_TIPS,Western Asset,inflation-linked,WIA,WESTERN ASSET INFLATION-LINKED INCOME FUND,2016-01-04,2026-12-31,False,True,XWIAX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.981
+WA_TIPS,Western Asset,inflation-linked,WIW,WESTERN ASSET INFLATION-LINKED OPPORTUNITIES & INCOME FUND,2016-01-04,2026-12-31,False,True,XWIWX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.981
+CS_HY,Credit Suisse,high yield,CIK,"CREDIT SUISSE ASSET MANAGEMENT INCOME FUND, INC.",2016-01-04,2026-12-31,False,True,XCIKX,2015-01-02,,13,13,2020-04-01,2021-04-30,0.968
+CS_HY,Credit Suisse,high yield,DHY,CREDIT SUISSE HIGH YIELD BOND FUND,2016-01-04,2026-12-31,False,True,XDHYX,2015-01-02,,13,13,2020-04-01,2021-04-30,0.968
+PGIM_HY,PGIM,high yield,ISD,"PGIM High Yield Bond Fund, Inc.",2016-01-04,2026-12-31,False,True,XISDX,2015-01-02,,112,85,2016-01-04,2026-12-31,0.96
+PGIM_HY,PGIM,high yield,GHY,"PGIM Global High Yield Fund, Inc.",2016-01-04,2026-12-31,False,True,XGHYX,2015-01-02,,84,85,2016-01-04,2026-12-31,0.94
+PGIM_HY,PGIM,high yield,SDHY,PGIM Short Duration High Yield Opportunities Fund,2020-11-25,2026-12-31,False,True,XSDHX,2020-11-27,prospectus (hand list),58,0,2022-03-01,2026-12-31,0.954
+DL_MULTI,DoubleLine,multi-sector credit,DSL,DoubleLine Income Solutions Fund,2016-01-04,2026-12-31,False,True,XDSLX,2015-01-02,,0,0,,,
+DL_MULTI,DoubleLine,multi-sector credit,DLY,DoubleLine Yield Opportunities Fund,2020-02-26,2026-12-31,False,False,,,prospectus (hand list),0,0,,,
+BX_CREDIT,Blackstone,senior loans / credit,BSL,Blackstone Senior Floating Rate 2027 Term Fund,2016-01-04,2026-12-31,False,True,XBSLX,2015-01-02,name,65,0,2020-04-01,2026-12-31,0.941
+BX_CREDIT,Blackstone,senior loans / credit,BGB,Blackstone Strategic Credit 2027 Term Fund,2016-01-04,2026-12-31,False,True,XBGBX,2015-01-02,name,80,0,2016-01-04,2026-12-31,0.954
+BX_CREDIT,Blackstone,senior loans / credit,BGX,Blackstone Long-Short Credit Income Fund,2016-01-04,2026-12-31,False,True,XXBGX,2015-01-02,,86,0,2016-01-04,2026-12-31,0.957
+APO_CREDIT,Apollo,senior loans / credit,AFT,Apollo Senior Floating Rate Fund Inc.,2016-01-04,2024-07-19,True,False,,,,0,0,,,
+APO_CREDIT,Apollo,senior loans / credit,AIF,Apollo Tactical Income Fund Inc.,2016-01-04,2024-07-19,True,False,,,,0,0,,,
+PIO_HY,Pioneer,high yield,PHT,"PIONEER HIGH INCOME FUND, INC.",2016-01-04,2025-09-25,True,False,,,,0,0,,,
+PIO_HY,Pioneer,high yield,HNW,"Pioneer Diversified High Income Fund, Inc.",2016-01-04,2025-09-25,True,False,,,,0,0,,,
+MFS_MULTI,MFS,multi-sector income,MCR,MFS CHARTER INCOME TRUST,2016-01-04,2026-06-18,True,False,,,,0,0,,,
+MFS_MULTI,MFS,multi-sector income,MMT,MFS MULTIMARKET INCOME TRUST,2016-01-04,2026-12-31,False,True,XMMTX,2015-01-02,,0,0,,,
+MFS_GOV,MFS,government / high-grade intermediate,MIN,MFS INTERMEDIATE INCOME TRUST,2016-01-04,2026-12-31,False,True,XMINX,2015-01-02,,0,0,,,
+MFS_GOV,MFS,government / high-grade intermediate,MGF,MFS GOVERNMENT MARKETS INCOME TRUST,2016-01-04,2026-12-31,False,True,XMGFX,2015-01-02,,0,0,,,
+PUT_MULTI,Putnam,multi-sector income,PIM,PUTNAM MASTER INTERMEDIATE INCOME TRUST,2016-01-04,2026-12-31,False,True,XPIMX,2015-01-02,,42,42,2016-01-04,2024-10-31,0.95
+PUT_MULTI,Putnam,multi-sector income,PPT,PUTNAM PREMIER INCOME TRUST,2016-01-04,2026-12-31,False,True,XPPTX,2015-01-02,,42,42,2016-01-04,2024-10-31,0.95
+DWS_MULTI,Deutsche,multi-sector income,KMM,DEUTSCHE MULTI-MARKET INCOME TRUST,2016-01-04,2018-11-09,True,False,,,,0,0,,,
+DWS_MULTI,Deutsche,multi-sector income,KST,DEUTSCHE STRATEGIC INCOME TRUST,2016-01-04,2018-11-09,True,False,,,,0,0,,,
+AO_FIN,Angel Oak,financials debt (term funds),FINS,Angel Oak Financial Strategies Income Term Trust,2019-05-29,2026-12-31,False,True,XFINX,2019-06-18,name,0,0,,,
+AO_FIN,Angel Oak,financials debt (term funds),DYFN,Angel Oak Dynamic Financial Strategies Income Term Trust,2020-06-26,2022-07-29,True,False,,,name,0,0,,,
+VIR_EMD,Virtus Stone Harbor,emerging markets debt,EDF,Virtus Stone Harbor Emerging Markets Income Fund,2016-01-04,2026-12-31,False,True,XEDFX,2015-01-02,,0,0,,,
+VIR_EMD,Virtus Stone Harbor,emerging markets debt,EDI,Virtus Stone Harbor Emerging Markets Total Income Fund,2016-01-04,2023-12-15,True,False,,,,0,0,,,
+JH_PREF,John Hancock,preferred,HPI,JOHN HANCOCK PREFERRED INCOME FUND,2016-01-04,2026-12-31,False,True,XHPIX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.994
+JH_PREF,John Hancock,preferred,HPF,JOHN HANCOCK PREFERRED INCOME FUND II,2016-01-04,2026-12-31,False,True,XHPFX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.996
+JH_PREF,John Hancock,preferred,HPS,JOHN HANCOCK PREFERRED INCOME FUND III,2016-01-04,2026-12-31,False,True,XHPSX,2015-01-02,,120,120,2016-01-04,2026-12-31,0.993
+JH_DIV,John Hancock,"dividend equity, preferred and utilities",PDT,JOHN HANCOCK PREMIUM DIVIDEND FUND,2016-01-04,2026-12-31,False,True,XPDTX,2015-01-02,,120,120,2016-01-04,2026-12-31,0.978
+JH_DIV,John Hancock,"dividend equity, preferred and utilities",HTD,JOHN HANCOCK TAX-ADVANTAGED DIVIDEND INCOME FUND,2016-01-04,2026-12-31,False,True,XHTDX,2015-01-02,,120,120,2016-01-04,2026-12-31,0.978
+FC_PREF,Flaherty & Crumrine,preferred,PFD,FLAHERTY & CRUMRINE PREFERRED & INCOME FUND INC,2016-01-04,2026-12-31,False,True,XPFDX,2015-01-02,,78,78,2020-07-01,2026-12-31,0.993
+FC_PREF,Flaherty & Crumrine,preferred,PFO,Flaherty & Crumrine PREFERRED & INCOME OPPORTUNITY FUND INC,2016-01-04,2026-12-31,False,True,XPFOX,2015-01-02,,78,78,2020-07-01,2026-12-31,0.992
+FC_PREF,Flaherty & Crumrine,preferred,FFC,Flaherty & Crumrine PREFERRED & INCOME SECURITIES FUND INC,2016-01-04,2026-12-31,False,True,XFFCX,2015-01-02,,78,78,2020-07-01,2026-12-31,0.996
+FC_PREF,Flaherty & Crumrine,preferred,FLC,FLAHERTY & CRUMRINE TOTAL RETURN FUND INC,2016-01-04,2026-12-31,False,True,XFLCX,2015-01-02,,78,78,2020-07-01,2026-12-31,0.994
+CNS_PREF,Cohen & Steers,preferred,PSF,"Cohen & Steers Select Preferred & Income Fund, Inc.",2016-01-04,2026-12-31,False,True,XPSFX,2015-01-02,,100,100,2016-01-04,2026-12-31,0.98
+CNS_PREF,Cohen & Steers,preferred,LDP,"Cohen & Steers Ltd Duration Preferred & Income Fund, Inc.",2016-01-04,2026-12-31,False,True,XLDPX,2015-01-02,,100,100,2016-01-04,2026-12-31,0.954
+CNS_PREF,Cohen & Steers,preferred,PTA,Cohen & Steers Tax-Advantaged Preferred Securities & Income Fund,2020-10-28,2026-12-31,False,True,XPTAX,2020-10-29,prospectus (hand list),59,0,2022-02-01,2026-12-31,0.963
+CAL_CONV,Calamos,convertible and high income,CHI,CALAMOS CONVERTIBLE OPPORTUNITIES & INCOME FUND,2016-01-04,2026-12-31,False,True,XCHIX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.995
+CAL_CONV,Calamos,convertible and high income,CHY,CALAMOS CONVERTIBLE & HIGH INCOME FUND,2016-01-04,2026-12-31,False,True,XCHYX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.996
+CAL_CONV,Calamos,convertible and high income,CCD,Calamos Dynamic Convertible & Income Fund,2016-01-04,2026-12-31,False,True,XCCDX,2015-04-01,,129,129,2016-04-01,2026-12-31,0.992
+CAL_GLOBAL,Calamos,global total return,CHW,Calamos Global Dynamic Income Fund,2016-01-04,2026-12-31,False,True,XCHWX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.995
+CAL_GLOBAL,Calamos,global total return,CGO,CALAMOS GLOBAL TOTAL RETURN FUND,2016-01-04,2026-12-31,False,True,XCGOX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.995
+VIR_CONV,Virtus,convertible and income,NCV,Virtus Convertible & Income Fund,2016-01-04,2026-12-31,False,True,XNCVX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.989
+VIR_CONV,Virtus,convertible and income,NCZ,Virtus Convertible & Income Fund II,2016-01-04,2026-12-31,False,True,XNCZX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.989
+VIR_CONV,Virtus,convertible and income,CBH,Virtus Convertible & Income 2024 Target Term Fund,2017-06-28,2024-08-26,True,False,,,name,0,0,,,
+GAB_CONV,"Gabelli (Bancroft, Ellsworth)",convertible,BCV,BANCROFT FUND LTD,2016-01-04,2026-12-31,False,True,XBCVX,2015-01-02,,121,121,2016-12-01,2026-12-31,0.985
+GAB_CONV,"Gabelli (Bancroft, Ellsworth)",convertible,ECF,ELLSWORTH GROWTH & INCOME FUND LTD,2016-01-04,2026-12-31,False,True,XECFX,2015-01-02,,121,121,2016-12-01,2026-12-31,0.985
+EV_OPT_US,Eaton Vance,US equity option income,ETB,Eaton Vance Tax-Managed Buy-Write Income Fund,2016-01-04,2026-12-31,False,True,XETBX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.966
+EV_OPT_US,Eaton Vance,US equity option income,ETV,Eaton Vance Tax-Managed Buy-Write Opportunities Fund,2016-01-04,2026-12-31,False,True,XETVX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.972
+EV_OPT_US,Eaton Vance,US equity option income,EXD,Eaton Vance Tax-Managed Buy-Write Strategy Fund,2016-01-04,2023-04-14,True,False,,,,0,0,,,
+EV_OPT_US,Eaton Vance,US equity option income,EOI,Eaton Vance Enhanced Equity Income Fund,2016-01-04,2026-12-31,False,True,XEOIX,2015-01-02,,124,124,2016-01-04,2026-12-31,0.984
+EV_OPT_US,Eaton Vance,US equity option income,EOS,Eaton Vance Enhanced Equity Income Fund II,2016-01-04,2026-12-31,False,True,XEOSX,2015-01-02,,120,120,2016-01-04,2026-11-30,0.961
+EV_OPT_US,Eaton Vance,US equity option income,ETY,Eaton Vance Tax-Managed Diversified Equity Income Fund,2016-01-04,2026-12-31,False,True,XETYX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.988
+EV_OPT_US,Eaton Vance,US equity option income,ETJ,Eaton Vance Risk-Managed Diversified Equity Income Fund,2016-01-04,2026-12-31,False,True,XETJX,2015-01-02,,108,108,2016-01-04,2026-12-31,0.949
+EV_OPT_GL,Eaton Vance,global equity option income,ETW,Eaton Vance Tax-Managed Global Buy-Write Opportunities Fund,2016-01-04,2026-12-31,False,True,XETWX,2015-01-02,,131,131,2016-01-04,2026-11-30,0.972
+EV_OPT_GL,Eaton Vance,global equity option income,EXG,Eaton Vance Tax-Managed Global Diversified Equity Income Fund,2016-01-04,2026-12-31,False,True,XEXGX,2015-01-02,,131,131,2016-01-04,2026-11-30,0.972
+EV_TAXADV,Eaton Vance,tax-advantaged global dividend,ETG,Eaton Vance Tax-Advantaged Global Dividend Income Fund,2016-01-04,2026-12-31,False,True,XETGX,2015-01-02,,125,125,2016-01-04,2026-12-31,0.993
+EV_TAXADV,Eaton Vance,tax-advantaged global dividend,ETO,Eaton Vance Tax-Advantaged Global Dividend Opportunities Fund,2016-01-04,2026-12-31,False,True,XETOX,2015-01-02,,125,125,2016-01-04,2026-12-31,0.993
+BLK_OPT_US,BlackRock,US equity option income,BDJ,BlackRock Enhanced Equity Dividend Trust,2016-01-04,2026-12-31,False,True,XBDJX,2015-01-02,,75,75,2016-01-04,2023-10-31,0.951
+BLK_OPT_US,BlackRock,US equity option income,CII,"BLACKROCK ENHANCED CAPITAL & INCOME FUND, INC.",2016-01-04,2026-12-31,False,True,XCIIX,2015-01-02,,75,75,2016-01-04,2023-10-31,0.951
+BLK_OPT_GL,BlackRock,global / international equity option income,BOE,BlackRock Enhanced Global Dividend Trust,2016-01-04,2026-12-31,False,True,XBOEX,2015-01-02,,104,104,2016-01-04,2025-12-31,0.939
+BLK_OPT_GL,BlackRock,global / international equity option income,BGY,BlackRock Enhanced International Dividend Trust,2016-01-04,2026-12-31,False,True,XBGYX,2015-01-02,,104,104,2016-01-04,2025-12-31,0.939
+BLK_RES,BlackRock,energy and resources option income,BGR,BlackRock Energy & Resources Trust,2016-01-04,2026-12-31,False,True,XBGRX,2015-01-02,,24,24,2020-04-01,2023-06-30,0.931
+BLK_RES,BlackRock,energy and resources option income,BCX,BlackRock Resources & Commodities Strategy Trust,2016-01-04,2026-12-31,False,True,XBCRX,2015-01-02,,24,24,2020-04-01,2023-06-30,0.931
+BLK_TECH,BlackRock,science and technology,BST,BlackRock Science & Technology Trust,2016-01-04,2026-12-31,False,True,XBSTX,2015-01-02,,12,0,2026-01-02,2026-12-31,0.934
+BLK_TECH,BlackRock,science and technology,BSTZ,BlackRock Science & Technology Term Trust,2019-06-26,2026-12-31,False,True,XBSZX,2025-01-10,name,12,0,2026-01-02,2026-12-31,0.934
+BLK_HEALTH,BlackRock,health sciences,BME,BlackRock Health Sciences Trust,2016-01-04,2026-12-31,False,True,XBMEX,2015-01-02,,6,0,2021-02-01,2026-04-30,0.905
+BLK_HEALTH,BlackRock,health sciences,BMEZ,BlackRock Health Sciences Term Trust,2020-01-29,2026-12-31,False,True,XBMZX,2020-02-03,name,6,0,2021-02-01,2026-04-30,0.905
+BLK_ALLOC,BlackRock,capital allocation term trusts,BCAT,BlackRock Capital Allocation Term Trust,2020-09-25,2026-12-31,False,False,,,name,0,0,,,
+BLK_ALLOC,BlackRock,capital allocation term trusts,ECAT,BlackRock ESG Capital Allocation Term Trust,2021-09-28,2026-12-31,False,True,XESGX,2025-01-10,name,0,0,,,
+NUV_OPT,Nuveen,S&P 500 option overwrite,BXMX,Nuveen S&P 500 BuyWrite Income Fund,2016-01-04,2026-03-27,True,False,,,,0,0,,,
+NUV_OPT,Nuveen,S&P 500 option overwrite,SPXX,Nuveen S&P 500 Dynamic Overwrite Fund,2016-01-04,2026-12-31,False,True,XSSPX,2015-02-24,,0,0,,,
+VOYA_OPT,Voya,global equity option income,IGD,Voya GLOBAL EQUITY DIVIDEND & PREMIUM OPPORTUNITY FUND,2016-01-04,2026-12-31,False,True,XIGDX,2015-01-02,,3,3,2026-10-01,2026-12-31,0.98
+VOYA_OPT,Voya,global equity option income,IGA,Voya Global Advantage & Premium Opportunity Fund,2016-01-04,2026-12-31,False,True,XIGAX,2025-01-29,,3,3,2026-10-01,2026-12-31,0.98
+ABR_DIV,abrdn (Alpine),dynamic dividend,AGD,abrdn Global Dynamic Dividend Fund,2016-01-04,2026-12-31,False,True,XAGDX,2015-01-02,,116,116,2016-01-04,2026-12-31,0.996
+ABR_DIV,abrdn (Alpine),dynamic dividend,AOD,abrdn Total Dynamic Dividend Fund,2016-01-04,2026-12-31,False,True,XAODX,2015-01-02,,116,116,2016-01-04,2026-12-31,0.996
+TEK_HC,abrdn (Tekla),healthcare equity,HQH,abrdn Healthcare Investors,2016-01-04,2026-12-31,False,True,XHQHX,2015-01-02,,131,131,2016-01-04,2026-11-30,0.983
+TEK_HC,abrdn (Tekla),healthcare equity,HQL,abrdn Life Sciences Investors,2016-01-04,2026-12-31,False,True,XHQLX,2015-01-02,,131,131,2016-01-04,2026-11-30,0.983
+TEK_HCI,abrdn (Tekla),"healthcare income, leveraged",THQ,abrdn Healthcare Opportunities Fund,2016-01-04,2026-12-31,False,True,XTHQX,2015-01-02,,104,104,2016-09-01,2025-07-31,0.958
+TEK_HCI,abrdn (Tekla),"healthcare income, leveraged",THW,abrdn World Healthcare Fund,2016-01-04,2026-12-31,False,True,XTHWX,2015-07-06,,104,104,2016-09-01,2025-07-31,0.958
+CLOUGH,Clough,global long/short equity,GLV,Clough Global Dividend & Income Fund,2016-01-04,2026-12-31,False,True,XGLVX,2015-01-02,,43,43,2016-01-04,2026-12-31,0.944
+CLOUGH,Clough,global long/short equity,GLQ,Clough Global Equity Fund,2016-01-04,2026-12-31,False,True,XGLQX,2015-01-02,,131,131,2016-01-04,2026-12-31,0.977
+CLOUGH,Clough,global long/short equity,GLO,Clough Global Opportunities Fund,2016-01-04,2026-12-31,False,True,XGLOX,2015-01-02,,131,131,2016-01-04,2026-12-31,0.983
+GAB_GOLD,Gabelli,gold and natural resources option income,GGN,"GAMCO Global Gold, Natural Resources & Income Trust",2016-10-24,2026-12-31,False,True,XGGNX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.977
+GAB_GOLD,Gabelli,gold and natural resources option income,GNT,"GAMCO Natural Resources, Gold & Income Trust",2016-01-04,2026-12-31,False,True,XGNTX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.977
+CORNER,Cornerstone,"US equity, managed distribution",CLM,"Cornerstone Strategic Investment Fund, Inc.",2016-01-04,2026-12-31,False,True,XCLMX,2015-01-02,,0,0,,,
+CORNER,Cornerstone,"US equity, managed distribution",CRF,CORNERSTONE TOTAL RETURN FUND INC,2016-01-04,2026-12-31,False,True,XCRFX,2015-01-02,,0,0,,,
+CNS_RE,Cohen & Steers,real estate,RQI,COHEN & STEERS QUALITY INCOME REALTY FUND INC,2016-01-04,2026-12-31,False,True,XRQIX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.993
+CNS_RE,Cohen & Steers,real estate,RFI,COHEN & STEERS TOTAL RETURN REALTY FUND INC,2016-01-04,2026-12-31,False,True,XRFIX,2015-01-02,,132,132,2016-01-04,2026-12-31,0.99
+CNS_RE,Cohen & Steers,real estate,RLTY,Cohen & Steers Real Estate Opportunities & Income Fund,2022-02-24,2026-12-31,False,True,XRLTX,2022-03-10,prospectus (hand list),46,0,2023-03-01,2026-12-31,0.987
+VIR_TR,Virtus,total return (equity and bonds),ZTR,Virtus Total Return Fund Inc.,2016-09-27,2026-12-31,False,True,XZTRX,2015-01-02,,0,0,,,
+VIR_TR,Virtus,total return (equity and bonds),ZF,Virtus Total Return Fund Inc.,2016-01-04,2019-11-15,True,False,,,,0,0,,,
+CB_MLP,ClearBridge,energy MLP,CEM,ClearBridge MLP & Midstream Fund Inc.,2016-01-04,2024-09-06,True,False,,,,0,0,,,
+CB_MLP,ClearBridge,energy MLP,CTR,ClearBridge MLP & Midstream Total Return Fund Inc.,2016-01-04,2024-09-06,True,False,,,,0,0,,,
+CB_MLP,ClearBridge,energy MLP,EMO,ClearBridge Energy Midstream Opportunity Fund Inc.,2016-01-04,2026-12-31,False,True,XEMOX,2015-01-02,,0,0,,,
+CB_MLP,ClearBridge,energy MLP,CBA,CLEARBRIDGE AMERICAN ENERGY MLP FUND INC.,2016-01-04,2018-11-16,True,False,,,,0,0,,,
+FT_MLP,First Trust,energy MLP,FEN,FIRST TRUST ENERGY INCOME & GROWTH FUND,2016-01-04,2024-05-03,True,False,,,,0,0,,,
+FT_MLP,First Trust,energy MLP,FIF,FIRST TRUST ENERGY INFRASTRUCTURE FUND,2016-01-04,2024-05-03,True,False,,,,0,0,,,
+FT_MLP,First Trust,energy MLP,FEI,FIRST TRUST MLP & ENERGY INCOME FUND,2016-01-04,2024-05-03,True,False,,,,0,0,,,
+FT_MLP,First Trust,energy MLP,FPL,FIRST TRUST NEW OPPORTUNITIES MLP & ENERGY FUND,2016-01-04,2024-05-03,True,False,,,,0,0,,,
+NUV_MLP,Nuveen,energy MLP,JMF,Nuveen Energy MLP Total Return Fund,2016-01-04,2020-05-04,True,False,,,,0,0,,,
+NUV_MLP,Nuveen,energy MLP,JMLP,Nuveen All Cap Energy MLP Opportunities Fund,2016-01-04,2020-05-04,True,False,,,,0,0,,,
+GS_MLP,Goldman Sachs,energy MLP,GER,GOLDMAN SACHS MLP & ENERGY RENAISSANCE FUND,2016-01-04,2023-07-05,True,False,,,,0,0,,,
+GS_MLP,Goldman Sachs,energy MLP,GMZ,Goldman Sachs MLP Income Opportunities Fund,2016-01-04,2020-09-25,True,False,,,,0,0,,,
+KA_MLP,Kayne Anderson,energy infrastructure,KYN,"Kayne Anderson Energy Infrastructure Fund, Inc.",2016-01-04,2026-12-31,False,True,XKYNX,2024-08-05,,0,0,,,
+KA_MLP,Kayne Anderson,energy infrastructure,KMF,"Kayne Anderson NextGen Energy & Infrastructure, Inc.",2016-01-04,2023-11-10,True,False,,,,0,0,,,

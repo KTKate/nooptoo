@@ -79,9 +79,10 @@ Protocol (pre-registered 2027-01-02):
   costs and after subtracting the benchmark.
 Results: see the end of this docstring (RESULTS), written after the confirmation was scored.
     python src/study226_sibling_cef.py bars | nav | navmap | navsearch | navmap | divs | sec | groups | coverage |
-                                       spread | navcheck | choice | freeze | frozen_choice | confirm
+                                       spread | navcheck | choice | freeze | frozen_choice | closecheck |
+                                       confirm | posthoc
 Output: results/study226_groups.csv, study226_nav_coverage.csv, study226_navcheck.csv, study226_choice.csv,
-        study226_frozen.json, study226_confirm.csv, study226_trades.csv, study226_by_year.csv;
+        study226_frozen.json, study226_confirm.csv, study226_trades.csv, study226_by_year.csv, study226_posthoc.csv;
         caches in data/local/sib226/
 RESULTS
 Data found (before any return):
@@ -121,8 +122,42 @@ Choice period (signals 2017-01 .. 2021-12, PRIMARY sample; results/study226_choi
   offering -1.65% (3); November-December +1.43% (89) against +1.40%; volatile NAV day +2.06% (133) against +1.18%.
   Survivorship check without NAV (price-only z, correlation 0.80 with the NAV-based z): funds with a NAV +1.40%
   (767 trades); all funds with bars +1.33% (1,224); funds dead today +1.39% (379); funds without a NAV +1.38% (363).
-Confirmation (signals 2022-01 .. 2026-12, scored once after the commit that froze E = 2.0, X = -0.5):
-  (filled in after the confirmation run)
+Confirmation (signals 2022-01 .. 2026-12, scored once on 2027-01-02 after commit ab8a8a8 froze E = 2.0, X = -0.5):
+  PASS on the three pre-registered tests. PRIMARY sample: 558 trades, 99 funds, 42 groups; gross +1.24%, siblings
+  -0.04%, costs 0.10%; net excess +1.17% (median +0.98%), t 9.41 clustered by entry month (needed above 2), win
+  rate 80%, 20.2 days held, 88% exit on z; positive in 5 of 5 years (needed 4). Book: 262 trades taken, 296
+  skipped, 52 a year, 4.3 positions open on average; $890 a year after costs, $1,407 a year after the benchmark
+  (needed $200). Stress costs (a full half-spread per side): +0.94%, t 7.65, $1,181 a year.
+  Against the fund-type average +0.58% (t 5.20); raw (gross - costs) +1.13% (t 3.56).
+  By year, net excess % / book $ after the benchmark / book $ after costs only: 2022 +2.15 / 3,012 / -495;
+  2023 +1.44 / 1,445 / 1,378; 2024 +0.70 / 1,007 / 1,563; 2025 +0.63 / 624 / 2,094; 2026 +0.88 / 941 / -93.
+  The excess per trade in 2024-2026 is about half that of 2017-2023, and the book loses money before the benchmark
+  in the two years in which closed-end funds fell (2022, 2026): the rule is long closed-end funds.
+  With flagged funds: 680 trades, +1.19%, t 10.49; term funds alone +1.08% (65), corporate-action windows +1.96% (39).
+  How the gap closes (mean, log %): -2.43 at the signal, -2.01 at the entry, -0.60 at the exit. Entry to exit: own
+  price +1.12, own NAV +0.50, sibling prices -0.16, sibling NAVs +0.49: the fund's own discount narrows by 0.62
+  and the siblings' discounts widen by 0.65; relative NAV change +0.01. So none of the closing is a relative NAV
+  loss, and about half of the excess is the siblings falling rather than the fund rising. The 58 trades that end
+  after 60 days lose 1.22% net (gap -1.02 at entry, -2.34 at exit).
+  Splits: municipal +1.03% (218), taxable +1.26% (340); distribution cut +1.61% (37) against +1.14%; rights
+  offering +0.96% (3); November-December +1.20% (94) against +1.17%; volatile NAV day +1.51% (100) against +1.10%;
+  no identified cause +1.15% (429).
+  Survivorship check without NAV (price-only z, correlation 0.81 with the NAV-based z): funds with a NAV +1.15%
+  (759 trades); all funds with bars +1.19% (946); funds dead today +1.22% (179); funds without a NAV +1.22% (164).
+Checks written and run after the confirmation (`posthoc`; they cannot change the verdict):
+  Closing cross: printed on 997 of the 1,116 entry and exit days, equal to the bar close on 993. Trades with a
+  cross on both days: 453, +1.10%, t 8.38 (identical at cross prices); with stress costs +0.90%; the 105 trades
+  with a day without a cross +1.47%. Entry one day later (close of D+2): +1.09%, t 9.72; the first day after the
+  entry alone earns +0.13%. Thirds by dollar volume: +1.09% / +1.30% / +1.13% (low to high); by half-spread:
+  +1.08% / +1.26% / +1.18%. 40 of 42 groups and 91 of 99 funds have a positive mean; without the best 5% of trades
+  +0.90%. Book against the fund-type average: $611 a year.
+Limits: NAV history exists only for funds alive in 2027-01 (56% of the funds trading in 2017); the price-only check
+  says dead funds behave the same, but it is not the tested signal. The benchmark is the other funds of the group,
+  not the market: the raw gain is smaller and negative in 2022 and 2026. On 11% of entry and exit days there was no
+  closing cross, so a closing-auction order may not have filled at the bar close. The book skips 53% of the signals
+  (five slots). Term funds outside the names come from a hand list typed from memory. NAV total returns of 2015
+  (used only for the eligibility test in 2016) lack distributions. Positions opened in December 2026 are closed at
+  the last bar (10 trades).
 """
 import glob
 import html
@@ -1362,6 +1397,102 @@ def cmd_confirm():
           "%d of %d  book $%.0f a year after costs, $%.0f a year after the benchmark"
           % (fr["E"], fr["X"], "PASS" if r["pass"] else "REJECT", r.n, 100 * r.net_mean, r.t_cl, r.years_pos, r.years,
              r.usd_yr, r.usd_x_yr))
+
+
+def cmd_posthoc():
+    """Checks written and run AFTER the confirmation was scored. They describe the confirmed result and cannot
+    change the verdict. Confirmation-period trades of the frozen setting, PRIMARY sample:
+    (1) closing-cross prints on every entry and exit day, and the result scored at those prices;
+    (2) the same trades entered one day later (close of D+2) and the excess earned on the first day alone;
+    (3) splits by 20-day median dollar volume and by quoted half-spread (terciles), by group;
+    (4) the book against the fund-type average."""
+    from concurrent.futures import ThreadPoolExecutor
+    P = load()
+    days, paf, pr = P["days"], P["pa"].ffill(), P["pr"]
+    T = pd.read_pickle(cpath("confirm_trades.pkl"))
+    T = T[T["sample"] == "primary"].reset_index(drop=True)
+    fn = cpath("official.parquet")
+    have = pd.read_parquet(fn) if os.path.exists(fn) else pd.DataFrame(columns=["ticker", "day", "cross"])
+    got = set(zip(have.ticker, have.day))
+    pairs = sorted((set(zip(T.ticker, T.entry.dt.strftime("%Y-%m-%d"))) | set(zip(T.ticker, T["exit"].dt.strftime("%Y-%m-%d")))) - got)
+
+    def one(x):
+        try:
+            return dict(ticker=x[0], day=x[1], cross=A._official(x[0], x[1], "close")[0])
+        except RuntimeError:
+            return dict(ticker=x[0], day=x[1], cross=np.nan)
+    for i in range(0, len(pairs), 200):
+        with ThreadPoolExecutor(3) as ex:
+            have = pd.concat([have, pd.DataFrame(list(ex.map(one, pairs[i:i + 200])))], ignore_index=True)
+        have.to_parquet(fn, index=False)
+        print("closing crosses", min(i + 200, len(pairs)), "/", len(pairs), flush=True)
+    off = dict(zip(zip(have.ticker, have.day), have.cross))
+    T["ce"] = [off.get((t, d.strftime("%Y-%m-%d")), np.nan) for t, d in zip(T.ticker, T.entry)]
+    T["cx"] = [off.get((t, d.strftime("%Y-%m-%d")), np.nan) for t, d in zip(T.ticker, T["exit"])]
+    T["be"] = [pr.at[d, t] for t, d in zip(T.ticker, T.entry)]
+    T["bx"] = [pr.ffill().at[d, t] for t, d in zip(T.ticker, T["exit"])]
+    both = T.ce.notna() & T.cx.notna()
+    T["net_cross"] = (1 + T.gross) * (T.cx / T.bx) / (T.ce / T.be) - 1 - T.bench - T.cost
+    rows = []
+
+    def add(lab, d, col="net"):
+        s_ = stats(d[col], d.month) if len(d) else dict(n=0, mean=np.nan, median=np.nan, t_cl=np.nan, win=np.nan)
+        rows.append(dict(check=lab, n=s_["n"], net_mean=s_["mean"], net_median=s_["median"], t_cl=s_["t_cl"], win=s_["win"]))
+    add("all trades, bar closes", T)
+    add("closing cross on both days, bar closes", T[both])
+    add("closing cross on both days, cross prices", T[both], "net_cross")
+    add("no closing cross on the entry or the exit day", T[~both])
+    add("closing cross on both days, stress costs", T[both].assign(ns=T.net_cross[both] - (T.net - T.net_stress)[both]), "ns")
+    print("entry or exit days: %d, with a closing cross: %d; cross equals the bar close (0.5 bp) on %d"
+          % (2 * len(T), T.ce.notna().sum() + T.cx.notna().sum(),
+             ((T.ce / T.be - 1).abs() < 5e-5).sum() + ((T.cx / T.bx - 1).abs() < 5e-5).sum()))
+    # (2) one day later
+    gid = build(False)["gid"]
+    cols = build(False)["cols"]
+    el, disc = build(False)["el"], build(False)["disc"]
+    n1, first = [], []
+    for r in T.itertuples():
+        e = days.get_loc(r.entry)
+        x = days.get_loc(r.exit)
+        mem = [m for m in cols if gid[m] == gid[r.ticker] and m != r.ticker and el.at[r.sig, m] and np.isfinite(disc.at[r.sig, m])
+               and np.isfinite(paf.at[r.entry, m])]
+        d1 = days[min(e + 1, x)]
+        f1 = paf.at[d1, r.ticker] / paf.at[r.entry, r.ticker] - 1 - float((paf.loc[d1, mem] / paf.loc[r.entry, mem] - 1).mean())
+        first.append(f1)
+        n1.append(np.nan if x <= e + 1 else paf.at[r.exit, r.ticker] / paf.at[d1, r.ticker] - 1
+                  - float((paf.loc[r.exit, mem] / paf.loc[d1, mem] - 1).mean()) - r.cost)
+    T["first_day"], T["net_late"] = first, n1
+    add("excess on the first day after the entry (no costs)", T, "first_day")
+    add("entry one day later (close of D+2), same exit", T.dropna(subset=["net_late"]), "net_late")
+    # (3) liquidity
+    T["dv"] = [P["med"].at[d, t] for t, d in zip(T.ticker, T.sig)]
+    for lab, col in [("20-day median dollar volume", "dv"), ("quoted half-spread", "hs_bp")]:
+        q = pd.qcut(T[col], 3, labels=["low", "middle", "high"])
+        for k in ["low", "middle", "high"]:
+            d = T[q == k]
+            add(f"{lab}: {k} third ({d[col].min():,.0f} to {d[col].max():,.0f})", d)
+    add("dollar volume above $1,000,000", T[T.dv > 1e6])
+    g = T.groupby("group").net.agg(["size", "mean"])
+    print("groups: %d, with a positive mean net excess: %d; largest share of trades in one group: %.0f%% (%s)"
+          % (len(g), (g["mean"] > 0).sum(), 100 * g["size"].max() / len(T), g["size"].idxmax()))
+    f = T.groupby("ticker").net.agg(["size", "mean"])
+    print("funds: %d, with a positive mean net excess: %d" % (len(f), (f["mean"] > 0).sum()))
+    srt = T.net.sort_values()
+    print("mean net excess without the best 5%% of trades: %.3f%%; without the worst 5%%: %.3f%%"
+          % (100 * srt.iloc[:int(0.95 * len(T))].mean(), 100 * srt.iloc[int(0.05 * len(T)):].mean()))
+    # (4) book against the fund-type average
+    _, taken = book(T, _years(CONFIRM))
+    Bk = T.loc[taken]
+    sh = np.floor(PER_NAME / Bk.px_entry)
+    usd = lambda c: float((sh * Bk.px_entry * Bk[c]).sum() / _years(CONFIRM))
+    print("book, dollars a year: after costs %.0f; after costs minus siblings %.0f; after costs minus the fund-type "
+          "average %.0f; at closing-cross prices where both exist (%d of %d trades), minus siblings %.0f"
+          % (usd("nraw"), usd("net"), usd("net_type"), int(both[taken].sum()), len(Bk),
+             float((sh * Bk.px_entry * Bk.net_cross.where(both[taken], Bk.net)).sum() / _years(CONFIRM))))
+    o = pd.DataFrame(rows)
+    o.to_csv(os.path.join(RES, "study226_posthoc.csv"), index=False)
+    pd.set_option("display.width", 200)
+    print(fmt(o, ["net_mean", "net_median", "win"]).to_string(index=False))
 
 
 if __name__ == "__main__":

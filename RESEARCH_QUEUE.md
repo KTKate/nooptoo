@@ -21,7 +21,9 @@ data-access check, then pre-registered tests. At most one idea round a week. Eve
 results/idea_log.csv.
 
 ## Running (idea round 3, started 2027-01-02; all ideas and scores in results/idea_log.csv)
-- 226 (running): sibling closed-end fund rotation on relative discount
+- 226A (running): independent audit of study 226 (look-ahead check, fresh re-implementation on a sample of groups,
+  book-level return against T-bills, SPY and a closed-end fund average)
+- 226F (running): forward scoring command for the frozen rule, entries from 2027-01-04
 
 ## Cost model note (2027-01-02, from study 222)
 New studies with marketable orders in regular hours report two nets: the existing model (quoted half-spread + 2.3 bp a
@@ -64,6 +66,9 @@ extended-hours costs are unmeasured. Tape-modeled fills of resting limit orders 
 - 81: deferred (live earnings-model pipeline is a large build for ~0.1 Sharpe)
 
 ## Done
+- 226 Candidate: sibling closed-end fund discount gaps: frozen rule passed on 2022-26 (+1.17% net over siblings a
+  trade, t 9.4, 5 of 5 years, 80% winners). Long-only book $890 a year after costs, $611 over the fund-type
+  average; NAV data covers surviving funds only; audit and forward record under way
 - 224 Reject: resting bids 2% below the prior close in preferred shares and baby bonds: no setting positive on
   2019-22; frozen book +0.17% a fill in 2023-26 (t 0.65); the most certain fills lose 0.27%; low prints last hours
 - 225 Reject: closed-end funds removed from the YYY index: +1.72% net in 2017-21 (three-day January transitions) but
