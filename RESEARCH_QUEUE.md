@@ -22,7 +22,7 @@ results/idea_log.csv.
 
 ## Running (idea round 3, started 2027-01-02; all ideas and scores in results/idea_log.csv)
 - 224 (running): regular-hours limit bids 2-3% below the prior close in exchange-listed preferreds and baby bonds
-- 225 (queued): closed-end funds deleted from the YYY index each January and July: buy the close before the
+- 225 (running): closed-end funds deleted from the YYY index each January and July: buy the close before the
   effective date, hold 5-20 days
 - 226 (queued): sibling closed-end fund rotation on relative discount
 
